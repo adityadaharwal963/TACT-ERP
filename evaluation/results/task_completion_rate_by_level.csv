@@ -1,0 +1,55 @@
+level,agent,model,total_expected,total_valid,total_failed,total_malformed,status
+1,rag,LLaMA 3.1 8b,60,0,0,0,N/A
+1,rag,Qwen 3.5 9b,60,0,0,0,N/A
+1,rag,Mistral 7b,60,0,0,0,N/A
+1,rag,Mistral Nemo 12b,60,0,0,0,N/A
+1,rag,Granite 4.1 8b,60,0,0,0,N/A
+1,rag,Gemma 4 e4b,60,0,0,0,N/A
+1,base,LLaMA 3.1 8b,60,0,0,0,N/A
+1,base,Qwen 3.5 9b,60,0,0,0,N/A
+1,base,Mistral 7b,60,0,0,0,N/A
+1,base,Mistral Nemo 12b,60,0,0,0,N/A
+1,base,Granite 4.1 8b,60,0,0,0,N/A
+1,base,Gemma 4 e4b,60,0,0,0,N/A
+1,route,LLaMA 3.1 8b,60,0,0,0,N/A
+1,route,Qwen 3.5 9b,60,0,0,0,N/A
+1,route,Mistral 7b,60,0,0,0,N/A
+1,route,Mistral Nemo 12b,60,0,0,0,N/A
+1,route,Granite 4.1 8b,60,0,0,0,N/A
+1,route,Gemma 4 e4b,60,0,0,0,N/A
+2,rag,LLaMA 3.1 8b,40,0,0,0,N/A
+2,rag,Qwen 3.5 9b,40,0,0,0,N/A
+2,rag,Mistral 7b,40,0,0,0,N/A
+2,rag,Mistral Nemo 12b,40,0,0,0,N/A
+2,rag,Granite 4.1 8b,40,0,0,0,N/A
+2,rag,Gemma 4 e4b,40,0,0,0,N/A
+2,base,LLaMA 3.1 8b,40,0,0,0,N/A
+2,base,Qwen 3.5 9b,40,0,0,0,N/A
+2,base,Mistral 7b,40,0,0,0,N/A
+2,base,Mistral Nemo 12b,40,0,0,0,N/A
+2,base,Granite 4.1 8b,40,0,0,0,N/A
+2,base,Gemma 4 e4b,40,0,0,0,N/A
+2,route,LLaMA 3.1 8b,40,0,0,0,N/A
+2,route,Qwen 3.5 9b,40,0,0,0,N/A
+2,route,Mistral 7b,40,0,0,0,N/A
+2,route,Mistral Nemo 12b,40,0,0,0,N/A
+2,route,Granite 4.1 8b,40,0,0,0,N/A
+2,route,Gemma 4 e4b,40,0,0,0,N/A
+3,rag,LLaMA 3.1 8b,30,0,0,0,N/A
+3,rag,Qwen 3.5 9b,30,0,0,0,N/A
+3,rag,Mistral 7b,30,0,0,0,N/A
+3,rag,Mistral Nemo 12b,30,0,0,0,N/A
+3,rag,Granite 4.1 8b,30,0,0,0,N/A
+3,rag,Gemma 4 e4b,30,0,0,0,N/A
+3,base,LLaMA 3.1 8b,30,0,0,0,N/A
+3,base,Qwen 3.5 9b,30,0,0,0,N/A
+3,base,Mistral 7b,30,0,0,0,N/A
+3,base,Mistral Nemo 12b,30,0,0,0,N/A
+3,base,Granite 4.1 8b,30,0,0,0,N/A
+3,base,Gemma 4 e4b,30,0,0,0,N/A
+3,route,LLaMA 3.1 8b,30,0,0,0,N/A
+3,route,Qwen 3.5 9b,30,0,0,0,N/A
+3,route,Mistral 7b,30,0,0,0,N/A
+3,route,Mistral Nemo 12b,30,0,0,0,N/A
+3,route,Granite 4.1 8b,30,0,0,0,N/A
+3,route,Gemma 4 e4b,30,0,0,0,N/A

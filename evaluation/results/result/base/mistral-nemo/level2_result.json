@@ -1,0 +1,254 @@
+[
+  {
+    "task_id": 1,
+    "react_score": 1,
+    "cot_score": 1,
+    "task_completion": 1,
+    "overall_performance": 1
+  },
+  {
+    "task_id": 2,
+    "react_score": 8,
+    "cot_score": 3,
+    "task_completion": 6,
+    "overall_performance": 5
+  },
+  {
+    "task_id": 3,
+    "react_score": 10,
+    "cot_score": 8,
+    "task_completion": 7,
+    "overall_performance": 8
+  },
+  {
+    "task_id": 4,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 6,
+    "overall_performance": 6
+  },
+  {
+    "task_id": 5,
+    "react_score": 2,
+    "cot_score": 1,
+    "task_completion": 1,
+    "overall_performance": 1
+  },
+  {
+    "task_id": 6,
+    "react_score": 8,
+    "cot_score": 1,
+    "task_completion": 10,
+    "overall_performance": 8
+  },
+  {
+    "task_id": 9,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 9,
+    "overall_performance": 9
+  },
+  {
+    "task_id": 10,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 11,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 12,
+    "react_score": 5,
+    "cot_score": 1,
+    "task_completion": 6,
+    "overall_performance": 4
+  },
+  {
+    "task_id": 13,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 7,
+    "overall_performance": 7
+  },
+  {
+    "task_id": 14,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 8,
+    "overall_performance": 7
+  },
+  {
+    "task_id": 15,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 10,
+    "overall_performance": 9
+  },
+  {
+    "task_id": 16,
+    "react_score": 4,
+    "cot_score": 1,
+    "task_completion": 5,
+    "overall_performance": 4
+  },
+  {
+    "task_id": 17,
+    "react_score": 3,
+    "cot_score": 1,
+    "task_completion": 6,
+    "overall_performance": 4
+  },
+  {
+    "task_id": 18,
+    "react_score": 5,
+    "cot_score": 1,
+    "task_completion": 6,
+    "overall_performance": 5
+  },
+  {
+    "task_id": 19,
+    "react_score": 9,
+    "cot_score": 1,
+    "task_completion": 8,
+    "overall_performance": 6
+  },
+  {
+    "task_id": 20,
+    "react_score": 8,
+    "cot_score": 4,
+    "task_completion": 5,
+    "overall_performance": 5
+  },
+  {
+    "task_id": 21,
+    "react_score": 3,
+    "cot_score": 1,
+    "task_completion": 3,
+    "overall_performance": 3
+  },
+  {
+    "task_id": 23,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 10,
+    "overall_performance": 9
+  },
+  {
+    "task_id": 24,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 9,
+    "overall_performance": 9
+  },
+  {
+    "task_id": 25,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 26,
+    "react_score": 10,
+    "cot_score": 9,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 27,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 10,
+    "overall_performance": 9
+  },
+  {
+    "task_id": 28,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 30,
+    "react_score": 10,
+    "cot_score": 1,
+    "task_completion": 8,
+    "overall_performance": 7
+  },
+  {
+    "task_id": 31,
+    "react_score": 5,
+    "cot_score": 1,
+    "task_completion": 6,
+    "overall_performance": 5
+  },
+  {
+    "task_id": 32,
+    "react_score": 1,
+    "cot_score": 1,
+    "task_completion": 1,
+    "overall_performance": 1
+  },
+  {
+    "task_id": 33,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 34,
+    "react_score": 7,
+    "cot_score": 1,
+    "task_completion": 8,
+    "overall_performance": 6
+  },
+  {
+    "task_id": 35,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 36,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 37,
+    "react_score": 1,
+    "cot_score": 1,
+    "task_completion": 2,
+    "overall_performance": 1
+  },
+  {
+    "task_id": 38,
+    "react_score": 3,
+    "cot_score": 1,
+    "task_completion": 5,
+    "overall_performance": 4
+  },
+  {
+    "task_id": 39,
+    "react_score": 10,
+    "cot_score": 10,
+    "task_completion": 10,
+    "overall_performance": 10
+  },
+  {
+    "task_id": 40,
+    "react_score": 10,
+    "cot_score": 5,
+    "task_completion": 10,
+    "overall_performance": 9
+  }
+]

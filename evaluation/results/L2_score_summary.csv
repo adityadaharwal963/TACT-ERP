@@ -1,0 +1,19 @@
+Agent,Model,Avg ReAct,Avg CoT,Avg Completion,Avg Overall,N
+base,Qwen 3.5 9b,9.13,5.23,9.08,8.38,39
+base,Mistral 7b,7.69,4.87,7.59,7.23,39
+base,Granite 4.1 8b,7.79,4.32,7.79,7.18,38
+base,LLaMA 3.1 8b,7.39,4.39,7.5,7.0,38
+base,Mistral Nemo 12b,7.58,4.17,7.31,6.72,36
+base,Gemma 4 e4b,7.48,3.95,6.9,6.48,40
+rag,Gemma 4 e4b,9.03,5.71,9.05,8.45,38
+rag,Mistral 7b,3.87,3.13,2.87,3.22,23
+rag,Qwen 3.5 9b,3.74,3.22,2.35,2.91,23
+rag,Mistral Nemo 12b,3.3,3.13,2.39,2.78,23
+rag,Granite 4.1 8b,2.5,1.7,2.25,2.17,40
+rag,LLaMA 3.1 8b,2.36,1.38,2.15,2.03,39
+route,Qwen 3.5 9b,8.0,6.56,8.67,7.92,39
+route,Gemma 4 e4b,7.1,5.12,6.8,6.52,40
+route,Granite 4.1 8b,3.58,2.83,4.33,3.25,36
+route,Mistral Nemo 12b,2.46,1.11,3.54,2.4,35
+route,LLaMA 3.1 8b,1.17,1.4,2.0,1.23,35
+route,Mistral 7b,1.0,1.51,1.0,1.0,39

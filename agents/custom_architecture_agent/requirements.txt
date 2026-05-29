@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+httpx
+fastmcp          
+pydantic
+langgraph
+langchain
+langchain-ollama
+langchain-mcp-adapters
+

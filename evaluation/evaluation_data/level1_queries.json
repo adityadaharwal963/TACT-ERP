@@ -1,0 +1,483 @@
+[
+    {
+      "id": 1,
+      "domain": "HR",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of employee ID 7.",
+      "tool_call": "get_employee(employee_id=7)",
+      "returns": "Returns Employee record for Michael Miller including FirstName, LastName, Email, Phone, JobTitle (Logistics Specialist), Department (Supply Chain), HireDate, and Salary."
+    },
+    {
+      "id": 2,
+      "domain": "HR",
+      "operation_type": "List with filter",
+      "query": "List all employees in the Assembly department.",
+      "tool_call": "list_employees(department=\"Assembly\")",
+      "returns": "Returns all Employee records where Department is Assembly, including Robert Williams, David Rodriguez, and William Hernandez."
+    },
+    {
+      "id": 3,
+      "domain": "HR",
+      "operation_type": "List with filter",
+      "query": "Show me all employees with the job title Quality Inspector.",
+      "tool_call": "list_employees(job_title=\"Quality Inspector\")",
+      "returns": "Returns Employee records matching the job title Quality Inspector, including Patricia Brown."
+    },
+    {
+      "id": 4,
+      "domain": "HR",
+      "operation_type": "Update record",
+      "query": "Update the salary of employee ID 3 to 60000.",
+      "tool_call": "update_employee(employee_id=3, Salary=60000)",
+      "returns": "Returns the updated Employee record for Robert Williams with the new Salary value of 60000."
+    },
+    {
+      "id": 5,
+      "domain": "HR",
+      "operation_type": "Create record",
+      "query": "Create a payroll entry for employee ID 12 with a salary of 5416.67 for pay date 2024-06-01.",
+      "tool_call": "create_payroll(employee_id=12, salary=5416.67, pay_date=\"2024-06-01\")",
+      "returns": "Creates and returns a new Payroll record for Barbara Lopez with the specified salary and pay date."
+    },
+    {
+      "id": 6,
+      "domain": "HR",
+      "operation_type": "Fetch by ID",
+      "query": "Retrieve all payroll records for employee ID 5.",
+      "tool_call": "get_payroll(employee_id=5)",
+      "returns": "Returns all Payroll records for John Jones including salary amounts and pay dates."
+    },
+    {
+      "id": 7,
+      "domain": "HR",
+      "operation_type": "Create record",
+      "query": "Create an expense report for employee ID 14 dated 2024-06-30 with a total amount of 1850.00.",
+      "tool_call": "create_expense_report(employee_id=14, report_date=\"2024-06-30\", total_amount=1850.00)",
+      "returns": "Creates and returns a new ExpenseReport record for Susan Wilson with the specified date and total amount."
+    },
+    {
+      "id": 8,
+      "domain": "HR",
+      "operation_type": "List with filter",
+      "query": "Get all expense reports submitted in January 2024.",
+      "tool_call": "get_expense_reports(month=\"2024-01\")",
+      "returns": "Returns all ExpenseReport records with a report_date in January 2024, showing employee IDs and total amounts."
+    },
+    {
+      "id": 9,
+      "domain": "Projects",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of project ID 5.",
+      "tool_call": "get_project(project_id=5)",
+      "returns": "Returns the Project record for Solar Panel Energy Initiative including StartDate, EndDate, Budget of 500000.00, and Status."
+    },
+    {
+      "id": 10,
+      "domain": "Projects",
+      "operation_type": "List with filter",
+      "query": "List all projects currently in progress.",
+      "tool_call": "list_projects(status=\"IN_PROGRESS\")",
+      "returns": "Returns all Project records with status IN_PROGRESS, including all 10 active projects."
+    },
+    {
+      "id": 11,
+      "domain": "Projects",
+      "operation_type": "Create record",
+      "query": "Create a new project called Facility Expansion Phase 2 starting on 2024-09-01, ending on 2025-03-31, with a budget of 750000.00 and status PLANNED.",
+      "tool_call": "create_project(project_name=\"Facility Expansion Phase 2\", start_date=\"2024-09-01\", end_date=\"2025-03-31\", budget=750000.00, status=\"PLANNED\")",
+      "returns": "Creates and returns a new Project record with the specified name, dates, budget, and PLANNED status."
+    },
+    {
+      "id": 12,
+      "domain": "Projects",
+      "operation_type": "Update record",
+      "query": "Update project ID 10 to set its status to COMPLETED.",
+      "tool_call": "update_project(project_id=10, Status=\"COMPLETED\")",
+      "returns": "Returns the updated Project record for Machine Tool Calibration Cycle with status changed to COMPLETED."
+    },
+    {
+      "id": 13,
+      "domain": "Projects",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of task ID 2.",
+      "tool_call": "get_task(task_id=2)",
+      "returns": "Returns the Task record for Safety Sensor Calibration including ProjectID, AssignedTo, StartDate, DueDate, and Status IN_PROGRESS."
+    },
+    {
+      "id": 14,
+      "domain": "Projects",
+      "operation_type": "List with filter",
+      "query": "List all tasks with status PENDING assigned to employee ID 1.",
+      "tool_call": "list_tasks(assigned_to=1, status=\"PENDING\")",
+      "returns": "Returns all Task records assigned to employee ID 1 with status PENDING, including PLC Logic Programming and Final Conveyor Stress Test."
+    },
+    {
+      "id": 15,
+      "domain": "Projects",
+      "operation_type": "Update record",
+      "query": "Update task ID 9 to set its status to COMPLETED.",
+      "tool_call": "update_task(task_id=9, Status=\"COMPLETED\")",
+      "returns": "Returns the updated Task record for Material Strength Simulation with status changed to COMPLETED."
+    },
+    {
+      "id": 16,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of invoice ID 8.",
+      "tool_call": "get_invoice(invoice_id=8)",
+      "returns": "Returns InvoiceMain record for invoice ID 8, showing TotalAmount of 250000.00, PaidAmount, DueDate 2024-06-01, and Status PAID."
+    },
+    {
+      "id": 17,
+      "domain": "Finance",
+      "operation_type": "List with filter",
+      "query": "List all invoices with status PAID.",
+      "tool_call": "list_invoices(status=\"PAID\")",
+      "returns": "Returns all InvoiceMain records with status PAID, covering all 90 invoices currently in the system."
+    },
+    {
+      "id": 18,
+      "domain": "Finance",
+      "operation_type": "Update record",
+      "query": "Update invoice ID 15 to set its status to OVERDUE.",
+      "tool_call": "update_invoice(invoice_id=15, Status=\"OVERDUE\")",
+      "returns": "Returns the updated InvoiceMain record for invoice ID 15 with Status changed to OVERDUE."
+    },
+    {
+      "id": 19,
+      "domain": "Finance",
+      "operation_type": "Create record",
+      "query": "Record a payment for invoice ID 10 made on 2024-05-10 for the amount of 41000.25 via credit card.",
+      "tool_call": "create_payment(invoice_id=10, payment_date=\"2024-05-10\", amount=41000.25, payment_method=\"CREDIT_CARD\")",
+      "returns": "Creates and returns a new Payment record linked to invoice ID 10 with the specified date, amount, and payment method."
+    },
+    {
+      "id": 20,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Show me all payments made for invoice ID 6.",
+      "tool_call": "get_payments(invoice_id=6)",
+      "returns": "Returns all Payment records associated with invoice ID 6, including amount of 89000.75 and payment method CREDIT_CARD."
+    },
+    {
+      "id": 21,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Get the budget for department ID 3 in fiscal year 2024.",
+      "tool_call": "get_budget(department_id=3, fiscal_year=2024)",
+      "returns": "Returns the Budget record for department ID 3 in fiscal year 2024 with an amount of 500000.00."
+    },
+    {
+      "id": 22,
+      "domain": "Finance",
+      "operation_type": "Create record",
+      "query": "Log a new expense under the Training category for 950.00 on 2024-06-10 with description Advanced Welding Certification.",
+      "tool_call": "create_expense(expense_category=\"Training\", amount=950.00, expense_date=\"2024-06-10\", description=\"Advanced Welding Certification\")",
+      "returns": "Creates and returns a new Expense record under the Training category with the specified amount, date, and description."
+    },
+    {
+      "id": 23,
+      "domain": "Finance",
+      "operation_type": "List with filter",
+      "query": "List all expenses in the Travel category.",
+      "tool_call": "list_expenses(category=\"Travel\")",
+      "returns": "Returns all Expense records categorized as Travel, including flights to Chicago Expo and supplier audits."
+    },
+    {
+      "id": 24,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Get all department expenses for department ID 1 from 2024-01-01 to 2024-05-31.",
+      "tool_call": "get_department_expenses(department_id=1, date_from=\"2024-01-01\", date_to=\"2024-05-31\")",
+      "returns": "Returns DepartmentExpense records for department ID 1 within the specified date range, including machine calibration and safety gear orders."
+    },
+    {
+      "id": 25,
+      "domain": "Sales",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of customer ID 3.",
+      "tool_call": "get_customer(customer_id=3)",
+      "returns": "Returns the Customer record for TechBuild Industries including Email, Phone, and Address at Silicon Valley Park."
+    },
+    {
+      "id": 26,
+      "domain": "Sales",
+      "operation_type": "List all",
+      "query": "Show me all customers in the system.",
+      "tool_call": "list_customers()",
+      "returns": "Returns all 5 Customer records including Global Motors Corp, AeroSpace Dynamics, TechBuild Industries, HeavyDuty Machines Ltd, and Marine Explorers Inc."
+    },
+    {
+      "id": 27,
+      "domain": "Sales",
+      "operation_type": "Create record",
+      "query": "Create a new customer named Pacific Steel Works with email orders@pacificsteel.com, phone 555-7700, and address 88 Harbor Blvd, Seattle.",
+      "tool_call": "create_customer(customer_name=\"Pacific Steel Works\", email=\"orders@pacificsteel.com\", phone=\"555-7700\", address=\"88 Harbor Blvd, Seattle\")",
+      "returns": "Creates and returns a new Customer record for Pacific Steel Works with the provided contact details."
+    },
+    {
+      "id": 28,
+      "domain": "Sales",
+      "operation_type": "Update record",
+      "query": "Update the phone number for customer ID 2 to 555-8999.",
+      "tool_call": "update_customer(customer_id=2, Phone=\"555-8999\")",
+      "returns": "Returns the updated Customer record for AeroSpace Dynamics with the new Phone value of 555-8999."
+    },
+    {
+      "id": 29,
+      "domain": "Sales",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of sales order ID 2.",
+      "tool_call": "get_sales_order(order_id=2)",
+      "returns": "Returns the SalesOrder record for order ID 2 with TotalAmount of 125000.50 and Status DELIVERED."
+    },
+    {
+      "id": 30,
+      "domain": "Sales",
+      "operation_type": "List with filter",
+      "query": "List all sales orders with status PENDING.",
+      "tool_call": "list_sales_orders(status=\"PENDING\")",
+      "returns": "Returns all SalesOrder records with status PENDING, including orders from order IDs 7 through 15 and their duplicates."
+    },
+    {
+      "id": 31,
+      "domain": "Sales",
+      "operation_type": "Update record",
+      "query": "Update sales order ID 5 to set its status to SHIPPED.",
+      "tool_call": "update_sales_order(order_id=5, Status=\"SHIPPED\")",
+      "returns": "Returns the updated SalesOrder record for order ID 5 with Status changed to SHIPPED."
+    },
+    {
+      "id": 32,
+      "domain": "Sales",
+      "operation_type": "Fetch by ID",
+      "query": "Get the line items for sales order ID 4.",
+      "tool_call": "get_sales_order_details(order_id=4)",
+      "returns": "Returns all SalesOrderDetail records for order ID 4, showing product ID, quantity of 40, unit price of 100.00, and total of 4000.00."
+    },
+    {
+      "id": 33,
+      "domain": "Sales",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of lead ID 5.",
+      "tool_call": "get_lead(lead_id=5)",
+      "returns": "Returns the Lead record for lead ID 5 with source LinkedIn, status NEGOTIATION, and notes about reviewing pricing contract."
+    },
+    {
+      "id": 34,
+      "domain": "Procurement",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of supplier ID 3.",
+      "tool_call": "get_supplier(supplier_id=3)",
+      "returns": "Returns the Supplier record for ElectroComponents Inc. including ContactName Nikola Tesla, ContactEmail, and Phone."
+    },
+    {
+      "id": 35,
+      "domain": "Procurement",
+      "operation_type": "List all",
+      "query": "Show me all suppliers in the system.",
+      "tool_call": "list_suppliers()",
+      "returns": "Returns all 5 Supplier records including Titan Steel, Fluid Dynamics, ElectroComponents Inc., PackRight Solutions, and Global Fasteners Ltd."
+    },
+    {
+      "id": 36,
+      "domain": "Procurement",
+      "operation_type": "Create record",
+      "query": "Create a new purchase order for supplier ID 2 with an order date of 2024-06-15 and status DRAFT.",
+      "tool_call": "create_purchase_order(supplier_id=2, order_date=\"2024-06-15\", status=\"DRAFT\")",
+      "returns": "Creates and returns a new PurchaseOrder record linked to Fluid Dynamics with the specified date and DRAFT status."
+    },
+    {
+      "id": 37,
+      "domain": "Procurement",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of purchase order ID 4.",
+      "tool_call": "get_purchase_order(purchase_order_id=4)",
+      "returns": "Returns the PurchaseOrder record for ID 4 linked to Supplier object (1) with OrderDate 2024-03-20 and Status APPROVED."
+    },
+    {
+      "id": 38,
+      "domain": "Procurement",
+      "operation_type": "List with filter",
+      "query": "List all purchase orders with status RECEIVED.",
+      "tool_call": "list_purchase_orders(status=\"RECEIVED\")",
+      "returns": "Returns all PurchaseOrder records with status RECEIVED, corresponding to purchase order IDs 1, 2, 3 and their duplicates."
+    },
+    {
+      "id": 39,
+      "domain": "Procurement",
+      "operation_type": "Update record",
+      "query": "Update purchase order ID 6 to set its status to APPROVED.",
+      "tool_call": "update_purchase_order(purchase_order_id=6, Status=\"APPROVED\")",
+      "returns": "Returns the updated PurchaseOrder record for ID 6 with Status changed to APPROVED."
+    },
+    {
+      "id": 40,
+      "domain": "Procurement",
+      "operation_type": "Fetch by ID",
+      "query": "Show me all line items for purchase order ID 3.",
+      "tool_call": "get_purchase_order_details(purchase_order_id=3)",
+      "returns": "Returns all PurchaseOrderDetail records for purchase order ID 3, showing product ID 1, quantity 35, unit price 50.00, and total 1750.00."
+    },
+    {
+      "id": 41,
+      "domain": "Inventory",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of product ID 6.",
+      "tool_call": "get_product(product_id=6)",
+      "returns": "Returns the Product record for Synthetic Machine Oil 50L Drum with SKU LUB-OIL-50, Quantity 40, and Price 180.00."
+    },
+    {
+      "id": 42,
+      "domain": "Inventory",
+      "operation_type": "List with filter",
+      "query": "List all products with a quantity below 50.",
+      "tool_call": "list_products(below_quantity=50)",
+      "returns": "Returns Product records where Quantity is below 50, including Pneumatic Cylinder 100mm Stroke (30) and Standard Metric Wrench Set (45)."
+    },
+    {
+      "id": 43,
+      "domain": "Inventory",
+      "operation_type": "Update record",
+      "query": "Update the price of product ID 5 to 14.00.",
+      "tool_call": "update_product(product_id=5, Price=14.00)",
+      "returns": "Returns the updated Product record for M8 Stainless Steel Bolt Box (100x) with the new Price of 14.00."
+    },
+    {
+      "id": 44,
+      "domain": "Inventory",
+      "operation_type": "List all",
+      "query": "Show me all product categories in the system.",
+      "tool_call": "list_product_categories()",
+      "returns": "Returns all 5 ProductCategory records: Raw Metals, Hydraulics, Electronics, Packaging, and Fasteners."
+    },
+    {
+      "id": 45,
+      "domain": "Inventory",
+      "operation_type": "Create record",
+      "query": "Record a stock movement for product ID 8 with a quantity change of 150, movement type IN, on 2024-06-01.",
+      "tool_call": "create_stock_movement(product_id=8, quantity_change=150, movement_type=\"IN\", movement_date=\"2024-06-01\")",
+      "returns": "Creates and returns a new StockMovement record for Deep Groove Ball Bearing 6204 with the specified quantity IN movement."
+    },
+    {
+      "id": 46,
+      "domain": "Inventory",
+      "operation_type": "List with filter",
+      "query": "List all stock movements of type OUT for product ID 1.",
+      "tool_call": "get_stock_movements(product_id=1, movement_type=\"OUT\")",
+      "returns": "Returns all StockMovement records for product ID 1 where MovementType is OUT, showing various outbound quantity changes."
+    },
+    {
+      "id": 47,
+      "domain": "Inventory",
+      "operation_type": "Fetch by ID",
+      "query": "Get the product category details for category ID 2.",
+      "tool_call": "get_product_category(category_id=2)",
+      "returns": "Returns the ProductCategory record for category ID 2 with CategoryName Hydraulics."
+    },
+    {
+      "id": 48,
+      "domain": "Support",
+      "operation_type": "Create record",
+      "query": "Create a support ticket for customer ID 4 with issue description Delivery for order 5502 is 3 days overdue and status OPEN.",
+      "tool_call": "create_support_ticket(customer_id=4, issue_description=\"Delivery for order 5502 is 3 days overdue\", status=\"OPEN\")",
+      "returns": "Creates and returns a new SupportTicket record for HeavyDuty Machines Ltd with the specified issue and OPEN status."
+    },
+    {
+      "id": 49,
+      "domain": "Support",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of support ticket ID 2.",
+      "tool_call": "get_support_ticket(ticket_id=2)",
+      "returns": "Returns the SupportTicket record for ticket ID 2 with issue description about Valve HYD-05 failing pressure test and status IN_PROGRESS."
+    },
+    {
+      "id": 50,
+      "domain": "Support",
+      "operation_type": "List with filter",
+      "query": "List all support tickets with status OPEN.",
+      "tool_call": "list_support_tickets(status=\"OPEN\")",
+      "returns": "Returns all SupportTicket records with status OPEN, including tickets about order status checks, missing bearings, and warranty queries."
+    },
+    {
+      "id": 51,
+      "domain": "Support",
+      "operation_type": "Update record",
+      "query": "Update support ticket ID 6 to set its status to RESOLVED.",
+      "tool_call": "update_support_ticket(ticket_id=6, Status=\"RESOLVED\")",
+      "returns": "Returns the updated SupportTicket record for ticket ID 6 with status changed to RESOLVED."
+    },
+    {
+      "id": 52,
+      "domain": "Support",
+      "operation_type": "List with filter",
+      "query": "List all support tickets for customer ID 1.",
+      "tool_call": "list_support_tickets(customer_id=1)",
+      "returns": "Returns all SupportTicket records associated with customer ID 1 (Global Motors Corp), across all statuses."
+    },
+    {
+      "id": 53,
+      "domain": "Auth",
+      "operation_type": "Fetch by ID",
+      "query": "Get details of user ID 5.",
+      "tool_call": "get_user(user_id=5)",
+      "returns": "Returns the User record for user ID 5 with Username sales_pro, Email sales1@factory.com, and Role Sales Representative."
+    },
+    {
+      "id": 54,
+      "domain": "Auth",
+      "operation_type": "List with filter",
+      "query": "List all users with the role Sales Representative.",
+      "tool_call": "list_users(role=\"Sales Representative\")",
+      "returns": "Returns User records with role Sales Representative, including sales_pro and sales_exec_1."
+    },
+    {
+      "id": 55,
+      "domain": "Auth",
+      "operation_type": "Create record",
+      "query": "Create a new user with username inv_manager, password hash pbkdf2_sha256$newhashabcdef, email invmgr@factory.com, and role Inventory Clerk.",
+      "tool_call": "create_user(username=\"inv_manager\", password_hash=\"pbkdf2_sha256$newhashabcdef\", email=\"invmgr@factory.com\", role=\"Inventory Clerk\")",
+      "returns": "Creates and returns a new User record with the specified username, email, and Inventory Clerk role."
+    },
+    {
+      "id": 56,
+      "domain": "Auth",
+      "operation_type": "Update record",
+      "query": "Update the email address for user ID 9 to hr_director@factory.com.",
+      "tool_call": "update_user(user_id=9, Email=\"hr_director@factory.com\")",
+      "returns": "Returns the updated User record for hr_head with the new Email address hr_director@factory.com."
+    },
+    {
+      "id": 57,
+      "domain": "Auth",
+      "operation_type": "List all",
+      "query": "Show me all user roles defined in the system.",
+      "tool_call": "list_user_roles()",
+      "returns": "Returns all 12 UserRole records including Admin, Production Manager, Floor Supervisor, Quality Control, and others."
+    },
+    {
+      "id": 58,
+      "domain": "Auth",
+      "operation_type": "List with filter",
+      "query": "List all permissions assigned to role ID 1.",
+      "tool_call": "list_permissions(role_id=1)",
+      "returns": "Returns all UserPermission records for role ID 1 (Admin), including VIEW_ALL_DATA, EDIT_ALL_DATA, DELETE_ALL_DATA, and MANAGE_USERS."
+    },
+    {
+      "id": 59,
+      "domain": "Auth",
+      "operation_type": "Create record",
+      "query": "Log an audit entry for user ID 5 with action Exported customer contact list to CSV.",
+      "tool_call": "create_audit_log(user_id=5, action=\"Exported customer contact list to CSV\")",
+      "returns": "Creates and returns a new AuditLog record for user ID 5 (sales_pro) recording the specified action with a system timestamp."
+    },
+    {
+      "id": 60,
+      "domain": "Auth",
+      "operation_type": "Create record",
+      "query": "Create a new system report named Q2 Sales Performance Summary.",
+      "tool_call": "create_system_report(report_name=\"Q2 Sales Performance Summary\")",
+      "returns": "Creates and returns a new SystemReport record with the name Q2 Sales Performance Summary and an auto-assigned CreatedAt timestamp."
+    }
+  ]
+

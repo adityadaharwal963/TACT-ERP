@@ -1,0 +1,942 @@
+[
+
+    {
+      "id": 1,
+      "domain": ["HR"],
+      "dependency_type": "Parallel",
+      "query": "Give me a full profile of all employees in the Engineering department along with their payroll records for March 2024.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_employees",
+          "parameters": { "department": "Engineering" },
+          "purpose": "Fetch all employees belonging to the Engineering department"
+        },
+        {
+          "call": 2,
+          "tool": "list_payrolls",
+          "parameters": { "pay_date": "2024-03-31" },
+          "purpose": "Fetch all payroll records paid in March 2024"
+        }
+      ],
+      "how_results_are_combined": "Employee records are joined with payroll records on EmployeeID to produce a combined profile showing name, job title, and March salary payment for each Engineering employee.",
+      "returned_to_user": "A list of Engineering employees with their corresponding March 2024 payroll salary amounts."
+    },
+
+    {
+      "id": 2,
+      "domain": ["HR"],
+      "dependency_type": "Enrichment",
+      "query": "Show me the expense reports submitted by employee 42 and tell me which department they belong to.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_employee",
+          "parameters": { "employee_id": 42 },
+          "purpose": "Retrieve the employee's details including Department"
+        },
+        {
+          "call": 2,
+          "tool": "get_expense_reports",
+          "parameters": { "employee_id": 42 },
+          "purpose": "Fetch all expense reports filed by employee 42"
+        }
+      ],
+      "how_results_are_combined": "The employee's Department from call 1 is prepended to the expense report list from call 2 to give context on who submitted each report.",
+      "returned_to_user": "Employee name, department, and a list of their expense reports with dates and total amounts."
+    },
+
+    {
+      "id": 3,
+      "domain": ["HR"],
+      "dependency_type": "Aggregation",
+      "query": "How do the total expense reports for employee 7 in January 2024 compare to their monthly salary?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_payroll",
+          "parameters": { "employee_id": 7, "month": "2024-01" },
+          "purpose": "Get the salary paid to employee 7 in January 2024"
+        },
+        {
+          "call": 2,
+          "tool": "get_expense_reports",
+          "parameters": { "employee_id": 7, "month": "2024-01" },
+          "purpose": "Get expense reports filed by employee 7 for January 2024"
+        }
+      ],
+      "how_results_are_combined": "The total_amount from all expense reports is summed and compared against the Salary value from the payroll record.",
+      "returned_to_user": "A side-by-side comparison of employee 7's January 2024 salary vs total expenses claimed."
+    },
+
+    {
+      "id": 4,
+      "domain": ["HR"],
+      "dependency_type": "Parallel",
+      "query": "List all managers in the Sales department and show all payrolls processed on 2024-04-30.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_employees",
+          "parameters": { "department": "Sales", "job_title": "Manager" },
+          "purpose": "Fetch employees who are Managers in the Sales department"
+        },
+        {
+          "call": 2,
+          "tool": "list_payrolls",
+          "parameters": { "pay_date": "2024-04-30" },
+          "purpose": "Fetch all payroll records processed on 30 April 2024"
+        }
+      ],
+      "how_results_are_combined": "The two lists are cross-referenced on EmployeeID to highlight which Sales Managers received payroll on that date.",
+      "returned_to_user": "Sales Managers and their corresponding April 2024 payroll entries, flagging any who were not processed."
+    },
+
+    {
+      "id": 5,
+      "domain": ["HR"],
+      "dependency_type": "Cross-reference",
+      "query": "Pull the profile of employee 15 and all their expense reports for the last quarter.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_employee",
+          "parameters": { "employee_id": 15 },
+          "purpose": "Retrieve personal and role details of employee 15"
+        },
+        {
+          "call": 2,
+          "tool": "get_expense_reports",
+          "parameters": { "employee_id": 15, "month": "2024-03" },
+          "purpose": "Retrieve expense reports filed by employee 15 in Q1 2024"
+        }
+      ],
+      "how_results_are_combined": "The employee profile is used as the header context, and expense reports are listed beneath it to form a complete expense summary.",
+      "returned_to_user": "Employee 15's full profile accompanied by their Q1 2024 expense report list and total claimed amount."
+    },
+
+    {
+      "id": 6,
+      "domain": ["Projects"],
+      "dependency_type": "Enrichment",
+      "query": "What tasks are currently in progress for the Alpha Expansion project?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_projects",
+          "parameters": { "status": "IN_PROGRESS" },
+          "purpose": "Retrieve all projects currently in progress to locate Alpha Expansion"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "project_id": "<ProjectID from call 1>", "status": "IN_PROGRESS" },
+          "purpose": "Fetch all in-progress tasks for the identified project"
+        }
+      ],
+      "how_results_are_combined": "The ProjectID of the matching project from call 1 is passed to call 2 to scope tasks to only that project.",
+      "returned_to_user": "A list of in-progress tasks for the Alpha Expansion project, including TaskName, AssignedTo, StartDate, and DueDate."
+    },
+
+    {
+      "id": 7,
+      "domain": ["Projects"],
+      "dependency_type": "Parallel",
+      "query": "Show me all planned projects and all pending tasks across the system so I can assess upcoming workload.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_projects",
+          "parameters": { "status": "PLANNED" },
+          "purpose": "Retrieve all projects in Planned status"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "status": "PENDING" },
+          "purpose": "Retrieve all tasks in Pending status"
+        }
+      ],
+      "how_results_are_combined": "Project list and task list are presented in parallel, with tasks grouped by ProjectID to show workload per upcoming project.",
+      "returned_to_user": "All planned projects alongside the count and list of pending tasks associated with each."
+    },
+
+    {
+      "id": 8,
+      "domain": ["Projects", "HR"],
+      "dependency_type": "Cross-reference",
+      "query": "Which tasks has employee 23 been assigned and what are the details of those projects?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_tasks",
+          "parameters": { "assigned_to": 23 },
+          "purpose": "Fetch all tasks assigned to employee 23"
+        },
+        {
+          "call": 2,
+          "tool": "get_employee",
+          "parameters": { "employee_id": 23 },
+          "purpose": "Fetch employee 23's profile to enrich the task list with name and department"
+        }
+      ],
+      "how_results_are_combined": "Employee details from call 2 are combined with the task list from call 1 to produce a report named by the employee with their full assignment list.",
+      "returned_to_user": "Employee 23's full name, department, and a list of all tasks assigned to them with status and due dates."
+    },
+
+    {
+      "id": 9,
+      "domain": ["Projects"],
+      "dependency_type": "Enrichment",
+      "query": "Give me the full breakdown of project 5, including all its tasks and their current statuses.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_project",
+          "parameters": { "project_id": 5 },
+          "purpose": "Retrieve project 5's name, budget, dates, and status"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "project_id": 5 },
+          "purpose": "Retrieve all tasks under project 5"
+        }
+      ],
+      "how_results_are_combined": "Project metadata from call 1 is used as the header, with the task list from call 2 appended to form a full project dashboard.",
+      "returned_to_user": "Project 5's name, budget, timeline, and a complete list of tasks with their statuses and assignees."
+    },
+
+    {
+      "id": 10,
+      "domain": ["Projects"],
+      "dependency_type": "Aggregation",
+      "query": "How many completed versus pending tasks exist for project 12?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_tasks",
+          "parameters": { "project_id": 12, "status": "COMPLETED" },
+          "purpose": "Fetch all completed tasks under project 12"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "project_id": 12, "status": "PENDING" },
+          "purpose": "Fetch all pending tasks under project 12"
+        }
+      ],
+      "how_results_are_combined": "Counts from both result sets are compared to compute the completion ratio for project 12.",
+      "returned_to_user": "A summary showing the number of completed vs pending tasks for project 12 and the overall completion percentage."
+    },
+
+    {
+      "id": 11,
+      "domain": ["Finance"],
+      "dependency_type": "Aggregation",
+      "query": "What is the budget variance for department 3 in fiscal year 2024 given their actual expenses?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_budget",
+          "parameters": { "department_id": 3, "fiscal_year": 2024 },
+          "purpose": "Retrieve the allocated budget for department 3 in FY2024"
+        },
+        {
+          "call": 2,
+          "tool": "get_department_expenses",
+          "parameters": { "department_id": 3, "date_from": "2024-01-01", "date_to": "2024-12-31" },
+          "purpose": "Retrieve all actual expenses incurred by department 3 in 2024"
+        }
+      ],
+      "how_results_are_combined": "The total of DepartmentExpense amounts is subtracted from the Budget amount to compute variance.",
+      "returned_to_user": "Department 3's FY2024 allocated budget, total actual spend, and resulting variance (over/under budget)."
+    },
+
+    {
+      "id": 12,
+      "domain": ["Finance"],
+      "dependency_type": "Enrichment",
+      "query": "Show me all payment records for invoice 18.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_invoice",
+          "parameters": { "invoice_id": 18 },
+          "purpose": "Retrieve invoice 18's total amount, paid amount, due date, and status"
+        },
+        {
+          "call": 2,
+          "tool": "get_payments",
+          "parameters": { "invoice_id": 18 },
+          "purpose": "Retrieve all payment transactions recorded against invoice 18"
+        }
+      ],
+      "how_results_are_combined": "Invoice header details from call 1 are combined with the payment list from call 2, summing payments to show what remains outstanding.",
+      "returned_to_user": "Invoice 18's total, a list of all payments made with dates and methods, and the remaining outstanding balance."
+    },
+
+    {
+      "id": 13,
+      "domain": ["Finance"],
+      "dependency_type": "Parallel",
+      "query": "Give me a list of all overdue invoices and all travel expenses recorded this year.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_invoices",
+          "parameters": { "status": "OVERDUE" },
+          "purpose": "Fetch all invoices currently marked as overdue"
+        },
+        {
+          "call": 2,
+          "tool": "list_expenses",
+          "parameters": { "category": "Travel", "date_from": "2024-01-01", "date_to": "2024-12-31" },
+          "purpose": "Fetch all travel expense entries for 2024"
+        }
+      ],
+      "how_results_are_combined": "Both lists are returned independently as separate sections of a finance health report.",
+      "returned_to_user": "A finance report with overdue invoices and all travel expenses for 2024 presented side by side."
+    },
+
+    {
+      "id": 14,
+      "domain": ["Finance"],
+      "dependency_type": "Cross-reference",
+      "query": "Compare the budgets allocated to departments 1 and 2 for fiscal year 2024.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_budget",
+          "parameters": { "department_id": 1, "fiscal_year": 2024 },
+          "purpose": "Retrieve FY2024 budget for department 1"
+        },
+        {
+          "call": 2,
+          "tool": "get_budget",
+          "parameters": { "department_id": 2, "fiscal_year": 2024 },
+          "purpose": "Retrieve FY2024 budget for department 2"
+        }
+      ],
+      "how_results_are_combined": "Both budget amounts are presented side by side with the difference calculated.",
+      "returned_to_user": "A comparison table showing department 1 vs department 2 FY2024 budgets and the absolute difference."
+    },
+
+    {
+      "id": 15,
+      "domain": ["Finance"],
+      "dependency_type": "Parallel",
+      "query": "List all unpaid invoices due before 2024-06-01 and all expenses in the Software category this quarter.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_invoices",
+          "parameters": { "status": "UNPAID", "due_before": "2024-06-01" },
+          "purpose": "Fetch unpaid invoices due before June 2024"
+        },
+        {
+          "call": 2,
+          "tool": "list_expenses",
+          "parameters": { "category": "Software", "date_from": "2024-04-01", "date_to": "2024-06-30" },
+          "purpose": "Fetch software expense records for Q2 2024"
+        }
+      ],
+      "how_results_are_combined": "Both lists are returned as independent sections of a cash-flow risk report.",
+      "returned_to_user": "Upcoming unpaid invoices and Q2 software expenses to assist with cash-flow planning."
+    },
+
+    {
+      "id": 16,
+      "domain": ["Finance", "Sales"],
+      "dependency_type": "Enrichment",
+      "query": "What is the payment history for the invoice linked to sales order 30?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_sales_order",
+          "parameters": { "order_id": 30 },
+          "purpose": "Retrieve sales order 30 to confirm its existence and total amount"
+        },
+        {
+          "call": 2,
+          "tool": "list_invoices",
+          "parameters": { "status": "PARTIALLY_PAID" },
+          "purpose": "Retrieve invoices to locate the one associated with order 30"
+        },
+        {
+          "call": 3,
+          "tool": "get_payments",
+          "parameters": { "invoice_id": "<InvoiceID matched to order 30>" },
+          "purpose": "Fetch all payments recorded against the matched invoice"
+        }
+      ],
+      "how_results_are_combined": "Order details, matching invoice, and payment records are stitched together chronologically.",
+      "returned_to_user": "Sales order 30's invoice details and a full payment history including dates, amounts, and payment methods."
+    },
+
+    {
+      "id": 17,
+      "domain": ["Sales"],
+      "dependency_type": "Cross-reference",
+      "query": "Show me all orders and open support tickets for customer 8.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_sales_orders",
+          "parameters": { "customer_id": 8 },
+          "purpose": "Fetch all sales orders placed by customer 8"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 8, "status": "OPEN" },
+          "purpose": "Fetch all open support tickets raised by customer 8"
+        }
+      ],
+      "how_results_are_combined": "Both lists are joined on CustomerID to present a 360-degree view of the customer's activity.",
+      "returned_to_user": "Customer 8's full order history alongside their currently open support tickets."
+    },
+
+    {
+      "id": 18,
+      "domain": ["Sales"],
+      "dependency_type": "Enrichment",
+      "query": "Give me the line-item details of sales order 14 and the profile of the customer who placed it.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_sales_order",
+          "parameters": { "order_id": 14 },
+          "purpose": "Retrieve sales order 14 including CustomerID, total, and status"
+        },
+        {
+          "call": 2,
+          "tool": "get_sales_order_details",
+          "parameters": { "order_id": 14 },
+          "purpose": "Fetch all line items in sales order 14"
+        }
+      ],
+      "how_results_are_combined": "Order header from call 1 is merged with line-item details from call 2 to produce a complete order invoice view.",
+      "returned_to_user": "Sales order 14 header (customer, date, total, status) with all line items showing product, quantity, unit price, and subtotal."
+    },
+
+    {
+      "id": 19,
+      "domain": ["Sales"],
+      "dependency_type": "Parallel",
+      "query": "Show all leads from customer 5 and all pending sales orders in the system.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_leads",
+          "parameters": { "customer_id": 5 },
+          "purpose": "Fetch all leads associated with customer 5"
+        },
+        {
+          "call": 2,
+          "tool": "list_sales_orders",
+          "parameters": { "status": "PENDING" },
+          "purpose": "Fetch all sales orders currently in Pending status"
+        }
+      ],
+      "how_results_are_combined": "Both result sets are presented side by side to show pre-sale pipeline and pending order queue together.",
+      "returned_to_user": "Customer 5's leads with statuses and notes, plus a system-wide list of all pending sales orders."
+    },
+
+    {
+      "id": 20,
+      "domain": ["Sales"],
+      "dependency_type": "Enrichment",
+      "query": "Get the profile of customer 11 and check whether they have any qualified leads.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 11 },
+          "purpose": "Retrieve customer 11's name, email, phone, and address"
+        },
+        {
+          "call": 2,
+          "tool": "list_leads",
+          "parameters": { "customer_id": 11, "status": "QUALIFIED" },
+          "purpose": "Fetch leads for customer 11 that are in Qualified status"
+        }
+      ],
+      "how_results_are_combined": "Customer profile from call 1 is prepended to the qualified leads list from call 2.",
+      "returned_to_user": "Customer 11's contact details alongside a list of their qualified leads with source and notes."
+    },
+
+    {
+      "id": 21,
+      "domain": ["Sales"],
+      "dependency_type": "Aggregation",
+      "query": "How many orders has customer 3 placed and what is the total revenue from those orders?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 3 },
+          "purpose": "Retrieve customer 3's name and contact information"
+        },
+        {
+          "call": 2,
+          "tool": "list_sales_orders",
+          "parameters": { "customer_id": 3 },
+          "purpose": "Fetch all sales orders placed by customer 3"
+        }
+      ],
+      "how_results_are_combined": "TotalAmount values from all orders in call 2 are summed and combined with customer name from call 1 for a revenue report.",
+      "returned_to_user": "Customer 3's name, total number of orders placed, and the cumulative revenue from those orders."
+    },
+
+    {
+      "id": 22,
+      "domain": ["Sales", "Finance"],
+      "dependency_type": "Cross-reference",
+      "query": "List all delivered sales orders and check which of them have overdue invoices.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_sales_orders",
+          "parameters": { "status": "DELIVERED" },
+          "purpose": "Fetch all delivered sales orders"
+        },
+        {
+          "call": 2,
+          "tool": "list_invoices",
+          "parameters": { "status": "OVERDUE" },
+          "purpose": "Fetch all overdue invoices"
+        }
+      ],
+      "how_results_are_combined": "OrderIDs from delivered orders are cross-referenced with the OrderID foreign key on overdue invoices to identify unpaid delivered orders.",
+      "returned_to_user": "A list of delivered sales orders that still have an overdue invoice, flagged for accounts receivable follow-up."
+    },
+
+    {
+      "id": 23,
+      "domain": ["Procurement"],
+      "dependency_type": "Enrichment",
+      "query": "Show me the details of purchase order 7 and the supplier it was raised for.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_purchase_order",
+          "parameters": { "purchase_order_id": 7 },
+          "purpose": "Retrieve purchase order 7's status, order date, and SupplierID"
+        },
+        {
+          "call": 2,
+          "tool": "get_supplier",
+          "parameters": { "supplier_id": "<SupplierID from call 1>" },
+          "purpose": "Fetch the supplier's name and contact details"
+        }
+      ],
+      "how_results_are_combined": "Supplier contact details from call 2 are appended to the PO record from call 1 to create a complete PO summary.",
+      "returned_to_user": "Purchase order 7's status and date combined with the supplier's name, contact person, and email."
+    },
+
+    {
+      "id": 24,
+      "domain": ["Procurement"],
+      "dependency_type": "Enrichment",
+      "query": "What line items are on purchase order 4 and what are the product names?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_purchase_order_details",
+          "parameters": { "purchase_order_id": 4 },
+          "purpose": "Fetch all line items on purchase order 4 including ProductID, Quantity, and UnitPrice"
+        },
+        {
+          "call": 2,
+          "tool": "get_product",
+          "parameters": { "product_id": "<ProductID from call 1>" },
+          "purpose": "Resolve ProductID to ProductName for each line item"
+        }
+      ],
+      "how_results_are_combined": "Product names from call 2 are matched into the line items from call 1 by ProductID.",
+      "returned_to_user": "Purchase order 4's line items with product names, quantities, unit prices, and line totals."
+    },
+
+    {
+      "id": 25,
+      "domain": ["Procurement"],
+      "dependency_type": "Parallel",
+      "query": "List all submitted purchase orders and all available suppliers so I can review sourcing coverage.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_purchase_orders",
+          "parameters": { "status": "SUBMITTED" },
+          "purpose": "Fetch all purchase orders in Submitted status"
+        },
+        {
+          "call": 2,
+          "tool": "list_suppliers",
+          "parameters": {},
+          "purpose": "Fetch all registered suppliers"
+        }
+      ],
+      "how_results_are_combined": "Submitted POs are cross-referenced with the supplier list using SupplierID to show which suppliers have active pending orders.",
+      "returned_to_user": "A sourcing coverage view showing all submitted POs with the corresponding supplier name for each."
+    },
+
+    {
+      "id": 26,
+      "domain": ["Procurement"],
+      "dependency_type": "Cross-reference",
+      "query": "Which purchase orders from supplier 2 are still in Draft status?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_supplier",
+          "parameters": { "supplier_id": 2 },
+          "purpose": "Retrieve supplier 2's name and contact information"
+        },
+        {
+          "call": 2,
+          "tool": "list_purchase_orders",
+          "parameters": { "supplier_id": 2, "status": "DRAFT" },
+          "purpose": "Fetch draft purchase orders associated with supplier 2"
+        }
+      ],
+      "how_results_are_combined": "Supplier name from call 1 is used as the heading for the draft PO list returned by call 2.",
+      "returned_to_user": "Supplier 2's name and contact details followed by all their draft purchase orders awaiting submission."
+    },
+
+    {
+      "id": 27,
+      "domain": ["Procurement", "Inventory"],
+      "dependency_type": "Aggregation",
+      "query": "Compare the quantity ordered in approved purchase orders for product 9 against its current stock level.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_product",
+          "parameters": { "product_id": 9 },
+          "purpose": "Retrieve product 9's current Quantity on hand"
+        },
+        {
+          "call": 2,
+          "tool": "list_purchase_orders",
+          "parameters": { "status": "APPROVED" },
+          "purpose": "Fetch all approved purchase orders to find those containing product 9"
+        }
+      ],
+      "how_results_are_combined": "Approved PO quantities for product 9 are summed and compared against the current stock Quantity from call 1.",
+      "returned_to_user": "Product 9's current stock level versus total quantity incoming from approved purchase orders."
+    },
+
+    {
+      "id": 28,
+      "domain": ["Inventory"],
+      "dependency_type": "Enrichment",
+      "query": "Give me a stock health overview for product 6, including recent inbound stock movements.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_product",
+          "parameters": { "product_id": 6 },
+          "purpose": "Retrieve product 6's name, SKU, current quantity, and price"
+        },
+        {
+          "call": 2,
+          "tool": "get_stock_movements",
+          "parameters": { "product_id": 6, "movement_type": "IN", "date_from": "2024-01-01" },
+          "purpose": "Fetch all inbound stock movements for product 6 since January 2024"
+        }
+      ],
+      "how_results_are_combined": "Product details from call 1 are combined with inbound movement history from call 2 to form a stock health summary.",
+      "returned_to_user": "Product 6's current stock, SKU, price, and a log of all inbound stock movements since January 2024."
+    },
+
+    {
+      "id": 29,
+      "domain": ["Inventory"],
+      "dependency_type": "Parallel",
+      "query": "Show all products below a quantity of 20 units and all recent stock adjustment movements.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_products",
+          "parameters": { "below_quantity": 20 },
+          "purpose": "Fetch all products with current stock below 20 units"
+        },
+        {
+          "call": 2,
+          "tool": "get_stock_movements",
+          "parameters": { "movement_type": "ADJUSTMENT", "date_from": "2024-01-01" },
+          "purpose": "Fetch all stock adjustment movements recorded in 2024"
+        }
+      ],
+      "how_results_are_combined": "Low-stock products are cross-referenced with adjustment movements to highlight items that were recently adjusted yet still below threshold.",
+      "returned_to_user": "A low-stock alert report listing sub-20-unit products alongside any recent adjustment movements for those products."
+    },
+
+    {
+      "id": 30,
+      "domain": ["Inventory"],
+      "dependency_type": "Enrichment",
+      "query": "What category does product 21 belong to and what are its recent outbound movements?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_product",
+          "parameters": { "product_id": 21 },
+          "purpose": "Retrieve product 21's details including CategoryID"
+        },
+        {
+          "call": 2,
+          "tool": "get_product_category",
+          "parameters": { "category_id": "<CategoryID from call 1>" },
+          "purpose": "Resolve CategoryID to CategoryName"
+        },
+        {
+          "call": 3,
+          "tool": "get_stock_movements",
+          "parameters": { "product_id": 21, "movement_type": "OUT", "date_from": "2024-01-01" },
+          "purpose": "Fetch all outbound stock movements for product 21"
+        }
+      ],
+      "how_results_are_combined": "Category name from call 2 and outbound movement history from call 3 are merged with product details from call 1.",
+      "returned_to_user": "Product 21's name, category, and a full log of outbound stock movements since January 2024."
+    },
+
+    {
+      "id": 31,
+      "domain": ["Inventory"],
+      "dependency_type": "Aggregation",
+      "query": "How many products are currently supplied by supplier 5 and what is the total stock value?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_supplier",
+          "parameters": { "supplier_id": 5 },
+          "purpose": "Retrieve supplier 5's name and contact information"
+        },
+        {
+          "call": 2,
+          "tool": "list_products",
+          "parameters": { "supplier_id": 5 },
+          "purpose": "Fetch all products sourced from supplier 5"
+        }
+      ],
+      "how_results_are_combined": "For each product returned by call 2, Quantity × Price is computed and summed to get total stock value, combined with supplier name from call 1.",
+      "returned_to_user": "Supplier 5's name, the count of products they supply, and the total inventory value of those products."
+    },
+
+    {
+      "id": 32,
+      "domain": ["Inventory"],
+      "dependency_type": "Cross-reference",
+      "query": "List all products in category 3 and identify which ones have had inbound stock movements this year.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_products",
+          "parameters": { "category_id": 3 },
+          "purpose": "Fetch all products belonging to category 3"
+        },
+        {
+          "call": 2,
+          "tool": "get_stock_movements",
+          "parameters": { "movement_type": "IN", "date_from": "2024-01-01" },
+          "purpose": "Fetch all inbound stock movements recorded in 2024"
+        }
+      ],
+      "how_results_are_combined": "Products from call 1 are cross-referenced with ProductIDs in the movements from call 2 to flag which category-3 products have received stock this year.",
+      "returned_to_user": "All category-3 products with a flag indicating whether they received inbound stock in 2024."
+    },
+
+    {
+      "id": 33,
+      "domain": ["Support"],
+      "dependency_type": "Cross-reference",
+      "query": "Show me the profile of customer 6 and all their unresolved support tickets.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 6 },
+          "purpose": "Retrieve customer 6's name, email, and contact information"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 6, "status": "OPEN" },
+          "purpose": "Fetch open support tickets raised by customer 6"
+        }
+      ],
+      "how_results_are_combined": "Customer contact details from call 1 are used as the heading for the support ticket list from call 2.",
+      "returned_to_user": "Customer 6's full profile followed by a list of their currently open support tickets with issue descriptions."
+    },
+
+    {
+      "id": 34,
+      "domain": ["Support", "Sales"],
+      "dependency_type": "Parallel",
+      "query": "List all in-progress support tickets and all processing sales orders so I can see which customers need immediate attention.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_support_tickets",
+          "parameters": { "status": "IN_PROGRESS" },
+          "purpose": "Fetch all support tickets currently being worked on"
+        },
+        {
+          "call": 2,
+          "tool": "list_sales_orders",
+          "parameters": { "status": "PROCESSING" },
+          "purpose": "Fetch all sales orders currently being processed"
+        }
+      ],
+      "how_results_are_combined": "Both lists are joined on CustomerID to highlight customers who simultaneously have an active support issue and an order in processing.",
+      "returned_to_user": "A combined view of customers with in-progress tickets and processing orders, prioritised for customer success review."
+    },
+
+    {
+      "id": 35,
+      "domain": ["Support"],
+      "dependency_type": "Enrichment",
+      "query": "Get the details of support ticket 25 and the customer who raised it.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_support_ticket",
+          "parameters": { "ticket_id": 25 },
+          "purpose": "Retrieve ticket 25's issue description, status, and CustomerID"
+        },
+        {
+          "call": 2,
+          "tool": "get_customer",
+          "parameters": { "customer_id": "<CustomerID from call 1>" },
+          "purpose": "Retrieve the customer's name and contact information"
+        }
+      ],
+      "how_results_are_combined": "Customer details from call 2 are merged with ticket details from call 1 to create a full ticket context view.",
+      "returned_to_user": "Support ticket 25's full issue description and status alongside the raising customer's name, email, and phone."
+    },
+
+    {
+      "id": 36,
+      "domain": ["Support"],
+      "dependency_type": "Aggregation",
+      "query": "How many open versus resolved tickets exist for customer 9?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 9, "status": "OPEN" },
+          "purpose": "Fetch all open tickets for customer 9"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 9, "status": "RESOLVED" },
+          "purpose": "Fetch all resolved tickets for customer 9"
+        }
+      ],
+      "how_results_are_combined": "Counts from both calls are compared to compute ticket resolution rate for customer 9.",
+      "returned_to_user": "Customer 9's total open ticket count vs resolved ticket count with the resolution rate percentage."
+    },
+
+    {
+      "id": 37,
+      "domain": ["Auth"],
+      "dependency_type": "Enrichment",
+      "query": "What permissions are assigned to the role held by user 5?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_user",
+          "parameters": { "user_id": 5 },
+          "purpose": "Retrieve user 5's username, email, and Role"
+        },
+        {
+          "call": 2,
+          "tool": "list_user_roles",
+          "parameters": {},
+          "purpose": "Fetch all roles to resolve the user's Role string to a RoleID"
+        },
+        {
+          "call": 3,
+          "tool": "list_permissions",
+          "parameters": { "role_id": "<RoleID matched from call 2>" },
+          "purpose": "Fetch all permissions assigned to the matched role"
+        }
+      ],
+      "how_results_are_combined": "Role name from call 2 is matched to user's Role from call 1, then permissions from call 3 are appended.",
+      "returned_to_user": "User 5's username, their assigned role name, and a full list of permissions granted to that role."
+    },
+
+    {
+      "id": 38,
+      "domain": ["Auth"],
+      "dependency_type": "Parallel",
+      "query": "Show me all users with the Admin role and all audit log entries for user 2.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_users",
+          "parameters": { "role": "Admin" },
+          "purpose": "Fetch all users assigned the Admin role"
+        },
+        {
+          "call": 2,
+          "tool": "get_audit_logs",
+          "parameters": { "user_id": 2 },
+          "purpose": "Retrieve all audit log entries for user 2"
+        }
+      ],
+      "how_results_are_combined": "Both result sets are returned in separate sections of an access audit report.",
+      "returned_to_user": "A list of all Admin users and a full audit trail of actions performed by user 2."
+    },
+
+    {
+      "id": 39,
+      "domain": ["Auth"],
+      "dependency_type": "Cross-reference",
+      "query": "List all roles in the system and show the permissions assigned to each.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_user_roles",
+          "parameters": {},
+          "purpose": "Fetch all defined roles in the system"
+        },
+        {
+          "call": 2,
+          "tool": "list_permissions",
+          "parameters": { "role_id": "<RoleID from call 1>" },
+          "purpose": "Fetch permissions for each role returned in call 1"
+        }
+      ],
+      "how_results_are_combined": "Permissions from call 2 are grouped under each role from call 1 to form a role-permission matrix.",
+      "returned_to_user": "A complete role-permission matrix showing every role and its associated permissions."
+    },
+
+    {
+      "id": 40,
+      "domain": ["Auth"],
+      "dependency_type": "Enrichment",
+      "query": "Show the audit logs for all actions related to 'DELETE' performed across the system.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_audit_logs",
+          "parameters": { "action": "DELETE" },
+          "purpose": "Fetch all audit log entries where the action was DELETE"
+        },
+        {
+          "call": 2,
+          "tool": "get_user",
+          "parameters": { "user_id": "<UserID from call 1>" },
+          "purpose": "Resolve UserID to username for each audit log entry"
+        }
+      ],
+      "how_results_are_combined": "Usernames from call 2 are matched into the audit entries from call 1 to produce a human-readable deletion audit trail.",
+      "returned_to_user": "A list of all DELETE actions in the audit log enriched with the username of the actor who performed each deletion."
+    }
+
+  ]
+

@@ -1,0 +1,483 @@
+ [
+    {
+      "id": 1,
+      "domain": "HR",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of employee ID 14.",
+      "tool_call": "get_employee(employee_id=14)",
+      "returns": "Returns FirstName, LastName, Email, Phone, JobTitle, Department, HireDate, and Salary for employee ID 14."
+    },
+    {
+      "id": 2,
+      "domain": "HR",
+      "operation_type": "List with filter",
+      "query": "List all employees in the Finance department.",
+      "tool_call": "list_employees(department=\"Finance\")",
+      "returns": "Returns all Employee records where Department is Finance."
+    },
+    {
+      "id": 3,
+      "domain": "HR",
+      "operation_type": "List with filter",
+      "query": "Show me all employees with the job title Sales Manager.",
+      "tool_call": "list_employees(job_title=\"Sales Manager\")",
+      "returns": "Returns all Employee records where JobTitle is Sales Manager."
+    },
+    {
+      "id": 4,
+      "domain": "HR",
+      "operation_type": "Update record",
+      "query": "Update the salary of employee ID 7 to 92000.",
+      "tool_call": "update_employee(employee_id=7, Salary=92000)",
+      "returns": "Updates and confirms the new Salary value for employee ID 7."
+    },
+    {
+      "id": 5,
+      "domain": "HR",
+      "operation_type": "Create record",
+      "query": "Create a payroll entry for employee ID 22 with a salary of 75000 and a pay date of 2024-06-30.",
+      "tool_call": "create_payroll(employee_id=22, salary=75000, pay_date=\"2024-06-30\")",
+      "returns": "Creates and returns the new Payroll record for employee ID 22."
+    },
+    {
+      "id": 6,
+      "domain": "HR",
+      "operation_type": "Fetch by ID",
+      "query": "Get the payroll records for employee ID 9 for the month of 2024-05.",
+      "tool_call": "get_payroll(employee_id=9, month=\"2024-05\")",
+      "returns": "Returns Payroll records for employee ID 9 filtered to May 2024."
+    },
+    {
+      "id": 7,
+      "domain": "HR",
+      "operation_type": "Create record",
+      "query": "Create an expense report for employee ID 31 dated 2024-07-15 with a total amount of 3200.00.",
+      "tool_call": "create_expense_report(employee_id=31, report_date=\"2024-07-15\", total_amount=3200.00)",
+      "returns": "Creates and returns the new ExpenseReport record for employee ID 31."
+    },
+    {
+      "id": 8,
+      "domain": "HR",
+      "operation_type": "List with filter",
+      "query": "Show all expense reports submitted in the month 2024-06.",
+      "tool_call": "get_expense_reports(month=\"2024-06\")",
+      "returns": "Returns all ExpenseReport records for June 2024."
+    },
+    {
+      "id": 9,
+      "domain": "Projects",
+      "operation_type": "Create record",
+      "query": "Create a new project called Office Renovation with a start date of 2024-08-01, end date of 2024-12-31, a budget of 150000, and status PLANNED.",
+      "tool_call": "create_project(project_name=\"Office Renovation\", start_date=\"2024-08-01\", end_date=\"2024-12-31\", budget=150000, status=\"PLANNED\")",
+      "returns": "Creates and returns the new Project record for Office Renovation."
+    },
+    {
+      "id": 10,
+      "domain": "Projects",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of project ID 5.",
+      "tool_call": "get_project(project_id=5)",
+      "returns": "Returns ProjectName, StartDate, EndDate, Budget, and Status for project ID 5."
+    },
+    {
+      "id": 11,
+      "domain": "Projects",
+      "operation_type": "List with filter",
+      "query": "List all projects that are currently IN_PROGRESS.",
+      "tool_call": "list_projects(status=\"IN_PROGRESS\")",
+      "returns": "Returns all Project records with status IN_PROGRESS."
+    },
+    {
+      "id": 12,
+      "domain": "Projects",
+      "operation_type": "Update record",
+      "query": "Update the status of project ID 3 to COMPLETED.",
+      "tool_call": "update_project(project_id=3, Status=\"COMPLETED\")",
+      "returns": "Updates and confirms the new Status for project ID 3."
+    },
+    {
+      "id": 13,
+      "domain": "Projects",
+      "operation_type": "Create record",
+      "query": "Create a task called Design Mockups for project ID 5, assigned to employee ID 18, starting 2024-08-05, due 2024-08-20, with status PENDING.",
+      "tool_call": "create_task(project_id=5, assigned_to=18, task_name=\"Design Mockups\", start_date=\"2024-08-05\", due_date=\"2024-08-20\", status=\"PENDING\")",
+      "returns": "Creates and returns the new Task record under project ID 5."
+    },
+    {
+      "id": 14,
+      "domain": "Projects",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of task ID 27.",
+      "tool_call": "get_task(task_id=27)",
+      "returns": "Returns the full Task record for task ID 27."
+    },
+    {
+      "id": 15,
+      "domain": "Projects",
+      "operation_type": "List with filter",
+      "query": "List all tasks assigned to employee ID 18.",
+      "tool_call": "list_tasks(assigned_to=18)",
+      "returns": "Returns all Task records assigned to employee ID 18."
+    },
+    {
+      "id": 16,
+      "domain": "Projects",
+      "operation_type": "Update record",
+      "query": "Update the status of task ID 12 to IN_PROGRESS.",
+      "tool_call": "update_task(task_id=12, Status=\"IN_PROGRESS\")",
+      "returns": "Updates and confirms the new Status for task ID 12."
+    },
+    {
+      "id": 17,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of invoice ID 55.",
+      "tool_call": "get_invoice(invoice_id=55)",
+      "returns": "Returns OrderID, InvoiceDate, TotalAmount, PaidAmount, DueDate, and Status for invoice ID 55."
+    },
+    {
+      "id": 18,
+      "domain": "Finance",
+      "operation_type": "List with filter",
+      "query": "List all invoices with status OVERDUE.",
+      "tool_call": "list_invoices(status=\"OVERDUE\")",
+      "returns": "Returns all InvoiceMain records with status OVERDUE."
+    },
+    {
+      "id": 19,
+      "domain": "Finance",
+      "operation_type": "List with filter",
+      "query": "List all invoices due before 2024-09-30.",
+      "tool_call": "list_invoices(due_before=\"2024-09-30\")",
+      "returns": "Returns all InvoiceMain records with a DueDate before 2024-09-30."
+    },
+    {
+      "id": 20,
+      "domain": "Finance",
+      "operation_type": "Update record",
+      "query": "Update the status of invoice ID 33 to PAID.",
+      "tool_call": "update_invoice(invoice_id=33, Status=\"PAID\")",
+      "returns": "Updates and confirms the new Status for invoice ID 33."
+    },
+    {
+      "id": 21,
+      "domain": "Finance",
+      "operation_type": "Create record",
+      "query": "Record a payment of 5000.00 for invoice ID 42 on 2024-07-20 via BANK_TRANSFER.",
+      "tool_call": "create_payment(invoice_id=42, payment_date=\"2024-07-20\", amount=5000.00, payment_method=\"BANK_TRANSFER\")",
+      "returns": "Creates and returns the new Payment record linked to invoice ID 42."
+    },
+    {
+      "id": 22,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Show all payments made against invoice ID 42.",
+      "tool_call": "get_payments(invoice_id=42)",
+      "returns": "Returns all Payment records associated with invoice ID 42."
+    },
+    {
+      "id": 23,
+      "domain": "Finance",
+      "operation_type": "Fetch by ID",
+      "query": "Get the budget for department ID 3 for fiscal year 2024.",
+      "tool_call": "get_budget(department_id=3, fiscal_year=2024)",
+      "returns": "Returns the Budget amount for department ID 3 in fiscal year 2024."
+    },
+    {
+      "id": 24,
+      "domain": "Finance",
+      "operation_type": "Create record",
+      "query": "Log a travel expense of 1200.00 under category Travel dated 2024-07-10 with description 'Client site visit to Delhi'.",
+      "tool_call": "create_expense(expense_category=\"Travel\", amount=1200.00, expense_date=\"2024-07-10\", description=\"Client site visit to Delhi\")",
+      "returns": "Creates and returns the new Expense record under the Travel category."
+    },
+    {
+      "id": 25,
+      "domain": "Finance",
+      "operation_type": "List with filter",
+      "query": "List all expenses in the Utilities category.",
+      "tool_call": "list_expenses(category=\"Utilities\")",
+      "returns": "Returns all Expense records categorized as Utilities."
+    },
+    {
+      "id": 26,
+      "domain": "Sales",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of customer ID 8.",
+      "tool_call": "get_customer(customer_id=8)",
+      "returns": "Returns CustomerName, Email, Phone, and Address for customer ID 8."
+    },
+    {
+      "id": 27,
+      "domain": "Sales",
+      "operation_type": "List all",
+      "query": "Show me a list of all customers.",
+      "tool_call": "list_customers()",
+      "returns": "Returns all Customer records in the system."
+    },
+    {
+      "id": 28,
+      "domain": "Sales",
+      "operation_type": "Create record",
+      "query": "Create a new customer named Bright Horizons Ltd with email bh@example.com, phone 9876543210, and address 45 Industrial Estate, Mumbai.",
+      "tool_call": "create_customer(customer_name=\"Bright Horizons Ltd\", email=\"bh@example.com\", phone=\"9876543210\", address=\"45 Industrial Estate, Mumbai\")",
+      "returns": "Creates and returns the new Customer record for Bright Horizons Ltd."
+    },
+    {
+      "id": 29,
+      "domain": "Sales",
+      "operation_type": "Update record",
+      "query": "Update the email of customer ID 12 to newemail@company.com.",
+      "tool_call": "update_customer(customer_id=12, Email=\"newemail@company.com\")",
+      "returns": "Updates and confirms the new Email for customer ID 12."
+    },
+    {
+      "id": 30,
+      "domain": "Sales",
+      "operation_type": "Create record",
+      "query": "Create a sales order for customer ID 8 dated 2024-07-25 with a total amount of 18000.00 and status PENDING.",
+      "tool_call": "create_sales_order(customer_id=8, order_date=\"2024-07-25\", total_amount=18000.00, status=\"PENDING\")",
+      "returns": "Creates and returns the new SalesOrder record for customer ID 8."
+    },
+    {
+      "id": 31,
+      "domain": "Sales",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of sales order ID 19.",
+      "tool_call": "get_sales_order(order_id=19)",
+      "returns": "Returns the full SalesOrder record for order ID 19."
+    },
+    {
+      "id": 32,
+      "domain": "Sales",
+      "operation_type": "List with filter",
+      "query": "List all sales orders with status SHIPPED.",
+      "tool_call": "list_sales_orders(status=\"SHIPPED\")",
+      "returns": "Returns all SalesOrder records with status SHIPPED."
+    },
+    {
+      "id": 33,
+      "domain": "Sales",
+      "operation_type": "Update record",
+      "query": "Update the status of sales order ID 24 to DELIVERED.",
+      "tool_call": "update_sales_order(order_id=24, Status=\"DELIVERED\")",
+      "returns": "Updates and confirms the new Status for sales order ID 24."
+    },
+    {
+      "id": 34,
+      "domain": "Sales",
+      "operation_type": "Create record",
+      "query": "Create a new lead for customer ID 15 sourced from Website, with status NEW and notes 'Interested in enterprise plan'.",
+      "tool_call": "create_lead(customer_id=15, lead_source=\"Website\", status=\"NEW\", notes=\"Interested in enterprise plan\")",
+      "returns": "Creates and returns the new Lead record for customer ID 15."
+    },
+    {
+      "id": 35,
+      "domain": "Procurement",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of supplier ID 6.",
+      "tool_call": "get_supplier(supplier_id=6)",
+      "returns": "Returns SupplierName, ContactName, ContactEmail, and Phone for supplier ID 6."
+    },
+    {
+      "id": 36,
+      "domain": "Procurement",
+      "operation_type": "List all",
+      "query": "Show me all suppliers in the system.",
+      "tool_call": "list_suppliers()",
+      "returns": "Returns all Supplier records in the system."
+    },
+    {
+      "id": 37,
+      "domain": "Procurement",
+      "operation_type": "Create record",
+      "query": "Create a purchase order for supplier ID 6 with order date 2024-08-01 and status DRAFT.",
+      "tool_call": "create_purchase_order(supplier_id=6, order_date=\"2024-08-01\", status=\"DRAFT\")",
+      "returns": "Creates and returns the new PurchaseOrder record for supplier ID 6."
+    },
+    {
+      "id": 38,
+      "domain": "Procurement",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of purchase order ID 44.",
+      "tool_call": "get_purchase_order(purchase_order_id=44)",
+      "returns": "Returns the full PurchaseOrder record for purchase order ID 44."
+    },
+    {
+      "id": 39,
+      "domain": "Procurement",
+      "operation_type": "List with filter",
+      "query": "List all purchase orders with status APPROVED.",
+      "tool_call": "list_purchase_orders(status=\"APPROVED\")",
+      "returns": "Returns all PurchaseOrder records with status APPROVED."
+    },
+    {
+      "id": 40,
+      "domain": "Procurement",
+      "operation_type": "Update record",
+      "query": "Update the status of purchase order ID 29 to SUBMITTED.",
+      "tool_call": "update_purchase_order(purchase_order_id=29, Status=\"SUBMITTED\")",
+      "returns": "Updates and confirms the new Status for purchase order ID 29."
+    },
+    {
+      "id": 41,
+      "domain": "Procurement",
+      "operation_type": "Create record",
+      "query": "Add a line item to purchase order ID 44 for product ID 7, quantity 50, unit price 120.00, and total 6000.00.",
+      "tool_call": "create_purchase_order_detail(purchase_order_id=44, product_id=7, quantity=50, unit_price=120.00, total=6000.00)",
+      "returns": "Creates and returns the new PurchaseOrderDetail record for purchase order ID 44."
+    },
+    {
+      "id": 42,
+      "domain": "Inventory",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of product ID 11.",
+      "tool_call": "get_product(product_id=11)",
+      "returns": "Returns ProductName, SKU, CategoryID, SupplierID, Quantity, and Price for product ID 11."
+    },
+    {
+      "id": 43,
+      "domain": "Inventory",
+      "operation_type": "List with filter",
+      "query": "List all products in category ID 3.",
+      "tool_call": "list_products(category_id=3)",
+      "returns": "Returns all Product records belonging to category ID 3."
+    },
+    {
+      "id": 44,
+      "domain": "Inventory",
+      "operation_type": "List with filter",
+      "query": "Show me all products with stock quantity below 20.",
+      "tool_call": "list_products(below_quantity=20)",
+      "returns": "Returns all Product records where Quantity is less than 20."
+    },
+    {
+      "id": 45,
+      "domain": "Inventory",
+      "operation_type": "Update record",
+      "query": "Update the price of product ID 11 to 349.99.",
+      "tool_call": "update_product(product_id=11, Price=349.99)",
+      "returns": "Updates and confirms the new Price for product ID 11."
+    },
+    {
+      "id": 46,
+      "domain": "Inventory",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of product category ID 2.",
+      "tool_call": "get_product_category(category_id=2)",
+      "returns": "Returns the CategoryName for product category ID 2."
+    },
+    {
+      "id": 47,
+      "domain": "Inventory",
+      "operation_type": "List all",
+      "query": "Show me all product categories.",
+      "tool_call": "list_product_categories()",
+      "returns": "Returns all ProductCategory records in the system."
+    },
+    {
+      "id": 48,
+      "domain": "Inventory",
+      "operation_type": "Create record",
+      "query": "Record an incoming stock movement for product ID 11 with a quantity change of 200 on 2024-07-28.",
+      "tool_call": "create_stock_movement(product_id=11, quantity_change=200, movement_type=\"IN\", movement_date=\"2024-07-28\")",
+      "returns": "Creates and returns the new StockMovement record for product ID 11."
+    },
+    {
+      "id": 49,
+      "domain": "Support",
+      "operation_type": "Create record",
+      "query": "Create a support ticket for customer ID 5 with issue description 'Unable to download invoice PDF' and status OPEN.",
+      "tool_call": "create_support_ticket(customer_id=5, issue_description=\"Unable to download invoice PDF\", status=\"OPEN\")",
+      "returns": "Creates and returns the new SupportTicket for customer ID 5."
+    },
+    {
+      "id": 50,
+      "domain": "Support",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of support ticket ID 17.",
+      "tool_call": "get_support_ticket(ticket_id=17)",
+      "returns": "Returns the full SupportTicket record for ticket ID 17."
+    },
+    {
+      "id": 51,
+      "domain": "Support",
+      "operation_type": "List with filter",
+      "query": "List all support tickets with status IN_PROGRESS.",
+      "tool_call": "list_support_tickets(status=\"IN_PROGRESS\")",
+      "returns": "Returns all SupportTicket records with status IN_PROGRESS."
+    },
+    {
+      "id": 52,
+      "domain": "Support",
+      "operation_type": "List with filter",
+      "query": "Show all support tickets raised by customer ID 5.",
+      "tool_call": "list_support_tickets(customer_id=5)",
+      "returns": "Returns all SupportTicket records associated with customer ID 5."
+    },
+    {
+      "id": 53,
+      "domain": "Support",
+      "operation_type": "Update record",
+      "query": "Update the status of support ticket ID 17 to RESOLVED.",
+      "tool_call": "update_support_ticket(ticket_id=17, Status=\"RESOLVED\")",
+      "returns": "Updates and confirms the new Status for support ticket ID 17."
+    },
+    {
+      "id": 54,
+      "domain": "Auth",
+      "operation_type": "Fetch by ID",
+      "query": "Get the details of user ID 3.",
+      "tool_call": "get_user(user_id=3)",
+      "returns": "Returns Username, Email, and Role for user ID 3."
+    },
+    {
+      "id": 55,
+      "domain": "Auth",
+      "operation_type": "List with filter",
+      "query": "List all users with the role Admin.",
+      "tool_call": "list_users(role=\"Admin\")",
+      "returns": "Returns all User records where Role is Admin."
+    },
+    {
+      "id": 56,
+      "domain": "Auth",
+      "operation_type": "Create record",
+      "query": "Create a new user with username jdoe, password hash abc123hashed, email jdoe@company.com, and role Viewer.",
+      "tool_call": "create_user(username=\"jdoe\", password_hash=\"abc123hashed\", email=\"jdoe@company.com\", role=\"Viewer\")",
+      "returns": "Creates and returns the new User record for jdoe."
+    },
+    {
+      "id": 57,
+      "domain": "Auth",
+      "operation_type": "Update record",
+      "query": "Update the role of user ID 7 to Manager.",
+      "tool_call": "update_user(user_id=7, Role=\"Manager\")",
+      "returns": "Updates and confirms the new Role for user ID 7."
+    },
+    {
+      "id": 58,
+      "domain": "Auth",
+      "operation_type": "List all",
+      "query": "Show me all user roles defined in the system.",
+      "tool_call": "list_user_roles()",
+      "returns": "Returns all UserRole records in the system."
+    },
+    {
+      "id": 59,
+      "domain": "Auth",
+      "operation_type": "Create record",
+      "query": "Create a new user role called Auditor.",
+      "tool_call": "create_user_role(role_name=\"Auditor\")",
+      "returns": "Creates and returns the new UserRole record named Auditor."
+    },
+    {
+      "id": 60,
+      "domain": "Auth",
+      "operation_type": "List with filter",
+      "query": "List all permissions assigned to role ID 4.",
+      "tool_call": "list_permissions(role_id=4)",
+      "returns": "Returns all UserPermission records associated with role ID 4."
+    }
+  ]
+

@@ -1,0 +1,19 @@
+Agent,Model,Valid,Failed,Malformed,Missing,Completion %
+base,Gemma 4 e4b,40,0,0,0,100.0
+base,Granite 4.1 8b,38,2,0,0,95.0
+base,LLaMA 3.1 8b,38,2,0,0,95.0
+base,Mistral 7b,39,1,0,0,97.5
+base,Mistral Nemo 12b,36,4,0,0,90.0
+base,Qwen 3.5 9b,39,1,0,0,97.5
+rag,Gemma 4 e4b,38,2,0,0,95.0
+rag,Granite 4.1 8b,40,0,0,0,100.0
+rag,LLaMA 3.1 8b,39,1,0,0,97.5
+rag,Mistral 7b,23,17,0,0,57.5
+rag,Mistral Nemo 12b,23,17,0,0,57.5
+rag,Qwen 3.5 9b,23,17,0,0,57.5
+route,Gemma 4 e4b,40,0,0,0,100.0
+route,Granite 4.1 8b,36,0,4,0,90.0
+route,LLaMA 3.1 8b,35,1,4,0,87.5
+route,Mistral 7b,39,1,0,0,97.5
+route,Mistral Nemo 12b,35,0,5,0,87.5
+route,Qwen 3.5 9b,39,1,0,0,97.5

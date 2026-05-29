@@ -1,0 +1,2355 @@
+[
+  {
+    "skill_name": "onboard_new_employee_with_payroll",
+    "domain": "HR",
+    "title": "Onboard a new hire by verifying department headcount, creating their employee record, scheduling first-month payroll, and logging the action.",
+    "metadata": {
+      "tags": [
+        "hr",
+        "onboard",
+        "employee",
+        "payroll"
+      ],
+      "trigger_phrases": [
+        "Add a new employee and set up their payroll",
+        "Onboard a new hire in the engineering department",
+        "Create an employee record and schedule their first paycheck"
+      ],
+      "entry_tool": "list_employees"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_employees",
+        "parameters": {
+          "department": "Engineering"
+        },
+        "notes": "Check existing headcount in the target department before onboarding"
+      },
+      {
+        "step_number": 2,
+        "tool": "create_user",
+        "parameters": {
+          "username": "<new_hire_username>",
+          "password_hash": "<hashed_password>",
+          "email": "<new_hire_email>",
+          "role": "Floor Supervisor"
+        },
+        "notes": "Create system login for the new employee"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_payroll",
+        "parameters": {
+          "employee_id": 3,
+          "salary": 72000.0,
+          "pay_date": "2024-06-01"
+        },
+        "notes": "Schedule the first monthly payroll entry for the new hire"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_expense_report",
+        "parameters": {
+          "employee_id": 3,
+          "report_date": "2024-06-30",
+          "total_amount": 450.0
+        },
+        "notes": "Create an initial expense report for onboarding costs (equipment, tools)"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Onboarded new employee and scheduled payroll for employee_id 3"
+        },
+        "notes": "Log the onboarding action for compliance audit trail"
+      }
+    ]
+  },
+  {
+    "skill_name": "salary_revision_and_payroll_update",
+    "domain": "HR",
+    "title": "Review an employee's current salary, apply a raise, create an updated payroll record, and generate an expense report for the adjustment period.",
+    "metadata": {
+      "tags": [
+        "hr",
+        "salary",
+        "raise",
+        "payroll",
+        "update"
+      ],
+      "trigger_phrases": [
+        "Give employee 5 a 10% salary raise and update payroll",
+        "Process a salary revision for the maintenance lead",
+        "Update compensation and regenerate payroll for an employee"
+      ],
+      "entry_tool": "get_employee"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_employee",
+        "parameters": {
+          "employee_id": 5
+        },
+        "notes": "Fetch current employee details including existing salary"
+      },
+      {
+        "step_number": 2,
+        "tool": "update_employee",
+        "parameters": {
+          "employee_id": 5,
+          "Salary": "<step_1_salary * 1.10>"
+        },
+        "notes": "Apply 10% raise to the employee's salary field"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_payroll",
+        "parameters": {
+          "employee_id": 5,
+          "salary": "<from_step_2_new_salary>",
+          "pay_date": "2024-07-01"
+        },
+        "notes": "Record updated payroll with revised salary amount"
+      },
+      {
+        "step_number": 4,
+        "tool": "get_expense_reports",
+        "parameters": {
+          "employee_id": 5,
+          "month": "2024-06"
+        },
+        "notes": "Check if any pending expense reports exist for reconciliation"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Salary revised and payroll updated for employee_id 5"
+        },
+        "notes": "Log the salary change for HR audit purposes"
+      }
+    ]
+  },
+  {
+    "skill_name": "department_expense_report_reconciliation",
+    "domain": "HR",
+    "title": "Pull all employee expense reports for a department, create a consolidated department-level expense entry, and flag overspend against the budget.",
+    "metadata": {
+      "tags": [
+        "hr",
+        "expense",
+        "reconcile",
+        "department",
+        "budget"
+      ],
+      "trigger_phrases": [
+        "Reconcile expense reports for the Supply Chain department",
+        "Summarize employee expenses and compare against department budget",
+        "Consolidate expense claims for a department this quarter"
+      ],
+      "entry_tool": "list_employees"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_employees",
+        "parameters": {
+          "department": "Supply Chain"
+        },
+        "notes": "Get all employees in the Supply Chain department"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_expense_reports",
+        "parameters": {
+          "employee_id": 7,
+          "month": "2024-05"
+        },
+        "notes": "Fetch expense reports for the logistics specialist (employee 7)"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_expense_reports",
+        "parameters": {
+          "employee_id": 8,
+          "month": "2024-05"
+        },
+        "notes": "Fetch expense reports for the procurement manager (employee 8)"
+      },
+      {
+        "step_number": 4,
+        "tool": "get_budget",
+        "parameters": {
+          "department_id": 4,
+          "fiscal_year": 2024
+        },
+        "notes": "Retrieve the allocated budget for the Supply Chain department"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_department_expense",
+        "parameters": {
+          "department_id": 4,
+          "expense_date": "2024-05-31",
+          "amount": "<total_from_steps_2_and_3>",
+          "description": "Consolidated May employee expense reports \u2014 Supply Chain"
+        },
+        "notes": "Create a single department-level expense record for all claims"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Department expense reconciliation completed for Supply Chain department_id 4"
+        },
+        "notes": "Audit trail entry for reconciliation action"
+      }
+    ]
+  },
+  {
+    "skill_name": "employee_role_change_and_payroll_adjustment",
+    "domain": "HR",
+    "title": "Promote an employee to a new job title, update their department, issue a revised payroll record, and create a system report for HR records.",
+    "metadata": {
+      "tags": [
+        "hr",
+        "promotion",
+        "role-change",
+        "payroll"
+      ],
+      "trigger_phrases": [
+        "Promote the assembly supervisor to production manager",
+        "Change an employee's job title and update their pay",
+        "Process an internal promotion with payroll revision"
+      ],
+      "entry_tool": "get_employee"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_employee",
+        "parameters": {
+          "employee_id": 9
+        },
+        "notes": "Fetch current role and salary for the Assembly Supervisor"
+      },
+      {
+        "step_number": 2,
+        "tool": "update_employee",
+        "parameters": {
+          "employee_id": 9,
+          "JobTitle": "Production Manager",
+          "Department": "Production",
+          "Salary": "<from_step_1_salary + 15000>"
+        },
+        "notes": "Update job title, department, and salary for the promotion"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_payroll",
+        "parameters": {
+          "employee_id": 9,
+          "month": "2024-06"
+        },
+        "notes": "Confirm last payroll entry before issuing updated record"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_payroll",
+        "parameters": {
+          "employee_id": 9,
+          "salary": "<from_step_2_new_salary>",
+          "pay_date": "2024-07-01"
+        },
+        "notes": "Issue first payroll at new salary following promotion"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Employee Promotion Report \u2014 Employee 9 \u2014 July 2024"
+        },
+        "notes": "Generate a system report documenting the promotion for HR records"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Promoted employee_id 9 to Production Manager with updated payroll"
+        },
+        "notes": "Audit log for compliance and HR tracking"
+      }
+    ]
+  },
+  {
+    "skill_name": "launch_new_project_with_tasks",
+    "domain": "Projects",
+    "title": "Create a new engineering project, assign four sequential tasks to team members, and log the project kickoff in the audit trail.",
+    "metadata": {
+      "tags": [
+        "projects",
+        "create",
+        "task",
+        "assign"
+      ],
+      "trigger_phrases": [
+        "Kick off a new prototype project and assign tasks to the team",
+        "Create a project for the EV motor bracket and set up initial tasks",
+        "Start a new project and assign tasks to engineers"
+      ],
+      "entry_tool": "create_project"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "create_project",
+        "parameters": {
+          "project_name": "EV Gearbox Prototype Phase 2",
+          "start_date": "2024-06-01",
+          "end_date": "2024-11-30",
+          "budget": 180000.0,
+          "status": "PLANNED"
+        },
+        "notes": "Create the new project record"
+      },
+      {
+        "step_number": 2,
+        "tool": "create_task",
+        "parameters": {
+          "project_id": "<from_step_1>",
+          "assigned_to": 10,
+          "task_name": "Feasibility Study and CAD Scoping",
+          "start_date": "2024-06-01",
+          "due_date": "2024-06-15",
+          "status": "PENDING"
+        },
+        "notes": "Assign feasibility study task to R&D Engineer (employee 10)"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_task",
+        "parameters": {
+          "project_id": "<from_step_1>",
+          "assigned_to": 3,
+          "task_name": "Material Procurement and CNC Setup",
+          "start_date": "2024-06-16",
+          "due_date": "2024-07-10",
+          "status": "PENDING"
+        },
+        "notes": "Assign machining task to CNC Operator (employee 3)"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_task",
+        "parameters": {
+          "project_id": "<from_step_1>",
+          "assigned_to": 4,
+          "task_name": "Quality Inspection \u2014 Prototype Parts",
+          "start_date": "2024-07-11",
+          "due_date": "2024-07-25",
+          "status": "PENDING"
+        },
+        "notes": "Assign QA inspection task to Quality Inspector (employee 4)"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_project",
+        "parameters": {
+          "project_id": "<from_step_1>",
+          "Status": "IN_PROGRESS"
+        },
+        "notes": "Update project status to IN_PROGRESS after task creation"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Launched project EV Gearbox Prototype Phase 2 with 3 tasks assigned"
+        },
+        "notes": "Log project kickoff for audit trail"
+      }
+    ]
+  },
+  {
+    "skill_name": "overdue_task_reassignment",
+    "domain": "Projects",
+    "title": "Find all overdue pending tasks on a project, reassign them to a backup employee, mark prior tasks completed, and update the project status.",
+    "metadata": {
+      "tags": [
+        "projects",
+        "reassign",
+        "task",
+        "overdue"
+      ],
+      "trigger_phrases": [
+        "Reassign all pending tasks on project 3 to another employee",
+        "Move overdue tasks from employee 2 to employee 10",
+        "Handle unfinished tasks on the EV Engine Bracket project"
+      ],
+      "entry_tool": "list_tasks"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_tasks",
+        "parameters": {
+          "project_id": 3,
+          "status": "PENDING"
+        },
+        "notes": "Retrieve all pending tasks on the EV Engine Bracket project"
+      },
+      {
+        "step_number": 2,
+        "tool": "list_tasks",
+        "parameters": {
+          "project_id": 3,
+          "status": "IN_PROGRESS"
+        },
+        "notes": "Also check tasks currently in progress for full workload picture"
+      },
+      {
+        "step_number": 3,
+        "tool": "update_task",
+        "parameters": {
+          "task_id": "<from_step_1_first_task_id>",
+          "assigned_to": 10,
+          "status": "IN_PROGRESS"
+        },
+        "notes": "Reassign first pending task to R&D Engineer (employee 10)"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_task",
+        "parameters": {
+          "task_id": "<from_step_1_second_task_id>",
+          "assigned_to": 10,
+          "status": "IN_PROGRESS"
+        },
+        "notes": "Reassign second pending task to the same backup employee"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_project",
+        "parameters": {
+          "project_id": 3,
+          "Status": "IN_PROGRESS"
+        },
+        "notes": "Confirm project remains active with fresh task assignments"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Overdue tasks on project_id 3 reassigned to employee_id 10"
+        },
+        "notes": "Document reassignment action for project audit trail"
+      }
+    ]
+  },
+  {
+    "skill_name": "complete_project_and_archive",
+    "domain": "Projects + Finance",
+    "title": "Mark all tasks on a project as completed, close the project, generate a final expense report for the project budget, and create an archival system report.",
+    "metadata": {
+      "tags": [
+        "projects",
+        "close",
+        "complete",
+        "finance",
+        "report"
+      ],
+      "trigger_phrases": [
+        "Wrap up project 10 and archive it",
+        "Mark all tasks done, close the calibration project, and generate a final report",
+        "Complete and archive the Machine Tool Calibration Cycle project"
+      ],
+      "entry_tool": "list_tasks"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_tasks",
+        "parameters": {
+          "project_id": 10,
+          "status": "IN_PROGRESS"
+        },
+        "notes": "Find all in-progress tasks on the calibration project"
+      },
+      {
+        "step_number": 2,
+        "tool": "update_task",
+        "parameters": {
+          "task_id": "<from_step_1_task_id>",
+          "status": "COMPLETED"
+        },
+        "notes": "Mark remaining in-progress task as completed"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_project",
+        "parameters": {
+          "project_id": 10
+        },
+        "notes": "Fetch project details including budget for final reporting"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_project",
+        "parameters": {
+          "project_id": 10,
+          "Status": "COMPLETED"
+        },
+        "notes": "Set the project status to COMPLETED"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_expense",
+        "parameters": {
+          "expense_category": "Project Closure",
+          "amount": "<from_step_3_budget>",
+          "expense_date": "2024-05-31",
+          "description": "Final budget reconciliation for Machine Tool Calibration Cycle project_id 10"
+        },
+        "notes": "Record project final budget as an expense for accounting"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Project Closure Report \u2014 Machine Tool Calibration Cycle \u2014 May 2024"
+        },
+        "notes": "Generate archival system report for closed project"
+      },
+      {
+        "step_number": 7,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Project 10 completed and archived with final expense recorded"
+        },
+        "notes": "Audit log entry for project closure compliance"
+      }
+    ]
+  },
+  {
+    "skill_name": "process_overdue_invoice_payment",
+    "domain": "Finance",
+    "title": "Identify all overdue invoices, create a bank transfer payment for the largest one, update the invoice status to paid, and log the action.",
+    "metadata": {
+      "tags": [
+        "finance",
+        "invoice",
+        "payment",
+        "overdue"
+      ],
+      "trigger_phrases": [
+        "Pay all overdue invoices via bank transfer",
+        "Settle the largest outstanding invoice and mark it paid",
+        "Process payment for overdue customer invoices"
+      ],
+      "entry_tool": "list_invoices"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_invoices",
+        "parameters": {
+          "status": "OVERDUE"
+        },
+        "notes": "Retrieve all overdue invoices to identify what needs payment"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_invoice",
+        "parameters": {
+          "invoice_id": "<from_step_1_largest_invoice_id>"
+        },
+        "notes": "Get full details of the highest-value overdue invoice"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_payment",
+        "parameters": {
+          "invoice_id": "<from_step_2_invoice_id>",
+          "payment_date": "2024-06-01T10:00:00",
+          "amount": "<from_step_2_total_amount>",
+          "payment_method": "BANK_TRANSFER"
+        },
+        "notes": "Create a payment record for the full overdue amount via bank transfer"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_invoice",
+        "parameters": {
+          "invoice_id": "<from_step_2_invoice_id>",
+          "Status": "PAID",
+          "PaidAmount": "<from_step_2_total_amount>"
+        },
+        "notes": "Mark the invoice as fully paid"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 10,
+          "action": "Overdue invoice paid via BANK_TRANSFER \u2014 invoice settled in full"
+        },
+        "notes": "Finance director audit log for payment processing"
+      }
+    ]
+  },
+  {
+    "skill_name": "department_budget_review_and_adjustment",
+    "domain": "Finance",
+    "title": "Review a department's current budget, check recent expenses against it, create a new expense entry for an overage, and update the budget accordingly.",
+    "metadata": {
+      "tags": [
+        "finance",
+        "budget",
+        "department",
+        "expense",
+        "adjust"
+      ],
+      "trigger_phrases": [
+        "Check the Production department budget and log a new expense",
+        "Review budget vs actual spend for department 2 and adjust",
+        "Record a cost overrun expense and update the engineering department budget"
+      ],
+      "entry_tool": "get_budget"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_budget",
+        "parameters": {
+          "department_id": 2,
+          "fiscal_year": 2024
+        },
+        "notes": "Fetch the allocated budget for the Engineering department"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_department_expenses",
+        "parameters": {
+          "department_id": 2,
+          "date_from": "2024-01-01",
+          "date_to": "2024-05-31"
+        },
+        "notes": "Retrieve YTD department expenses to calculate remaining budget"
+      },
+      {
+        "step_number": 3,
+        "tool": "list_expenses",
+        "parameters": {
+          "category": "Hardware",
+          "date_from": "2024-05-01",
+          "date_to": "2024-05-31"
+        },
+        "notes": "Cross-check general hardware expenses that may belong to the department"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_department_expense",
+        "parameters": {
+          "department_id": 2,
+          "expense_date": "2024-06-01",
+          "amount": 3500.0,
+          "description": "Emergency 3D printer hardware replacement \u2014 unplanned capital expense"
+        },
+        "notes": "Log the new unbudgeted expense for the department"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_budget",
+        "parameters": {
+          "budget_id": 2,
+          "amount": "<from_step_1_amount - 3500>"
+        },
+        "notes": "Reduce available budget by the new expense amount"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 10,
+          "action": "Department 2 budget adjusted after emergency hardware expense of 3500"
+        },
+        "notes": "Audit trail for budget modification"
+      }
+    ]
+  },
+  {
+    "skill_name": "partial_payment_and_invoice_update",
+    "domain": "Finance",
+    "title": "Retrieve an unpaid invoice, record a partial credit card payment, update the invoice to partially paid status, and schedule a follow-up system report.",
+    "metadata": {
+      "tags": [
+        "finance",
+        "partial-payment",
+        "invoice",
+        "credit-card"
+      ],
+      "trigger_phrases": [
+        "Apply a partial payment to invoice 5 by credit card",
+        "Record half payment on an unpaid invoice and update its status",
+        "Log a partial settlement for a customer invoice"
+      ],
+      "entry_tool": "get_invoice"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_invoice",
+        "parameters": {
+          "invoice_id": 5
+        },
+        "notes": "Retrieve invoice details to confirm amount due and current status"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_payments",
+        "parameters": {
+          "invoice_id": 5
+        },
+        "notes": "Check if any prior partial payments have already been made"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_payment",
+        "parameters": {
+          "invoice_id": 5,
+          "payment_date": "2024-06-10T14:00:00",
+          "amount": "<from_step_1_total_amount * 0.5>",
+          "payment_method": "CREDIT_CARD"
+        },
+        "notes": "Record a 50% partial payment via credit card"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_invoice",
+        "parameters": {
+          "invoice_id": 5,
+          "Status": "PARTIALLY_PAID",
+          "PaidAmount": "<from_step_3_amount>"
+        },
+        "notes": "Update the invoice status and paid amount to reflect partial payment"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Partial Payment Tracking \u2014 Invoice 5 \u2014 June 2024"
+        },
+        "notes": "Create a follow-up report for AR team to track remaining balance"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 10,
+          "action": "Partial payment recorded for invoice_id 5 via CREDIT_CARD"
+        },
+        "notes": "Audit log for finance director records"
+      }
+    ]
+  },
+  {
+    "skill_name": "expense_category_audit_and_report",
+    "domain": "Finance",
+    "title": "Pull all travel and training expenses for a period, compare totals to a department budget, create a consolidated expense, and generate an audit report.",
+    "metadata": {
+      "tags": [
+        "finance",
+        "audit",
+        "expense",
+        "report",
+        "travel"
+      ],
+      "trigger_phrases": [
+        "Audit travel and training expenses for Q2 and compare to budget",
+        "Generate an expense audit report for all travel costs this quarter",
+        "Summarize training and travel spend and check against department budget"
+      ],
+      "entry_tool": "list_expenses"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_expenses",
+        "parameters": {
+          "category": "Travel",
+          "date_from": "2024-04-01",
+          "date_to": "2024-06-30"
+        },
+        "notes": "Retrieve all travel expenses for Q2"
+      },
+      {
+        "step_number": 2,
+        "tool": "list_expenses",
+        "parameters": {
+          "category": "Training",
+          "date_from": "2024-04-01",
+          "date_to": "2024-06-30"
+        },
+        "notes": "Retrieve all training expenses for Q2"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_budget",
+        "parameters": {
+          "department_id": 5,
+          "fiscal_year": 2024
+        },
+        "notes": "Get the Sales department budget to benchmark against expense totals"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_expense",
+        "parameters": {
+          "expense_category": "Travel",
+          "amount": "<total_from_step_1>",
+          "expense_date": "2024-06-30",
+          "description": "Consolidated Q2 travel expense summary for audit purposes"
+        },
+        "notes": "Create a consolidated travel expense record for the audit"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Q2 Travel and Training Expense Audit Report \u2014 2024"
+        },
+        "notes": "Generate the audit system report for finance review"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 10,
+          "action": "Q2 expense audit completed \u2014 travel and training reviewed against department 5 budget"
+        },
+        "notes": "Log completion of the expense audit"
+      }
+    ]
+  },
+  {
+    "skill_name": "lead_to_sales_order_conversion",
+    "domain": "Sales + Finance",
+    "title": "Qualify a new lead, convert it to a sales order with line items, generate an invoice, and record a payment to complete the sales cycle.",
+    "metadata": {
+      "tags": [
+        "sales",
+        "lead",
+        "convert",
+        "order",
+        "invoice"
+      ],
+      "trigger_phrases": [
+        "Convert the qualified lead for Global Motors into a sales order and invoice",
+        "Turn a lead into a full sales order and generate payment",
+        "Complete the lead-to-cash cycle for customer 1"
+      ],
+      "entry_tool": "get_lead"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_lead",
+        "parameters": {
+          "lead_id": 3
+        },
+        "notes": "Fetch the qualified lead details for the customer"
+      },
+      {
+        "step_number": 2,
+        "tool": "update_lead",
+        "parameters": {
+          "lead_id": 3,
+          "status": "QUALIFIED",
+          "notes": "Customer confirmed purchase intent for steel alloy components"
+        },
+        "notes": "Update lead status to reflect qualification confirmation"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_customer",
+        "parameters": {
+          "customer_id": 1
+        },
+        "notes": "Retrieve customer details to populate the sales order"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_sales_order",
+        "parameters": {
+          "customer_id": 1,
+          "order_date": "2024-06-05T09:00:00",
+          "total_amount": 55000.0,
+          "status": "PENDING"
+        },
+        "notes": "Create sales order from the qualified lead"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_sales_order_detail",
+        "parameters": {
+          "order_id": "<from_step_4>",
+          "product_id": 1,
+          "quantity": 200,
+          "unit_price": 125.5,
+          "total": 25100.0
+        },
+        "notes": "Add Grade A Steel Plate line item to the order"
+      },
+      {
+        "step_number": 6,
+        "tool": "update_sales_order",
+        "parameters": {
+          "order_id": "<from_step_4>",
+          "Status": "PROCESSING"
+        },
+        "notes": "Move order into processing after line items are added"
+      },
+      {
+        "step_number": 7,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 5,
+          "action": "Lead 3 converted to sales order and moved to PROCESSING"
+        },
+        "notes": "Sales audit log for CRM tracking"
+      }
+    ]
+  },
+  {
+    "skill_name": "new_customer_onboarding_with_first_order",
+    "domain": "Sales",
+    "title": "Register a new customer, create an initial lead, place their first sales order, add order details, and log the new customer acquisition.",
+    "metadata": {
+      "tags": [
+        "sales",
+        "customer",
+        "onboard",
+        "order",
+        "lead"
+      ],
+      "trigger_phrases": [
+        "Register a new customer and place their first order",
+        "Onboard a new industrial client and create an initial sales order",
+        "Add a new customer, create a lead, and place their opening order"
+      ],
+      "entry_tool": "create_customer"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "create_customer",
+        "parameters": {
+          "customer_name": "<new_customer_name>",
+          "email": "<customer_email>",
+          "phone": "<customer_phone>",
+          "address": "<customer_address>"
+        },
+        "notes": "Register the new customer in the system"
+      },
+      {
+        "step_number": 2,
+        "tool": "create_lead",
+        "parameters": {
+          "customer_id": "<from_step_1>",
+          "lead_source": "Trade Show",
+          "status": "QUALIFIED",
+          "notes": "First contact at industrial expo \u2014 confirmed buyer intent"
+        },
+        "notes": "Create a qualified lead tied to the new customer"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_sales_order",
+        "parameters": {
+          "customer_id": "<from_step_1>",
+          "order_date": "2024-06-10T10:00:00",
+          "total_amount": 28000.0,
+          "status": "PENDING"
+        },
+        "notes": "Place the customer's first sales order"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_sales_order_detail",
+        "parameters": {
+          "order_id": "<from_step_3>",
+          "product_id": 2,
+          "quantity": 60,
+          "unit_price": 450.0,
+          "total": 27000.0
+        },
+        "notes": "Add High Pressure Valve line item to the first order"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_support_ticket",
+        "parameters": {
+          "customer_id": "<from_step_1>",
+          "issue_description": "Welcome onboarding \u2014 assign dedicated account manager and confirm delivery schedule",
+          "status": "OPEN"
+        },
+        "notes": "Open a support ticket for new customer onboarding follow-up"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 5,
+          "action": "New customer registered, lead created, and first sales order placed"
+        },
+        "notes": "Sales audit log for new customer acquisition tracking"
+      }
+    ]
+  },
+  {
+    "skill_name": "sales_order_fulfillment_pipeline",
+    "domain": "Sales + Inventory",
+    "title": "Check product stock, advance a pending sales order through to shipped status, create a stock movement for goods dispatched, and update customer records.",
+    "metadata": {
+      "tags": [
+        "sales",
+        "fulfillment",
+        "inventory",
+        "ship",
+        "order"
+      ],
+      "trigger_phrases": [
+        "Fulfill and ship sales order 7 and update inventory",
+        "Process the pending order and reduce stock on dispatch",
+        "Move a sales order from pending to shipped and deduct inventory"
+      ],
+      "entry_tool": "get_sales_order"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_sales_order",
+        "parameters": {
+          "order_id": 7
+        },
+        "notes": "Retrieve the pending sales order to confirm details"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_sales_order_details",
+        "parameters": {
+          "order_id": 7
+        },
+        "notes": "Get line items to know which products and quantities to deduct"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": 1
+        },
+        "notes": "Check current stock level of the ordered product"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_stock_movement",
+        "parameters": {
+          "product_id": 1,
+          "quantity_change": -70,
+          "movement_type": "OUT",
+          "movement_date": "2024-06-12T08:00:00"
+        },
+        "notes": "Record stock deduction for the dispatched goods (70 units)"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_product",
+        "parameters": {
+          "product_id": 1,
+          "Quantity": "<from_step_3_quantity - 70>"
+        },
+        "notes": "Update product stock level after dispatch"
+      },
+      {
+        "step_number": 6,
+        "tool": "update_sales_order",
+        "parameters": {
+          "order_id": 7,
+          "Status": "SHIPPED"
+        },
+        "notes": "Advance the sales order status to SHIPPED"
+      },
+      {
+        "step_number": 7,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 5,
+          "action": "Sales order 7 fulfilled and shipped \u2014 stock deducted for product_id 1"
+        },
+        "notes": "Log fulfillment action for sales and inventory audit trail"
+      }
+    ]
+  },
+  {
+    "skill_name": "lost_lead_win_back_campaign",
+    "domain": "Sales",
+    "title": "Find all lost leads for a customer, update their status to contacted, create a new qualified lead with updated notes, and open a support ticket for follow-up.",
+    "metadata": {
+      "tags": [
+        "sales",
+        "lead",
+        "winback",
+        "customer",
+        "campaign"
+      ],
+      "trigger_phrases": [
+        "Restart outreach for all lost leads for customer 1",
+        "Run a win-back campaign for leads that were marked lost",
+        "Re-engage lost customer leads and create a follow-up ticket"
+      ],
+      "entry_tool": "list_leads"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_leads",
+        "parameters": {
+          "status": "LOST",
+          "customer_id": 1
+        },
+        "notes": "Find all lost leads associated with Global Motors Corp"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_customer",
+        "parameters": {
+          "customer_id": 1
+        },
+        "notes": "Retrieve customer contact details for personalised outreach"
+      },
+      {
+        "step_number": 3,
+        "tool": "update_lead",
+        "parameters": {
+          "lead_id": "<from_step_1_first_lost_lead_id>",
+          "status": "CONTACTED",
+          "notes": "Re-engaged via direct call \u2014 customer showed renewed interest in 2025 contract"
+        },
+        "notes": "Move first lost lead to CONTACTED status with new notes"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_lead",
+        "parameters": {
+          "customer_id": 1,
+          "lead_source": "Cold Call",
+          "status": "QUALIFIED",
+          "notes": "Win-back lead \u2014 customer re-qualified following pricing renegotiation"
+        },
+        "notes": "Create a fresh qualified lead from the win-back outreach"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_support_ticket",
+        "parameters": {
+          "customer_id": 1,
+          "issue_description": "Win-back campaign follow-up \u2014 schedule Q3 proposal review meeting with sales team",
+          "status": "OPEN"
+        },
+        "notes": "Open support ticket to track follow-up actions for the win-back"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 6,
+          "action": "Win-back campaign initiated for customer_id 1 \u2014 lost lead re-engaged and new lead created"
+        },
+        "notes": "Sales executive audit log for CRM campaign tracking"
+      }
+    ]
+  },
+  {
+    "skill_name": "bulk_order_discount_and_update",
+    "domain": "Sales + Finance",
+    "title": "Review a large pending order, apply a bulk discount by updating line item prices, adjust the order total, and create a revised invoice entry.",
+    "metadata": {
+      "tags": [
+        "sales",
+        "discount",
+        "bulk",
+        "order",
+        "finance"
+      ],
+      "trigger_phrases": [
+        "Apply a 10% bulk discount to the large pending order for customer 1",
+        "Revise pricing on a high-volume sales order and update the invoice",
+        "Give a volume discount on order 8 and regenerate the order total"
+      ],
+      "entry_tool": "get_sales_order"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_sales_order",
+        "parameters": {
+          "order_id": 8
+        },
+        "notes": "Retrieve the large pending sales order"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_sales_order_details",
+        "parameters": {
+          "order_id": 8
+        },
+        "notes": "Get all line items to calculate discount impact"
+      },
+      {
+        "step_number": 3,
+        "tool": "update_sales_order",
+        "parameters": {
+          "order_id": 8,
+          "TotalAmount": "<from_step_1_total_amount * 0.90>"
+        },
+        "notes": "Apply 10% bulk discount to the overall order total"
+      },
+      {
+        "step_number": 4,
+        "tool": "list_invoices",
+        "parameters": {
+          "status": "UNPAID"
+        },
+        "notes": "Find unpaid invoices associated with this order to update"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_invoice",
+        "parameters": {
+          "invoice_id": "<from_step_4_matching_invoice_id>",
+          "TotalAmount": "<from_step_3_discounted_total>"
+        },
+        "notes": "Update the invoice amount to match the discounted order total"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 5,
+          "action": "Bulk discount applied to order_id 8 \u2014 invoice updated to reflect new total"
+        },
+        "notes": "Audit log for pricing modification with management approval context"
+      }
+    ]
+  },
+  {
+    "skill_name": "full_purchase_order_lifecycle",
+    "domain": "Procurement + Inventory",
+    "title": "Create a purchase order for a low-stock product, move it through approval stages to received, add line items, and update inventory on delivery.",
+    "metadata": {
+      "tags": [
+        "procurement",
+        "purchase-order",
+        "inventory",
+        "restock"
+      ],
+      "trigger_phrases": [
+        "Raise a purchase order for product 10 and receive it into stock",
+        "Create and approve a PO for the pneumatic cylinder and update inventory",
+        "Full PO lifecycle from draft to received for restocking"
+      ],
+      "entry_tool": "list_products"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_products",
+        "parameters": {
+          "below_quantity": 50
+        },
+        "notes": "Identify products with critically low stock that need replenishment"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_supplier",
+        "parameters": {
+          "supplier_id": 1
+        },
+        "notes": "Verify supplier details before raising the purchase order"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_purchase_order",
+        "parameters": {
+          "supplier_id": 1,
+          "order_date": "2024-06-01T09:00:00",
+          "status": "DRAFT"
+        },
+        "notes": "Create initial purchase order in DRAFT status"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_purchase_order_detail",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "product_id": 10,
+          "quantity": 50,
+          "unit_price": 135.2,
+          "total": 6760.0
+        },
+        "notes": "Add Pneumatic Cylinder line item to the purchase order"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "Status": "SUBMITTED"
+        },
+        "notes": "Submit the PO for approval"
+      },
+      {
+        "step_number": 6,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "Status": "APPROVED"
+        },
+        "notes": "Approve the submitted PO"
+      },
+      {
+        "step_number": 7,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "Status": "RECEIVED"
+        },
+        "notes": "Mark PO as received once goods arrive"
+      },
+      {
+        "step_number": 8,
+        "tool": "create_stock_movement",
+        "parameters": {
+          "product_id": 10,
+          "quantity_change": 50,
+          "movement_type": "IN",
+          "movement_date": "2024-06-15T10:00:00"
+        },
+        "notes": "Record incoming stock from the received purchase order"
+      }
+    ]
+  },
+  {
+    "skill_name": "supplier_audit_and_po_review",
+    "domain": "Procurement",
+    "title": "List all purchase orders for a supplier, review their details, cancel a draft PO that is no longer needed, and create an audit log of the cancellation.",
+    "metadata": {
+      "tags": [
+        "procurement",
+        "supplier",
+        "audit",
+        "cancel",
+        "review"
+      ],
+      "trigger_phrases": [
+        "Review all POs for supplier 1 and cancel any unnecessary drafts",
+        "Audit Titan Steel purchase orders and cancel pending ones",
+        "Check supplier PO history and cancel an unneeded draft order"
+      ],
+      "entry_tool": "list_purchase_orders"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_purchase_orders",
+        "parameters": {
+          "supplier_id": 1,
+          "status": "DRAFT"
+        },
+        "notes": "Retrieve all DRAFT purchase orders for Titan Steel"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_1_first_draft_id>"
+        },
+        "notes": "Fetch full details of the first draft PO to review its necessity"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_purchase_order_details",
+        "parameters": {
+          "purchase_order_id": "<from_step_2_purchase_order_id>"
+        },
+        "notes": "Inspect line items on the draft PO before deciding to cancel"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_2_purchase_order_id>",
+          "Status": "CANCELLED"
+        },
+        "notes": "Cancel the draft PO that is no longer required"
+      },
+      {
+        "step_number": 5,
+        "tool": "list_purchase_orders",
+        "parameters": {
+          "supplier_id": 1,
+          "status": "APPROVED"
+        },
+        "notes": "Confirm remaining approved POs for the supplier are still active"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 8,
+          "action": "Draft PO cancelled for supplier_id 1 following procurement review"
+        },
+        "notes": "Procurement audit log for the PO cancellation"
+      }
+    ]
+  },
+  {
+    "skill_name": "emergency_restock_procurement",
+    "domain": "Procurement + Inventory",
+    "title": "Detect a critically low-stock product, create an urgent purchase order, fast-track it through approval, receive goods, and update stock levels.",
+    "metadata": {
+      "tags": [
+        "procurement",
+        "restock",
+        "urgent",
+        "inventory",
+        "emergency"
+      ],
+      "trigger_phrases": [
+        "Emergency restock of control circuit boards from the supplier",
+        "Fast-track a PO for product 3 which is critically low on stock",
+        "Urgent procurement: raise, approve, and receive a PO for low-stock electronics"
+      ],
+      "entry_tool": "get_product"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": 3
+        },
+        "notes": "Check current stock level of Control Circuit Boards"
+      },
+      {
+        "step_number": 2,
+        "tool": "list_suppliers",
+        "parameters": {},
+        "notes": "List all available suppliers to confirm ElectroComponents Inc is active"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_purchase_order",
+        "parameters": {
+          "supplier_id": 3,
+          "order_date": "2024-06-03T08:00:00",
+          "status": "DRAFT"
+        },
+        "notes": "Create urgent purchase order with ElectroComponents Inc"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_purchase_order_detail",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "product_id": 3,
+          "quantity": 150,
+          "unit_price": 210.75,
+          "total": 31612.5
+        },
+        "notes": "Add 150 units of Control Circuit Board to the order"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "Status": "SUBMITTED"
+        },
+        "notes": "Submit the urgent PO immediately"
+      },
+      {
+        "step_number": 6,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "Status": "APPROVED"
+        },
+        "notes": "Fast-track approval for the emergency order"
+      },
+      {
+        "step_number": 7,
+        "tool": "update_purchase_order",
+        "parameters": {
+          "purchase_order_id": "<from_step_3>",
+          "Status": "RECEIVED"
+        },
+        "notes": "Mark goods as received on emergency delivery"
+      },
+      {
+        "step_number": 8,
+        "tool": "update_product",
+        "parameters": {
+          "product_id": 3,
+          "Quantity": "<from_step_1_quantity + 150>"
+        },
+        "notes": "Update product stock level to reflect received goods"
+      }
+    ]
+  },
+  {
+    "skill_name": "inventory_cycle_count_adjustment",
+    "domain": "Inventory",
+    "title": "List products below a quantity threshold, retrieve current stock for each low item, record an adjustment movement for a counted discrepancy, and generate a report.",
+    "metadata": {
+      "tags": [
+        "inventory",
+        "cycle-count",
+        "adjustment",
+        "stock"
+      ],
+      "trigger_phrases": [
+        "Run a cycle count for low stock products and apply adjustments",
+        "Audit inventory for items below 50 units and correct discrepancies",
+        "Perform stock count and record any adjustments for mismatched quantities"
+      ],
+      "entry_tool": "list_products"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_products",
+        "parameters": {
+          "below_quantity": 50
+        },
+        "notes": "Identify all products at or below the low-stock threshold"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": "<from_step_1_first_product_id>"
+        },
+        "notes": "Get detailed stock record for the first low-stock product"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_stock_movements",
+        "parameters": {
+          "product_id": "<from_step_2_product_id>",
+          "movement_type": "ADJUSTMENT",
+          "date_from": "2024-01-01"
+        },
+        "notes": "Review prior adjustment movements for audit context"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_stock_movement",
+        "parameters": {
+          "product_id": "<from_step_2_product_id>",
+          "quantity_change": 5,
+          "movement_type": "ADJUSTMENT",
+          "movement_date": "2024-06-15T11:00:00"
+        },
+        "notes": "Record a +5 unit adjustment to correct physical count discrepancy"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_product",
+        "parameters": {
+          "product_id": "<from_step_2_product_id>",
+          "Quantity": "<from_step_2_quantity + 5>"
+        },
+        "notes": "Update product quantity to match the adjusted cycle count"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Inventory Cycle Count Adjustment Report \u2014 June 2024"
+        },
+        "notes": "Generate a system report documenting the cycle count findings"
+      }
+    ]
+  },
+  {
+    "skill_name": "product_category_stock_review",
+    "domain": "Inventory",
+    "title": "List all product categories, retrieve products in a specific category, check stock movement history, and flag any items that have had no inbound movement recently.",
+    "metadata": {
+      "tags": [
+        "inventory",
+        "category",
+        "stock",
+        "review",
+        "movement"
+      ],
+      "trigger_phrases": [
+        "Review stock movement history for all products in the Hydraulics category",
+        "Check which hydraulic products haven't been restocked recently",
+        "Audit stock movements for a product category and flag stagnant items"
+      ],
+      "entry_tool": "list_product_categories"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_product_categories",
+        "parameters": {},
+        "notes": "Retrieve all product categories to identify the target category"
+      },
+      {
+        "step_number": 2,
+        "tool": "list_products",
+        "parameters": {
+          "category_id": 2
+        },
+        "notes": "List all products in the Hydraulics category (category_id 2)"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_stock_movements",
+        "parameters": {
+          "product_id": 2,
+          "movement_type": "IN",
+          "date_from": "2024-03-01"
+        },
+        "notes": "Check inbound stock movements for High Pressure Valve since March"
+      },
+      {
+        "step_number": 4,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": 2
+        },
+        "notes": "Get current stock level to assess reorder urgency"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_stock_movement",
+        "parameters": {
+          "product_id": 2,
+          "quantity_change": -5,
+          "movement_type": "OUT",
+          "movement_date": "2024-06-14T09:00:00"
+        },
+        "notes": "Record a sample-test OUT movement to confirm tracking accuracy"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Hydraulics Category Stock Movement Review \u2014 June 2024"
+        },
+        "notes": "Generate a category-level stock review report for inventory manager"
+      }
+    ]
+  },
+  {
+    "skill_name": "product_price_update_with_supplier_check",
+    "domain": "Inventory + Procurement",
+    "title": "Verify the current supplier for a product, update the product's sale price based on new procurement costs, and log the price change.",
+    "metadata": {
+      "tags": [
+        "inventory",
+        "pricing",
+        "supplier",
+        "update",
+        "procurement"
+      ],
+      "trigger_phrases": [
+        "Update the price of the steel plate product based on new supplier costs",
+        "Revise product pricing after confirming supplier rates",
+        "Adjust the sale price of product 1 to reflect new procurement costs"
+      ],
+      "entry_tool": "get_product"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": 1
+        },
+        "notes": "Retrieve current product details including supplier and price"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_supplier",
+        "parameters": {
+          "supplier_id": "<from_step_1_supplier_id>"
+        },
+        "notes": "Confirm supplier identity and contact details for the product"
+      },
+      {
+        "step_number": 3,
+        "tool": "list_purchase_orders",
+        "parameters": {
+          "supplier_id": "<from_step_2_supplier_id>",
+          "status": "RECEIVED"
+        },
+        "notes": "Review recent received POs to determine latest procurement unit cost"
+      },
+      {
+        "step_number": 4,
+        "tool": "get_purchase_order_details",
+        "parameters": {
+          "purchase_order_id": "<from_step_3_latest_po_id>"
+        },
+        "notes": "Get latest unit price paid to supplier for this product"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_product",
+        "parameters": {
+          "product_id": 1,
+          "Price": "<from_step_4_unit_price * 1.25>"
+        },
+        "notes": "Update the sale price to 25% above the latest procurement cost"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 8,
+          "action": "Product 1 price updated based on latest supplier procurement cost"
+        },
+        "notes": "Audit log for price revision compliance"
+      }
+    ]
+  },
+  {
+    "skill_name": "low_stock_alert_and_reorder_trigger",
+    "domain": "Inventory + Procurement",
+    "title": "Scan for products below a reorder threshold, confirm supplier for the lowest-stock item, automatically raise a draft purchase order, and create a stock movement forecast.",
+    "metadata": {
+      "tags": [
+        "inventory",
+        "reorder",
+        "alert",
+        "procurement",
+        "threshold"
+      ],
+      "trigger_phrases": [
+        "Trigger a reorder for any product below 40 units",
+        "Auto-raise a PO for the most critically low product",
+        "Scan inventory and create a purchase order for items at reorder point"
+      ],
+      "entry_tool": "list_products"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_products",
+        "parameters": {
+          "below_quantity": 40
+        },
+        "notes": "Identify all products at or below the reorder threshold of 40 units"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": "<from_step_1_lowest_quantity_product_id>"
+        },
+        "notes": "Get full details for the most critically low-stock product"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_supplier",
+        "parameters": {
+          "supplier_id": "<from_step_2_supplier_id>"
+        },
+        "notes": "Retrieve supplier details to raise the purchase order"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_purchase_order",
+        "parameters": {
+          "supplier_id": "<from_step_3_supplier_id>",
+          "order_date": "2024-06-05T08:30:00",
+          "status": "DRAFT"
+        },
+        "notes": "Create a draft PO with the product's assigned supplier"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_purchase_order_detail",
+        "parameters": {
+          "purchase_order_id": "<from_step_4>",
+          "product_id": "<from_step_2_product_id>",
+          "quantity": 100,
+          "unit_price": "<from_step_2_price>",
+          "total": "<100 * from_step_2_price>"
+        },
+        "notes": "Add reorder quantity of 100 units to the PO"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 8,
+          "action": "Low stock alert triggered \u2014 draft PO auto-created for critical inventory item"
+        },
+        "notes": "Inventory management audit log for auto-reorder action"
+      }
+    ]
+  },
+  {
+    "skill_name": "stock_movement_history_and_valuation",
+    "domain": "Inventory + Finance",
+    "title": "Pull full stock movement history for a product, calculate net stock change, estimate current inventory value, and record it as a department expense for accounting.",
+    "metadata": {
+      "tags": [
+        "inventory",
+        "valuation",
+        "stock-movement",
+        "finance",
+        "accounting"
+      ],
+      "trigger_phrases": [
+        "Calculate the current stock value of product 8 and record it for accounting",
+        "Get full movement history for deep groove bearings and compute inventory value",
+        "Value the current on-hand inventory for product 8 and post to finance"
+      ],
+      "entry_tool": "get_stock_movements"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_stock_movements",
+        "parameters": {
+          "product_id": 8,
+          "date_from": "2023-01-01"
+        },
+        "notes": "Pull complete movement history for Deep Groove Ball Bearing 6204"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": 8
+        },
+        "notes": "Get current product price and quantity for valuation calculation"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_product_category",
+        "parameters": {
+          "category_id": "<from_step_2_category_id>"
+        },
+        "notes": "Confirm the product category for accurate accounting classification"
+      },
+      {
+        "step_number": 4,
+        "tool": "list_expenses",
+        "parameters": {
+          "category": "Maintenance",
+          "date_from": "2024-01-01",
+          "date_to": "2024-06-30"
+        },
+        "notes": "Cross-reference with maintenance expenses that may relate to this stock"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_department_expense",
+        "parameters": {
+          "department_id": 1,
+          "expense_date": "2024-06-30",
+          "amount": "<from_step_2_quantity * from_step_2_price>",
+          "description": "Inventory valuation entry for Deep Groove Ball Bearing 6204 \u2014 end of H1 2024"
+        },
+        "notes": "Post the inventory valuation to department accounting records"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Inventory Valuation Report \u2014 Product 8 \u2014 H1 2024"
+        },
+        "notes": "Generate formal inventory valuation report for finance"
+      }
+    ]
+  },
+  {
+    "skill_name": "ticket_escalation_and_resolution",
+    "domain": "Support + Sales",
+    "title": "Find all open support tickets for a customer, escalate the oldest one, resolve it, update the customer record, and log the resolution.",
+    "metadata": {
+      "tags": [
+        "support",
+        "ticket",
+        "escalate",
+        "resolve",
+        "customer"
+      ],
+      "trigger_phrases": [
+        "Escalate and resolve the oldest open ticket for customer 1",
+        "Handle open support tickets for Global Motors and close the critical ones",
+        "Escalate unresolved tickets for a customer and mark them resolved"
+      ],
+      "entry_tool": "list_support_tickets"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_support_tickets",
+        "parameters": {
+          "customer_id": 1,
+          "status": "OPEN"
+        },
+        "notes": "Retrieve all open support tickets for Global Motors Corp"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_support_ticket",
+        "parameters": {
+          "ticket_id": "<from_step_1_oldest_ticket_id>"
+        },
+        "notes": "Fetch full details of the oldest open ticket for priority review"
+      },
+      {
+        "step_number": 3,
+        "tool": "update_support_ticket",
+        "parameters": {
+          "ticket_id": "<from_step_2_ticket_id>",
+          "status": "IN_PROGRESS",
+          "issue_description": "<from_step_2_issue> \u2014 ESCALATED: Assigned to senior support team for immediate resolution"
+        },
+        "notes": "Escalate the ticket by updating status and flagging in description"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_support_ticket",
+        "parameters": {
+          "ticket_id": "<from_step_2_ticket_id>",
+          "status": "RESOLVED"
+        },
+        "notes": "Mark the escalated ticket as resolved after action taken"
+      },
+      {
+        "step_number": 5,
+        "tool": "get_customer",
+        "parameters": {
+          "customer_id": 1
+        },
+        "notes": "Retrieve customer contact details to notify them of resolution"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Support ticket escalated and resolved for customer_id 1"
+        },
+        "notes": "Audit trail for support ticket lifecycle"
+      }
+    ]
+  },
+  {
+    "skill_name": "bulk_ticket_close_after_product_fix",
+    "domain": "Support + Inventory",
+    "title": "Find all tickets related to a specific product issue, update the relevant product record, close all related tickets, and generate a product issue resolution report.",
+    "metadata": {
+      "tags": [
+        "support",
+        "bulk-close",
+        "product",
+        "fix",
+        "inventory"
+      ],
+      "trigger_phrases": [
+        "Close all tickets about the pressure valve issue after the fix is deployed",
+        "Resolve all open support tickets related to the HYD valve product",
+        "Bulk-close support tickets after a product defect has been patched"
+      ],
+      "entry_tool": "list_support_tickets"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_support_tickets",
+        "parameters": {
+          "status": "IN_PROGRESS"
+        },
+        "notes": "List all in-progress tickets to find those related to the valve issue"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_support_ticket",
+        "parameters": {
+          "ticket_id": "<from_step_1_valve_related_ticket_id>"
+        },
+        "notes": "Inspect ticket details to confirm it relates to the High Pressure Valve defect"
+      },
+      {
+        "step_number": 3,
+        "tool": "get_product",
+        "parameters": {
+          "product_id": 2
+        },
+        "notes": "Check current state of the High Pressure Valve product record"
+      },
+      {
+        "step_number": 4,
+        "tool": "create_stock_movement",
+        "parameters": {
+          "product_id": 2,
+          "quantity_change": -10,
+          "movement_type": "ADJUSTMENT",
+          "movement_date": "2024-06-16T10:00:00"
+        },
+        "notes": "Remove 10 defective units from stock as part of product fix"
+      },
+      {
+        "step_number": 5,
+        "tool": "update_support_ticket",
+        "parameters": {
+          "ticket_id": "<from_step_2_ticket_id>",
+          "status": "RESOLVED"
+        },
+        "notes": "Resolve the valve-related in-progress ticket"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Product Defect Resolution Report \u2014 High Pressure Valve HYD-VALVE-05 \u2014 June 2024"
+        },
+        "notes": "Generate formal product issue resolution report for quality records"
+      },
+      {
+        "step_number": 7,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "HYD-VALVE defect resolved \u2014 related support tickets closed and defective stock adjusted"
+        },
+        "notes": "Audit log for product issue resolution and support closure"
+      }
+    ]
+  },
+  {
+    "skill_name": "new_customer_issue_triage",
+    "domain": "Support + Sales",
+    "title": "Receive a new customer complaint, create a support ticket, check their order history, open a second ticket for a billing discrepancy, and assign both to the support queue.",
+    "metadata": {
+      "tags": [
+        "support",
+        "triage",
+        "customer",
+        "ticket",
+        "billing"
+      ],
+      "trigger_phrases": [
+        "Triage a new complaint from customer 3 about a missing shipment and billing error",
+        "Open support tickets for a new customer issue involving delivery and invoicing",
+        "Handle a new complaint from TechBuild involving shipping and payment discrepancy"
+      ],
+      "entry_tool": "get_customer"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_customer",
+        "parameters": {
+          "customer_id": 3
+        },
+        "notes": "Retrieve TechBuild Industries contact and account details"
+      },
+      {
+        "step_number": 2,
+        "tool": "list_sales_orders",
+        "parameters": {
+          "customer_id": 3,
+          "status": "SHIPPED"
+        },
+        "notes": "Check recent shipped orders to identify the potentially missing shipment"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_support_ticket",
+        "parameters": {
+          "customer_id": 3,
+          "issue_description": "Customer reports missing shipment for most recent SHIPPED order \u2014 requires logistics investigation",
+          "status": "OPEN"
+        },
+        "notes": "Create the primary support ticket for the missing shipment complaint"
+      },
+      {
+        "step_number": 4,
+        "tool": "list_invoices",
+        "parameters": {
+          "status": "UNPAID"
+        },
+        "notes": "Check unpaid invoices related to the customer to identify billing discrepancy"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_support_ticket",
+        "parameters": {
+          "customer_id": 3,
+          "issue_description": "Billing discrepancy reported \u2014 invoice amount does not match agreed PO value \u2014 requires finance review",
+          "status": "OPEN"
+        },
+        "notes": "Create a second ticket specifically for the billing/invoice discrepancy"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Two support tickets opened for customer_id 3 \u2014 shipping and billing issues triaged"
+        },
+        "notes": "Log the triage action for support management review"
+      }
+    ]
+  },
+  {
+    "skill_name": "new_user_role_and_permission_setup",
+    "domain": "Auth",
+    "title": "Create a new system user, assign them to an appropriate role, grant specific permissions to that role, and log the access provisioning.",
+    "metadata": {
+      "tags": [
+        "auth",
+        "user",
+        "role",
+        "permission",
+        "access"
+      ],
+      "trigger_phrases": [
+        "Create a new Logistics Coordinator user and set up their permissions",
+        "Provision system access for a new user with a specific role",
+        "Add a new user, assign a role, and configure their permissions"
+      ],
+      "entry_tool": "list_user_roles"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "list_user_roles",
+        "parameters": {},
+        "notes": "List all available roles to confirm the target role exists"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_user_role",
+        "parameters": {
+          "role_id": 11
+        },
+        "notes": "Retrieve Logistics Coordinator role details (role_id 11)"
+      },
+      {
+        "step_number": 3,
+        "tool": "create_user",
+        "parameters": {
+          "username": "<new_user_username>",
+          "password_hash": "<hashed_temp_password>",
+          "email": "<new_user_email>",
+          "role": "Logistics Coordinator"
+        },
+        "notes": "Create the new system user with the Logistics Coordinator role"
+      },
+      {
+        "step_number": 4,
+        "tool": "assign_permission",
+        "parameters": {
+          "role_id": 11,
+          "permission_name": "VIEW_CUSTOMERS"
+        },
+        "notes": "Grant the Logistics Coordinator role customer visibility"
+      },
+      {
+        "step_number": 5,
+        "tool": "assign_permission",
+        "parameters": {
+          "role_id": 11,
+          "permission_name": "VIEW_PROJECTS"
+        },
+        "notes": "Grant the role project viewing access for shipment coordination"
+      },
+      {
+        "step_number": 6,
+        "tool": "list_permissions",
+        "parameters": {
+          "role_id": 11
+        },
+        "notes": "Verify all permissions are correctly assigned to the role"
+      },
+      {
+        "step_number": 7,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "New Logistics Coordinator user created and permissions provisioned for role_id 11"
+        },
+        "notes": "Admin audit log for user provisioning compliance"
+      }
+    ]
+  },
+  {
+    "skill_name": "permission_revocation_and_role_downgrade",
+    "domain": "Auth",
+    "title": "Review a user's current permissions, revoke elevated access, downgrade their role, and generate a security audit report.",
+    "metadata": {
+      "tags": [
+        "auth",
+        "revoke",
+        "permission",
+        "role",
+        "security"
+      ],
+      "trigger_phrases": [
+        "Revoke admin permissions from user 7 and downgrade their role",
+        "Remove elevated access for the maintenance engineer user",
+        "Downgrade a user's role and strip their sensitive permissions"
+      ],
+      "entry_tool": "get_user"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_user",
+        "parameters": {
+          "user_id": 7
+        },
+        "notes": "Retrieve current user details for the maintenance engineer"
+      },
+      {
+        "step_number": 2,
+        "tool": "list_permissions",
+        "parameters": {
+          "role_id": 7
+        },
+        "notes": "List all permissions currently assigned to the Maintenance Engineer role"
+      },
+      {
+        "step_number": 3,
+        "tool": "revoke_permission",
+        "parameters": {
+          "permission_id": "<from_step_2_elevated_permission_id>"
+        },
+        "notes": "Revoke the highest-privilege permission from the role"
+      },
+      {
+        "step_number": 4,
+        "tool": "update_user",
+        "parameters": {
+          "user_id": 7,
+          "Role": "Floor Supervisor"
+        },
+        "notes": "Downgrade the user's role from Maintenance Engineer to Floor Supervisor"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Security Access Revocation Report \u2014 User 7 \u2014 June 2024"
+        },
+        "notes": "Create a security audit report documenting the permission changes"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Permissions revoked and role downgraded for user_id 7 \u2014 security review completed"
+        },
+        "notes": "Admin audit log for access control change"
+      }
+    ]
+  },
+  {
+    "skill_name": "system_audit_and_suspicious_activity_report",
+    "domain": "Auth",
+    "title": "Pull recent audit logs for all users, scan for repeated sensitive actions, generate a security anomaly report, and lock a flagged user account.",
+    "metadata": {
+      "tags": [
+        "auth",
+        "audit",
+        "security",
+        "report",
+        "anomaly"
+      ],
+      "trigger_phrases": [
+        "Review audit logs for suspicious activity and generate a security report",
+        "Scan recent user actions for anomalies and flag any suspicious accounts",
+        "Run a security audit on recent system activity and lock a suspect user"
+      ],
+      "entry_tool": "get_audit_logs"
+    },
+    "steps": [
+      {
+        "step_number": 1,
+        "tool": "get_audit_logs",
+        "parameters": {
+          "user_id": null,
+          "action": "Password Reset"
+        },
+        "notes": "Search all audit logs for repeated password reset actions as an anomaly indicator"
+      },
+      {
+        "step_number": 2,
+        "tool": "get_audit_logs",
+        "parameters": {
+          "user_id": null,
+          "action": "Approved Purchase Order"
+        },
+        "notes": "Scan for PO approval actions to detect any unauthorized approvals"
+      },
+      {
+        "step_number": 3,
+        "tool": "list_users",
+        "parameters": {
+          "role": "Admin"
+        },
+        "notes": "List all admin users to cross-reference against suspicious log entries"
+      },
+      {
+        "step_number": 4,
+        "tool": "get_user",
+        "parameters": {
+          "user_id": "<from_step_1_suspicious_user_id>"
+        },
+        "notes": "Retrieve full profile of the user flagged in the anomaly scan"
+      },
+      {
+        "step_number": 5,
+        "tool": "create_system_report",
+        "parameters": {
+          "report_name": "Security Anomaly Detection Report \u2014 June 2024"
+        },
+        "notes": "Generate a formal security report documenting all suspicious activities"
+      },
+      {
+        "step_number": 6,
+        "tool": "create_audit_log",
+        "parameters": {
+          "user_id": 1,
+          "action": "Security audit completed \u2014 anomaly report generated for review by IT and management"
+        },
+        "notes": "Final audit entry confirming the security review was conducted"
+      }
+    ]
+  }
+]

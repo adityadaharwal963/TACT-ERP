@@ -1,0 +1,924 @@
+[
+
+    {
+      "id": 1,
+      "domain": "HR",
+      "dependency_type": "Cross-reference",
+      "query": "Show me all employees in the Assembly department along with their most recent payroll records.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_employees",
+          "parameters": { "department": "Assembly" },
+          "purpose": "Fetch all employees in the Assembly department"
+        },
+        {
+          "call": 2,
+          "tool": "list_payrolls",
+          "parameters": { "pay_date": "2024-08-01" },
+          "purpose": "Fetch payroll records for the most recent pay date"
+        }
+      ],
+      "how_results_are_combined": "Match payroll records to Assembly employees by EmployeeID to build a combined HR + payroll summary.",
+      "returned_to_user": "A list of Assembly department employees with their August 2024 payroll salary amounts."
+    },
+
+    {
+      "id": 2,
+      "domain": "HR",
+      "dependency_type": "Enrichment",
+      "query": "What are the payroll details for the Plant Manager?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_employees",
+          "parameters": { "job_title": "Plant Manager" },
+          "purpose": "Find the employee with job title Plant Manager to get their EmployeeID"
+        },
+        {
+          "call": 2,
+          "tool": "get_payroll",
+          "parameters": { "employee_id": 1 },
+          "purpose": "Fetch all payroll records for EmployeeID 1 (James Smith)"
+        }
+      ],
+      "how_results_are_combined": "The EmployeeID from the first call is used to retrieve the full payroll history for the Plant Manager.",
+      "returned_to_user": "Full payroll history for James Smith, Plant Manager, showing all pay dates and salary amounts."
+    },
+
+    {
+      "id": 3,
+      "domain": "HR",
+      "dependency_type": "Aggregation",
+      "query": "Compare the total expense reports submitted by employee 1 against their recorded salary.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_employee",
+          "parameters": { "employee_id": 1 },
+          "purpose": "Fetch employee salary and details for EmployeeID 1"
+        },
+        {
+          "call": 2,
+          "tool": "get_expense_reports",
+          "parameters": { "employee_id": 1 },
+          "purpose": "Fetch all expense reports submitted by EmployeeID 1"
+        }
+      ],
+      "how_results_are_combined": "Sum all expense report total_amounts and compare against the employee's annual salary to compute an expenses-to-salary ratio.",
+      "returned_to_user": "Employee profile with total expenses claimed vs. annual salary, showing the ratio as a percentage."
+    },
+
+    {
+      "id": 4,
+      "domain": "HR",
+      "dependency_type": "Parallel",
+      "query": "Give me a list of all HR department employees and all expense reports filed in January 2024.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_employees",
+          "parameters": { "department": "Human Resources" },
+          "purpose": "Fetch all employees in the Human Resources department"
+        },
+        {
+          "call": 2,
+          "tool": "get_expense_reports",
+          "parameters": { "month": "2024-01" },
+          "purpose": "Fetch all expense reports for January 2024"
+        }
+      ],
+      "how_results_are_combined": "Cross-reference expense reports with HR employees to identify which HR staff filed reports in January 2024.",
+      "returned_to_user": "HR department employee list annotated with their January 2024 expense report totals where applicable."
+    },
+
+    {
+      "id": 5,
+      "domain": "HR",
+      "dependency_type": "Enrichment",
+      "query": "Show me the expense reports for the Financial Controller.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_employees",
+          "parameters": { "job_title": "Financial Controller" },
+          "purpose": "Find the Financial Controller's EmployeeID"
+        },
+        {
+          "call": 2,
+          "tool": "get_expense_reports",
+          "parameters": { "employee_id": 13 },
+          "purpose": "Fetch all expense reports for EmployeeID 13 (Richard Gonzalez)"
+        }
+      ],
+      "how_results_are_combined": "The EmployeeID from the first call is passed directly into the expense report fetch.",
+      "returned_to_user": "All expense reports filed by Richard Gonzalez, Financial Controller, with report dates and total amounts."
+    },
+
+    {
+      "id": 6,
+      "domain": "Projects",
+      "dependency_type": "Enrichment",
+      "query": "List all tasks for the Assembly Line Alpha Upgrade project and show which ones are still pending.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_projects",
+          "parameters": { "status": "IN_PROGRESS" },
+          "purpose": "Fetch in-progress projects to locate the Assembly Line Alpha Upgrade (ProjectID 1)"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "project_id": 1, "status": "PENDING" },
+          "purpose": "Fetch all pending tasks for ProjectID 1"
+        }
+      ],
+      "how_results_are_combined": "ProjectID from the first call is used to filter pending tasks in the second call.",
+      "returned_to_user": "A list of all pending tasks under the Assembly Line Alpha Upgrade project, with due dates and assigned employees."
+    },
+
+    {
+      "id": 7,
+      "domain": "Projects",
+      "dependency_type": "Aggregation",
+      "query": "How does the Cloud ERP System Migration project's budget compare to the Solar Panel Energy Initiative?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_project",
+          "parameters": { "project_id": 9 },
+          "purpose": "Fetch details for Cloud ERP System Migration (ProjectID 9)"
+        },
+        {
+          "call": 2,
+          "tool": "get_project",
+          "parameters": { "project_id": 5 },
+          "purpose": "Fetch details for Solar Panel Energy Initiative (ProjectID 5)"
+        }
+      ],
+      "how_results_are_combined": "Compare budget, start date, end date, and status fields side by side for both projects.",
+      "returned_to_user": "A side-by-side comparison of the two projects showing budget, timeline, and current status."
+    },
+
+    {
+      "id": 8,
+      "domain": "Projects",
+      "dependency_type": "Cross-reference",
+      "query": "Show me all tasks assigned to employee 1 along with the project they belong to.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_tasks",
+          "parameters": { "assigned_to": 1 },
+          "purpose": "Fetch all tasks assigned to EmployeeID 1 (James Smith)"
+        },
+        {
+          "call": 2,
+          "tool": "get_project",
+          "parameters": { "project_id": 1 },
+          "purpose": "Fetch the project details for ProjectID 1 referenced in the tasks"
+        }
+      ],
+      "how_results_are_combined": "Enrich each task record with the project name and status by joining on ProjectID.",
+      "returned_to_user": "All tasks assigned to James Smith with their associated project name, status, and due dates."
+    },
+
+    {
+      "id": 9,
+      "domain": "Projects",
+      "dependency_type": "Parallel",
+      "query": "Give me an overview of all in-progress projects and any tasks currently marked as in-progress.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_projects",
+          "parameters": { "status": "IN_PROGRESS" },
+          "purpose": "Fetch all currently in-progress projects"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "status": "IN_PROGRESS" },
+          "purpose": "Fetch all tasks currently in progress"
+        }
+      ],
+      "how_results_are_combined": "Present projects and their matching in-progress tasks side by side for operational visibility.",
+      "returned_to_user": "A combined dashboard showing all active projects alongside their currently in-progress tasks."
+    },
+
+    {
+      "id": 10,
+      "domain": "Projects",
+      "dependency_type": "Enrichment",
+      "query": "What is the full details of the Warehouse Automation Implementation project and how many tasks are completed?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_project",
+          "parameters": { "project_id": 4 },
+          "purpose": "Fetch full project details for Warehouse Automation Implementation (ProjectID 4)"
+        },
+        {
+          "call": 2,
+          "tool": "list_tasks",
+          "parameters": { "project_id": 4, "status": "COMPLETED" },
+          "purpose": "Fetch all completed tasks under ProjectID 4"
+        }
+      ],
+      "how_results_are_combined": "Attach the count of completed tasks to the project record to show completion progress.",
+      "returned_to_user": "Project details for Warehouse Automation Implementation including budget, timeline, and number of completed tasks."
+    },
+
+    {
+      "id": 11,
+      "domain": "Finance",
+      "dependency_type": "Aggregation",
+      "query": "What is the budget for department 1 in 2024 and how much has been spent so far?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_budget",
+          "parameters": { "department_id": 1, "fiscal_year": 2024 },
+          "purpose": "Fetch the 2024 budget allocation for department 1"
+        },
+        {
+          "call": 2,
+          "tool": "get_department_expenses",
+          "parameters": { "department_id": 1, "date_from": "2024-01-01", "date_to": "2024-12-31" },
+          "purpose": "Fetch all department expenses for department 1 in 2024"
+        }
+      ],
+      "how_results_are_combined": "Sum all department expenses and subtract from the budget amount to compute remaining budget.",
+      "returned_to_user": "Department 1's 2024 budget, total expenditure to date, and remaining balance."
+    },
+
+    {
+      "id": 12,
+      "domain": "Finance",
+      "dependency_type": "Enrichment",
+      "query": "Show all payments made against invoice 2.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_invoice",
+          "parameters": { "invoice_id": 2 },
+          "purpose": "Fetch invoice details for InvoiceID 2 including TotalAmount and PaidAmount"
+        },
+        {
+          "call": 2,
+          "tool": "get_payments",
+          "parameters": { "invoice_id": 2 },
+          "purpose": "Fetch all Payment records associated with InvoiceID 2"
+        }
+      ],
+      "how_results_are_combined": "Combine invoice header data with its payment records to show invoice status and payment history.",
+      "returned_to_user": "Invoice 2 summary with total amount, paid amount, and a full list of individual payments with dates and methods."
+    },
+
+    {
+      "id": 13,
+      "domain": "Finance",
+      "dependency_type": "Parallel",
+      "query": "Show me all travel expenses and all software expenses from Q1 2024.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_expenses",
+          "parameters": { "category": "Travel", "date_from": "2024-01-01", "date_to": "2024-03-31" },
+          "purpose": "Fetch all Travel category expenses in Q1 2024"
+        },
+        {
+          "call": 2,
+          "tool": "list_expenses",
+          "parameters": { "category": "Software", "date_from": "2024-01-01", "date_to": "2024-03-31" },
+          "purpose": "Fetch all Software category expenses in Q1 2024"
+        }
+      ],
+      "how_results_are_combined": "Combine both expense lists and compute totals per category for a Q1 spend breakdown.",
+      "returned_to_user": "Q1 2024 expense breakdown showing total Travel spend vs. total Software spend with individual line items."
+    },
+
+    {
+      "id": 14,
+      "domain": "Finance",
+      "dependency_type": "Aggregation",
+      "query": "Compare the budget of department 5 against its actual department expenses for 2024.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_budget",
+          "parameters": { "department_id": 5, "fiscal_year": 2024 },
+          "purpose": "Fetch the 2024 budget for department 5"
+        },
+        {
+          "call": 2,
+          "tool": "get_department_expenses",
+          "parameters": { "department_id": 5, "date_from": "2024-01-01", "date_to": "2024-12-31" },
+          "purpose": "Fetch all expenses recorded for department 5 in 2024"
+        }
+      ],
+      "how_results_are_combined": "Sum total department expenses and compare against budget to calculate variance and utilization percentage.",
+      "returned_to_user": "Department 5's budget amount, total expenses, variance (over/under), and budget utilization percentage for 2024."
+    },
+
+    {
+      "id": 15,
+      "domain": "Finance",
+      "dependency_type": "Parallel",
+      "query": "List all unpaid invoices and all overdue invoices so I can prioritize collections.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_invoices",
+          "parameters": { "status": "UNPAID" },
+          "purpose": "Fetch all invoices with UNPAID status"
+        },
+        {
+          "call": 2,
+          "tool": "list_invoices",
+          "parameters": { "status": "OVERDUE" },
+          "purpose": "Fetch all invoices with OVERDUE status"
+        }
+      ],
+      "how_results_are_combined": "Merge both lists and sort by DueDate to create a prioritized collections pipeline.",
+      "returned_to_user": "A combined list of all unpaid and overdue invoices sorted by due date for collections prioritization."
+    },
+
+    {
+      "id": 16,
+      "domain": "Finance",
+      "dependency_type": "Cross-reference",
+      "query": "Show me the training expenses from April 2024 alongside the maintenance expenses from the same period.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_expenses",
+          "parameters": { "category": "Training", "date_from": "2024-04-01", "date_to": "2024-04-30" },
+          "purpose": "Fetch Training category expenses for April 2024"
+        },
+        {
+          "call": 2,
+          "tool": "list_expenses",
+          "parameters": { "category": "Maintenance", "date_from": "2024-04-01", "date_to": "2024-04-30" },
+          "purpose": "Fetch Maintenance category expenses for April 2024"
+        }
+      ],
+      "how_results_are_combined": "Present both expense lists side by side with totals for a category comparison in April 2024.",
+      "returned_to_user": "April 2024 expense comparison: total Training spend vs. total Maintenance spend with itemized records."
+    },
+
+    {
+      "id": 17,
+      "domain": "Sales",
+      "dependency_type": "Cross-reference",
+      "query": "Show me all open support tickets for Global Motors Corp.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 1 },
+          "purpose": "Fetch customer details for Global Motors Corp (CustomerID 1)"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 1, "status": "OPEN" },
+          "purpose": "Fetch all OPEN support tickets for CustomerID 1"
+        }
+      ],
+      "how_results_are_combined": "Attach the customer name and contact information to the list of open tickets.",
+      "returned_to_user": "Global Motors Corp's profile alongside all currently open support tickets with issue descriptions."
+    },
+
+    {
+      "id": 18,
+      "domain": "Sales",
+      "dependency_type": "Enrichment",
+      "query": "Give me a detailed line-item breakdown of sales order 3.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_sales_order",
+          "parameters": { "order_id": 3 },
+          "purpose": "Fetch header details for SalesOrder 3 including status and total amount"
+        },
+        {
+          "call": 2,
+          "tool": "get_sales_order_details",
+          "parameters": { "order_id": 3 },
+          "purpose": "Fetch all line items for SalesOrder 3"
+        }
+      ],
+      "how_results_are_combined": "Attach the order header (date, status, total) to the list of line items for a complete order view.",
+      "returned_to_user": "Sales order 3 with full header details and all line items including product, quantity, unit price, and totals."
+    },
+
+    {
+      "id": 19,
+      "domain": "Sales",
+      "dependency_type": "Parallel",
+      "query": "Show me all leads currently in negotiation and all leads that have been lost.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_leads",
+          "parameters": { "status": "NEGOTIATION" },
+          "purpose": "Fetch all leads currently at the NEGOTIATION stage"
+        },
+        {
+          "call": 2,
+          "tool": "list_leads",
+          "parameters": { "status": "LOST" },
+          "purpose": "Fetch all leads that have been marked LOST"
+        }
+      ],
+      "how_results_are_combined": "Present both lead lists with counts to provide a win/loss pipeline comparison.",
+      "returned_to_user": "Two lists: active negotiation leads vs. lost leads, with sources and notes for each."
+    },
+
+    {
+      "id": 20,
+      "domain": "Sales",
+      "dependency_type": "Aggregation",
+      "query": "What is the total value of all pending sales orders compared to already delivered ones?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_sales_orders",
+          "parameters": { "status": "PENDING" },
+          "purpose": "Fetch all sales orders with PENDING status"
+        },
+        {
+          "call": 2,
+          "tool": "list_sales_orders",
+          "parameters": { "status": "DELIVERED" },
+          "purpose": "Fetch all sales orders with DELIVERED status"
+        }
+      ],
+      "how_results_are_combined": "Sum TotalAmount for each group and present as a comparative revenue snapshot.",
+      "returned_to_user": "Total value of pending orders vs. total value of delivered orders, showing pipeline vs. realized revenue."
+    },
+
+    {
+      "id": 21,
+      "domain": "Sales",
+      "dependency_type": "Enrichment",
+      "query": "What leads exist for customer 1 and what is their current status?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 1 },
+          "purpose": "Fetch details for CustomerID 1 (Global Motors Corp)"
+        },
+        {
+          "call": 2,
+          "tool": "list_leads",
+          "parameters": { "customer_id": 1 },
+          "purpose": "Fetch all leads associated with CustomerID 1"
+        }
+      ],
+      "how_results_are_combined": "Combine customer profile with their full lead history showing source, status, and notes per lead.",
+      "returned_to_user": "Global Motors Corp's contact details along with all associated leads grouped by status."
+    },
+
+    {
+      "id": 22,
+      "domain": "Sales",
+      "dependency_type": "Cross-reference",
+      "query": "Show me all shipped orders and verify whether they have an associated invoice.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_sales_orders",
+          "parameters": { "status": "SHIPPED" },
+          "purpose": "Fetch all sales orders with SHIPPED status"
+        },
+        {
+          "call": 2,
+          "tool": "list_invoices",
+          "parameters": { "status": "PAID" },
+          "purpose": "Fetch all PAID invoices to cross-reference against shipped orders"
+        }
+      ],
+      "how_results_are_combined": "Match shipped orders to paid invoices by OrderID to identify any shipped orders lacking a paid invoice.",
+      "returned_to_user": "List of shipped orders with their invoice status, highlighting any that are shipped but not yet invoiced or paid."
+    },
+
+    {
+      "id": 23,
+      "domain": "Procurement",
+      "dependency_type": "Enrichment",
+      "query": "Show me the full details of purchase order 1 including all line items.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_purchase_order",
+          "parameters": { "purchase_order_id": 1 },
+          "purpose": "Fetch header details for PurchaseOrder 1 including supplier and status"
+        },
+        {
+          "call": 2,
+          "tool": "get_purchase_order_details",
+          "parameters": { "purchase_order_id": 1 },
+          "purpose": "Fetch all line items for PurchaseOrder 1"
+        }
+      ],
+      "how_results_are_combined": "Attach the PO header to its line items to produce a complete purchase order document.",
+      "returned_to_user": "Complete purchase order 1 with supplier info, order date, status, and all product line items with quantities and prices."
+    },
+
+    {
+      "id": 24,
+      "domain": "Procurement",
+      "dependency_type": "Parallel",
+      "query": "List all draft purchase orders and all submitted purchase orders so procurement can review the pipeline.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_purchase_orders",
+          "parameters": { "status": "DRAFT" },
+          "purpose": "Fetch all purchase orders in DRAFT status"
+        },
+        {
+          "call": 2,
+          "tool": "list_purchase_orders",
+          "parameters": { "status": "SUBMITTED" },
+          "purpose": "Fetch all purchase orders in SUBMITTED status"
+        }
+      ],
+      "how_results_are_combined": "Combine both lists with counts to give procurement a full pipeline view of orders awaiting action.",
+      "returned_to_user": "Two grouped lists of purchase orders: drafts awaiting submission and submitted orders awaiting approval."
+    },
+
+    {
+      "id": 25,
+      "domain": "Procurement",
+      "dependency_type": "Cross-reference",
+      "query": "Show me the contact details for supplier 1 and all their received purchase orders.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_supplier",
+          "parameters": { "supplier_id": 1 },
+          "purpose": "Fetch contact details for SupplierID 1 (Titan Steel)"
+        },
+        {
+          "call": 2,
+          "tool": "list_purchase_orders",
+          "parameters": { "supplier_id": 1, "status": "RECEIVED" },
+          "purpose": "Fetch all RECEIVED purchase orders from SupplierID 1"
+        }
+      ],
+      "how_results_are_combined": "Combine supplier profile with their received order history for a supplier performance snapshot.",
+      "returned_to_user": "Titan Steel's contact information alongside all their received purchase orders with dates and statuses."
+    },
+
+    {
+      "id": 26,
+      "domain": "Procurement",
+      "dependency_type": "Aggregation",
+      "query": "What is the total value of all approved purchase orders from supplier 1?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_purchase_orders",
+          "parameters": { "supplier_id": 1, "status": "APPROVED" },
+          "purpose": "Fetch all APPROVED purchase orders from SupplierID 1"
+        },
+        {
+          "call": 2,
+          "tool": "get_purchase_order_details",
+          "parameters": { "purchase_order_id": 4 },
+          "purpose": "Fetch line item totals for an approved PO (PurchaseOrderID 4) to compute value"
+        }
+      ],
+      "how_results_are_combined": "Sum the Total field across all purchase order detail records for approved POs to compute aggregate value.",
+      "returned_to_user": "Total monetary value of all approved purchase orders from Titan Steel."
+    },
+
+    {
+      "id": 27,
+      "domain": "Procurement",
+      "dependency_type": "Enrichment",
+      "query": "Which products are included in purchase order 5 and who is the supplier?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_purchase_order",
+          "parameters": { "purchase_order_id": 5 },
+          "purpose": "Fetch PurchaseOrder 5 to get SupplierID and status"
+        },
+        {
+          "call": 2,
+          "tool": "get_purchase_order_details",
+          "parameters": { "purchase_order_id": 5 },
+          "purpose": "Fetch all line items for PurchaseOrder 5"
+        }
+      ],
+      "how_results_are_combined": "Join the PO header's supplier ID with the line items to show supplier context alongside the ordered products.",
+      "returned_to_user": "Purchase order 5 details: supplier name, order status, and all ordered products with quantities and unit prices."
+    },
+
+    {
+      "id": 28,
+      "domain": "Inventory",
+      "dependency_type": "Enrichment",
+      "query": "Show me the full profile of product 1 including its category name.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_product",
+          "parameters": { "product_id": 1 },
+          "purpose": "Fetch product details for ProductID 1 including CategoryID"
+        },
+        {
+          "call": 2,
+          "tool": "get_product_category",
+          "parameters": { "category_id": 1 },
+          "purpose": "Fetch category name for CategoryID 1 (Raw Metals)"
+        }
+      ],
+      "how_results_are_combined": "Replace the CategoryID in the product record with the human-readable CategoryName.",
+      "returned_to_user": "Full product profile for Grade A Steel Plate with category name, SKU, quantity, and price."
+    },
+
+    {
+      "id": 29,
+      "domain": "Inventory",
+      "dependency_type": "Aggregation",
+      "query": "Show recent stock inflows and outflows for product 1 so I can assess inventory movement.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_stock_movements",
+          "parameters": { "product_id": 1, "movement_type": "IN", "date_from": "2024-01-01" },
+          "purpose": "Fetch all inbound stock movements for ProductID 1 from 2024"
+        },
+        {
+          "call": 2,
+          "tool": "get_stock_movements",
+          "parameters": { "product_id": 1, "movement_type": "OUT", "date_from": "2024-01-01" },
+          "purpose": "Fetch all outbound stock movements for ProductID 1 from 2024"
+        }
+      ],
+      "how_results_are_combined": "Sum IN quantities and OUT quantities separately, then compute net movement to assess stock health.",
+      "returned_to_user": "Stock movement summary for Grade A Steel Plate: total units received, total units shipped, and net change since January 2024."
+    },
+
+    {
+      "id": 30,
+      "domain": "Inventory",
+      "dependency_type": "Parallel",
+      "query": "List all product categories and all current products so I can map products to their categories.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_product_categories",
+          "parameters": {},
+          "purpose": "Fetch all product categories"
+        },
+        {
+          "call": 2,
+          "tool": "list_products",
+          "parameters": {},
+          "purpose": "Fetch all products with their CategoryIDs"
+        }
+      ],
+      "how_results_are_combined": "Join products to categories on CategoryID to produce a category-grouped product listing.",
+      "returned_to_user": "Complete product catalog organized by category, showing each product's name, SKU, quantity, and price."
+    },
+
+    {
+      "id": 31,
+      "domain": "Inventory",
+      "dependency_type": "Cross-reference",
+      "query": "Which products supplied by supplier 1 are currently in stock and what are their quantities?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_supplier",
+          "parameters": { "supplier_id": 1 },
+          "purpose": "Fetch details for SupplierID 1 (Titan Steel)"
+        },
+        {
+          "call": 2,
+          "tool": "list_products",
+          "parameters": { "supplier_id": 1 },
+          "purpose": "Fetch all products sourced from SupplierID 1"
+        }
+      ],
+      "how_results_are_combined": "Combine supplier info with the product list to show a supplier-product inventory view.",
+      "returned_to_user": "Titan Steel's contact details alongside all products sourced from them with current quantities and prices."
+    },
+
+    {
+      "id": 32,
+      "domain": "Inventory",
+      "dependency_type": "Enrichment",
+      "query": "What is the stock movement history for the Grade A Steel Plate since November 2023?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_product",
+          "parameters": { "product_id": 1 },
+          "purpose": "Fetch current stock details for ProductID 1 (Grade A Steel Plate)"
+        },
+        {
+          "call": 2,
+          "tool": "get_stock_movements",
+          "parameters": { "product_id": 1, "date_from": "2023-11-01" },
+          "purpose": "Fetch all stock movements for ProductID 1 since November 2023"
+        }
+      ],
+      "how_results_are_combined": "Present current stock level alongside the full movement history to show how stock reached its current quantity.",
+      "returned_to_user": "Grade A Steel Plate's current quantity with a chronological log of all stock movements since November 2023."
+    },
+
+    {
+      "id": 33,
+      "domain": "Support",
+      "dependency_type": "Cross-reference",
+      "query": "Show me all in-progress support tickets for customer 1 along with their contact details.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 1 },
+          "purpose": "Fetch contact details for CustomerID 1 (Global Motors Corp)"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 1, "status": "IN_PROGRESS" },
+          "purpose": "Fetch all IN_PROGRESS support tickets for CustomerID 1"
+        }
+      ],
+      "how_results_are_combined": "Attach customer contact info to the list of in-progress tickets for the support team's use.",
+      "returned_to_user": "Global Motors Corp's email and phone number alongside all support tickets currently being worked on."
+    },
+
+    {
+      "id": 34,
+      "domain": "Support",
+      "dependency_type": "Parallel",
+      "query": "Give me a count and list of all open tickets versus all resolved tickets across all customers.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_support_tickets",
+          "parameters": { "status": "OPEN" },
+          "purpose": "Fetch all OPEN support tickets"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "status": "RESOLVED" },
+          "purpose": "Fetch all RESOLVED support tickets"
+        }
+      ],
+      "how_results_are_combined": "Count and list both groups side by side to provide a support queue health overview.",
+      "returned_to_user": "Total count and list of open support tickets vs. resolved tickets, showing issue descriptions and customer IDs."
+    },
+
+    {
+      "id": 35,
+      "domain": "Support",
+      "dependency_type": "Aggregation",
+      "query": "How many support tickets does customer 1 have in each status?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 1, "status": "OPEN" },
+          "purpose": "Fetch all OPEN tickets for CustomerID 1"
+        },
+        {
+          "call": 2,
+          "tool": "list_support_tickets",
+          "parameters": { "customer_id": 1, "status": "CLOSED" },
+          "purpose": "Fetch all CLOSED tickets for CustomerID 1"
+        }
+      ],
+      "how_results_are_combined": "Count tickets in each status group for customer 1 to produce a ticket status distribution.",
+      "returned_to_user": "Ticket status breakdown for Global Motors Corp: counts of open, closed tickets with issue descriptions."
+    },
+
+    {
+      "id": 36,
+      "domain": "Support",
+      "dependency_type": "Enrichment",
+      "query": "Show me the details of support ticket 2 along with the customer's contact information.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "get_support_ticket",
+          "parameters": { "ticket_id": 2 },
+          "purpose": "Fetch details for SupportTicket 2 including CustomerID and issue description"
+        },
+        {
+          "call": 2,
+          "tool": "get_customer",
+          "parameters": { "customer_id": 1 },
+          "purpose": "Fetch contact details for CustomerID 1 referenced in ticket 2"
+        }
+      ],
+      "how_results_are_combined": "Merge the ticket details with the customer's email and phone for a complete support case view.",
+      "returned_to_user": "Support ticket 2 details (status, issue, creation date) with the associated customer's name and contact information."
+    },
+
+    {
+      "id": 37,
+      "domain": "Auth",
+      "dependency_type": "Enrichment",
+      "query": "What permissions does the Production Manager role have?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_user_roles",
+          "parameters": {},
+          "purpose": "Fetch all user roles to identify the RoleID for Production Manager"
+        },
+        {
+          "call": 2,
+          "tool": "list_permissions",
+          "parameters": { "role_id": 2 },
+          "purpose": "Fetch all permissions assigned to RoleID 2 (Production Manager)"
+        }
+      ],
+      "how_results_are_combined": "Match the role name to its permissions to produce a role-permission mapping.",
+      "returned_to_user": "The Production Manager role's full list of assigned permissions (VIEW_PROJECTS, EDIT_PROJECTS, APPROVE_TASKS)."
+    },
+
+    {
+      "id": 38,
+      "domain": "Auth",
+      "dependency_type": "Cross-reference",
+      "query": "Show me all audit log entries for the admin user.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_users",
+          "parameters": { "role": "Admin" },
+          "purpose": "Fetch all users with the Admin role to get their UserID"
+        },
+        {
+          "call": 2,
+          "tool": "get_audit_logs",
+          "parameters": { "user_id": 1 },
+          "purpose": "Fetch all audit log entries for UserID 1 (admin_user)"
+        }
+      ],
+      "how_results_are_combined": "Attach the admin's username and email to their audit log entries for a complete activity record.",
+      "returned_to_user": "Full audit trail for admin_user showing all logged actions with timestamps."
+    },
+
+    {
+      "id": 39,
+      "domain": "Auth",
+      "dependency_type": "Parallel",
+      "query": "List all Sales Representative users and show what permissions their role provides.",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_users",
+          "parameters": { "role": "Sales Representative" },
+          "purpose": "Fetch all users assigned the Sales Representative role"
+        },
+        {
+          "call": 2,
+          "tool": "list_permissions",
+          "parameters": { "role_id": 6 },
+          "purpose": "Fetch all permissions for RoleID 6 (Sales Representative)"
+        }
+      ],
+      "how_results_are_combined": "Present the list of Sales Representative users alongside the permissions their role grants.",
+      "returned_to_user": "All Sales Representative user accounts with a summary of their role permissions (VIEW_CUSTOMERS, CREATE_LEADS, CREATE_SALES_ORDERS)."
+    },
+
+    {
+      "id": 40,
+      "domain": "Auth",
+      "dependency_type": "Aggregation",
+      "query": "How many users exist per role and what permissions does each role carry?",
+      "tool_calls": [
+        {
+          "call": 1,
+          "tool": "list_user_roles",
+          "parameters": {},
+          "purpose": "Fetch all defined user roles and their RoleIDs"
+        },
+        {
+          "call": 2,
+          "tool": "list_users",
+          "parameters": {},
+          "purpose": "Fetch all users to count users per role"
+        }
+      ],
+      "how_results_are_combined": "Group users by their Role field and count members per role, then cross-reference with role definitions.",
+      "returned_to_user": "A summary table of each role with user count showing role distribution across the system."
+    }
+
+  ]
+

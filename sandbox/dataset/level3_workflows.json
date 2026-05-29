@@ -1,0 +1,2523 @@
+{
+  "workflows": [
+    {
+      "id": 1,
+      "domain": "HR",
+      "query": "Onboard a new software engineer into the Engineering department and process their first payroll.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_employee",
+          "parameters": {
+            "first_name": "Arjun",
+            "last_name": "Mehta",
+            "email": "arjun.mehta@company.com",
+            "phone": "9876543210",
+            "job_title": "Software Engineer",
+            "department": "Engineering",
+            "hire_date": "2025-05-01",
+            "salary": 95000.00
+          },
+          "notes": "Creates the new employee record in the system"
+        },
+        {
+          "step": 2,
+          "tool": "get_employee",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1>"
+          },
+          "notes": "Verify the employee was created correctly"
+        },
+        {
+          "step": 3,
+          "tool": "create_payroll",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1>",
+            "salary": 95000.00,
+            "pay_date": "2025-05-31"
+          },
+          "notes": "Creates first payroll record for the new hire"
+        },
+        {
+          "step": 4,
+          "tool": "create_expense_report",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1>",
+            "report_date": "2025-05-31",
+            "total_amount": 1200.00
+          },
+          "notes": "Logs onboarding-related expenses for the new employee"
+        }
+      ],
+      "expected_outcome": "A new Software Engineer employee record is created in Engineering, their first payroll is processed for May, and an onboarding expense report is filed."
+    },
+    {
+      "id": 2,
+      "domain": "HR",
+      "query": "Give a promotion to an existing employee in the Sales department and update their salary accordingly.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "Sales"
+          },
+          "notes": "Retrieve all employees in the Sales department"
+        },
+        {
+          "step": 2,
+          "tool": "get_employee",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1>"
+          },
+          "notes": "Fetch full details of the target employee"
+        },
+        {
+          "step": 3,
+          "tool": "update_employee",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "job_title": "Senior Sales Manager",
+            "salary": 120000.00
+          },
+          "notes": "Update job title and salary to reflect promotion"
+        },
+        {
+          "step": 4,
+          "tool": "create_payroll",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "salary": 120000.00,
+            "pay_date": "2025-06-30"
+          },
+          "notes": "Process payroll at new salary post-promotion"
+        },
+        {
+          "step": 5,
+          "tool": "get_payroll",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "month": "2025-06"
+          },
+          "notes": "Confirm payroll record reflects the updated salary"
+        }
+      ],
+      "expected_outcome": "The selected Sales employee is promoted to Senior Sales Manager with an updated salary, and their June payroll is processed at the new rate."
+    },
+    {
+      "id": 3,
+      "domain": "HR",
+      "query": "Review all payrolls processed this month and file a consolidated expense report for the HR department.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_payrolls",
+          "parameters": {
+            "pay_date": "2025-05-31"
+          },
+          "notes": "List all payrolls processed on the May pay date"
+        },
+        {
+          "step": 2,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "HR"
+          },
+          "notes": "Get all HR employees to scope the expense report"
+        },
+        {
+          "step": 3,
+          "tool": "create_expense",
+          "parameters": {
+            "expense_category": "Payroll Administration",
+            "amount": 5400.00,
+            "expense_date": "2025-05-31",
+            "description": "HR department payroll processing fees for May 2025"
+          },
+          "notes": "Log the admin expense tied to payroll processing"
+        },
+        {
+          "step": 4,
+          "tool": "create_expense_report",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "report_date": "2025-05-31",
+            "total_amount": 5400.00
+          },
+          "notes": "File the consolidated expense report under an HR employee"
+        }
+      ],
+      "expected_outcome": "All May payrolls are reviewed, a payroll administration expense is logged, and a consolidated expense report is filed for the HR department."
+    },
+    {
+      "id": 4,
+      "domain": "HR",
+      "query": "Transfer an employee from the Finance department to Operations and log their updated expense report for the new month.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "Finance"
+          },
+          "notes": "List all Finance department employees"
+        },
+        {
+          "step": 2,
+          "tool": "get_employee",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1>"
+          },
+          "notes": "Fetch full details of the employee being transferred"
+        },
+        {
+          "step": 3,
+          "tool": "update_employee",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "department": "Operations"
+          },
+          "notes": "Update department to Operations"
+        },
+        {
+          "step": 4,
+          "tool": "create_expense_report",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "report_date": "2025-06-01",
+            "total_amount": 850.00
+          },
+          "notes": "File an expense report for the employee under their new department"
+        },
+        {
+          "step": 5,
+          "tool": "get_expense_reports",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_2>",
+            "month": "2025-06"
+          },
+          "notes": "Verify expense report is on file for the new month"
+        }
+      ],
+      "expected_outcome": "The selected Finance employee is transferred to Operations and a new expense report is created under their updated department for June."
+    },
+    {
+      "id": 5,
+      "domain": "HR",
+      "query": "Identify all engineers and ensure each has a payroll record for the current month.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_employees",
+          "parameters": {
+            "job_title": "Software Engineer"
+          },
+          "notes": "Get all employees with Software Engineer title"
+        },
+        {
+          "step": 2,
+          "tool": "get_payroll",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1[0]>",
+            "month": "2025-05"
+          },
+          "notes": "Check payroll for first engineer; repeat per employee as needed"
+        },
+        {
+          "step": 3,
+          "tool": "create_payroll",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1[0]>",
+            "salary": "<Salary_from_step_1[0]>",
+            "pay_date": "2025-05-31"
+          },
+          "notes": "Create payroll if missing for the month (conditional on step 2 returning empty)"
+        },
+        {
+          "step": 4,
+          "tool": "list_payrolls",
+          "parameters": {
+            "pay_date": "2025-05-31"
+          },
+          "notes": "Confirm all payroll records exist for May"
+        }
+      ],
+      "expected_outcome": "All Software Engineers have verified payroll records for May 2025, with any missing ones created."
+    },
+    {
+      "id": 6,
+      "domain": "HR",
+      "query": "Process end-of-year expense reports for all employees in the Marketing department.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "Marketing"
+          },
+          "notes": "Retrieve all Marketing employees"
+        },
+        {
+          "step": 2,
+          "tool": "get_expense_reports",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1[0]>",
+            "month": "2025-12"
+          },
+          "notes": "Check existing expense reports for each Marketing employee"
+        },
+        {
+          "step": 3,
+          "tool": "create_expense_report",
+          "parameters": {
+            "employee_id": "<EmployeeID_from_step_1[0]>",
+            "report_date": "2025-12-31",
+            "total_amount": 3200.00
+          },
+          "notes": "Create year-end expense report for each Marketing employee"
+        },
+        {
+          "step": 4,
+          "tool": "create_expense",
+          "parameters": {
+            "expense_category": "Marketing Campaigns",
+            "amount": 3200.00,
+            "expense_date": "2025-12-31",
+            "description": "Year-end marketing campaign expenses"
+          },
+          "notes": "Log the corresponding department expense"
+        }
+      ],
+      "expected_outcome": "All Marketing employees have year-end expense reports filed for December 2025, and associated marketing campaign expenses are logged."
+    },
+    {
+      "id": 7,
+      "domain": "HR",
+      "query": "Adjust the salary of a specific employee after their annual performance review and process an updated payroll.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_employee",
+          "parameters": {
+            "employee_id": 42
+          },
+          "notes": "Fetch current employee details including existing salary"
+        },
+        {
+          "step": 2,
+          "tool": "update_employee",
+          "parameters": {
+            "employee_id": 42,
+            "salary": 108000.00
+          },
+          "notes": "Apply post-review salary adjustment"
+        },
+        {
+          "step": 3,
+          "tool": "create_payroll",
+          "parameters": {
+            "employee_id": 42,
+            "salary": 108000.00,
+            "pay_date": "2025-06-30"
+          },
+          "notes": "Create June payroll at the updated salary"
+        },
+        {
+          "step": 4,
+          "tool": "get_payroll",
+          "parameters": {
+            "employee_id": 42,
+            "month": "2025-06"
+          },
+          "notes": "Verify the new payroll record is correctly stored"
+        },
+        {
+          "step": 5,
+          "tool": "create_expense_report",
+          "parameters": {
+            "employee_id": 42,
+            "report_date": "2025-06-30",
+            "total_amount": 500.00
+          },
+          "notes": "File any review-related expenses incurred"
+        }
+      ],
+      "expected_outcome": "Employee 42's salary is updated to reflect their performance review outcome, a new June payroll is created at the revised rate, and any review expenses are filed."
+    },
+    {
+      "id": 8,
+      "domain": "Projects",
+      "query": "Create a new product launch project and assign its initial planning tasks to team members.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_project",
+          "parameters": {
+            "project_name": "Q3 Product Launch",
+            "start_date": "2025-06-01",
+            "end_date": "2025-09-30",
+            "budget": 250000.00,
+            "status": "PLANNED"
+          },
+          "notes": "Create the product launch project"
+        },
+        {
+          "step": 2,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "Engineering"
+          },
+          "notes": "Get engineers to assign tasks to"
+        },
+        {
+          "step": 3,
+          "tool": "create_task",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "assigned_to": "<EmployeeID_from_step_2[0]>",
+            "task_name": "Technical Requirements Gathering",
+            "start_date": "2025-06-01",
+            "due_date": "2025-06-15",
+            "status": "PENDING"
+          },
+          "notes": "Assign first planning task to an engineer"
+        },
+        {
+          "step": 4,
+          "tool": "create_task",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "assigned_to": "<EmployeeID_from_step_2[1]>",
+            "task_name": "Architecture Design",
+            "start_date": "2025-06-10",
+            "due_date": "2025-06-30",
+            "status": "PENDING"
+          },
+          "notes": "Assign second planning task to another engineer"
+        },
+        {
+          "step": 5,
+          "tool": "update_project",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Mark project as started now that tasks are assigned"
+        }
+      ],
+      "expected_outcome": "A Q3 Product Launch project is created with IN_PROGRESS status, and two planning tasks are assigned to engineering team members."
+    },
+    {
+      "id": 9,
+      "domain": "Projects",
+      "query": "Mark all pending tasks on an active project as in-progress now that the project has officially kicked off.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_projects",
+          "parameters": {
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Get all currently active projects"
+        },
+        {
+          "step": 2,
+          "tool": "list_tasks",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1[0]>",
+            "status": "PENDING"
+          },
+          "notes": "Fetch all pending tasks under the first active project"
+        },
+        {
+          "step": 3,
+          "tool": "update_task",
+          "parameters": {
+            "task_id": "<TaskID_from_step_2[0]>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Set first pending task to IN_PROGRESS"
+        },
+        {
+          "step": 4,
+          "tool": "update_task",
+          "parameters": {
+            "task_id": "<TaskID_from_step_2[1]>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Set second pending task to IN_PROGRESS"
+        },
+        {
+          "step": 5,
+          "tool": "list_tasks",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1[0]>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Verify all tasks are now in progress"
+        }
+      ],
+      "expected_outcome": "All previously pending tasks on the selected active project are transitioned to IN_PROGRESS status."
+    },
+    {
+      "id": 10,
+      "domain": "Projects",
+      "query": "Close out a completed project by marking all its tasks as completed and updating the project status.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_project",
+          "parameters": {
+            "project_id": 5
+          },
+          "notes": "Fetch the project to verify it is in a closeable state"
+        },
+        {
+          "step": 2,
+          "tool": "list_tasks",
+          "parameters": {
+            "project_id": 5,
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Get all tasks still marked as in-progress"
+        },
+        {
+          "step": 3,
+          "tool": "update_task",
+          "parameters": {
+            "task_id": "<TaskID_from_step_2[0]>",
+            "status": "COMPLETED"
+          },
+          "notes": "Mark each in-progress task as completed"
+        },
+        {
+          "step": 4,
+          "tool": "update_project",
+          "parameters": {
+            "project_id": 5,
+            "status": "COMPLETED"
+          },
+          "notes": "Mark the project itself as completed"
+        },
+        {
+          "step": 5,
+          "tool": "get_project",
+          "parameters": {
+            "project_id": 5
+          },
+          "notes": "Confirm final project status is COMPLETED"
+        }
+      ],
+      "expected_outcome": "All in-progress tasks under project 5 are marked COMPLETED and the project status is updated to COMPLETED."
+    },
+    {
+      "id": 11,
+      "domain": "Projects",
+      "query": "Reassign all tasks belonging to a departing employee to another team member in the same department.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_tasks",
+          "parameters": {
+            "assigned_to": 17
+          },
+          "notes": "Get all tasks currently assigned to the departing employee"
+        },
+        {
+          "step": 2,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "Engineering"
+          },
+          "notes": "Find replacement employees in the same department"
+        },
+        {
+          "step": 3,
+          "tool": "update_task",
+          "parameters": {
+            "task_id": "<TaskID_from_step_1[0]>",
+            "assigned_to": "<EmployeeID_from_step_2[0]>"
+          },
+          "notes": "Reassign first task to the replacement employee"
+        },
+        {
+          "step": 4,
+          "tool": "update_task",
+          "parameters": {
+            "task_id": "<TaskID_from_step_1[1]>",
+            "assigned_to": "<EmployeeID_from_step_2[0]>"
+          },
+          "notes": "Reassign second task to the replacement employee"
+        },
+        {
+          "step": 5,
+          "tool": "list_tasks",
+          "parameters": {
+            "assigned_to": "<EmployeeID_from_step_2[0]>"
+          },
+          "notes": "Verify all tasks are now under the new employee"
+        }
+      ],
+      "expected_outcome": "All tasks previously assigned to employee 17 are reassigned to a replacement employee in the same Engineering department."
+    },
+    {
+      "id": 12,
+      "domain": "Projects",
+      "query": "Put a project on hold due to budget constraints and list all its affected tasks.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_project",
+          "parameters": {
+            "project_id": 9
+          },
+          "notes": "Retrieve current project details"
+        },
+        {
+          "step": 2,
+          "tool": "update_project",
+          "parameters": {
+            "project_id": 9,
+            "status": "ON_HOLD"
+          },
+          "notes": "Set project status to ON_HOLD"
+        },
+        {
+          "step": 3,
+          "tool": "list_tasks",
+          "parameters": {
+            "project_id": 9
+          },
+          "notes": "List all tasks impacted by the hold"
+        },
+        {
+          "step": 4,
+          "tool": "update_task",
+          "parameters": {
+            "task_id": "<TaskID_from_step_3[0]>",
+            "status": "PENDING"
+          },
+          "notes": "Revert in-progress tasks back to PENDING during hold"
+        }
+      ],
+      "expected_outcome": "Project 9 is placed ON_HOLD and its in-progress tasks are reverted to PENDING until the budget issue is resolved."
+    },
+    {
+      "id": 13,
+      "domain": "Projects",
+      "query": "Create a new internal IT infrastructure project and add multiple phased tasks for the quarter.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_project",
+          "parameters": {
+            "project_name": "IT Infrastructure Upgrade Q2",
+            "start_date": "2025-04-01",
+            "end_date": "2025-06-30",
+            "budget": 80000.00,
+            "status": "PLANNED"
+          },
+          "notes": "Create the IT infrastructure project"
+        },
+        {
+          "step": 2,
+          "tool": "list_employees",
+          "parameters": {
+            "department": "IT"
+          },
+          "notes": "Get IT employees for task assignment"
+        },
+        {
+          "step": 3,
+          "tool": "create_task",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "assigned_to": "<EmployeeID_from_step_2[0]>",
+            "task_name": "Network Audit",
+            "start_date": "2025-04-01",
+            "due_date": "2025-04-15",
+            "status": "PENDING"
+          },
+          "notes": "Phase 1: network audit task"
+        },
+        {
+          "step": 4,
+          "tool": "create_task",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "assigned_to": "<EmployeeID_from_step_2[1]>",
+            "task_name": "Server Migration",
+            "start_date": "2025-04-16",
+            "due_date": "2025-05-31",
+            "status": "PENDING"
+          },
+          "notes": "Phase 2: server migration task"
+        },
+        {
+          "step": 5,
+          "tool": "create_task",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "assigned_to": "<EmployeeID_from_step_2[0]>",
+            "task_name": "Security Hardening",
+            "start_date": "2025-06-01",
+            "due_date": "2025-06-30",
+            "status": "PENDING"
+          },
+          "notes": "Phase 3: security hardening task"
+        },
+        {
+          "step": 6,
+          "tool": "update_project",
+          "parameters": {
+            "project_id": "<ProjectID_from_step_1>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Start the project now that tasks are defined"
+        }
+      ],
+      "expected_outcome": "An IT Infrastructure Upgrade project is created with three phased tasks across Q2, and the project status is moved to IN_PROGRESS."
+    },
+    {
+      "id": 14,
+      "domain": "Finance",
+      "query": "Process a payment for an overdue invoice and update its status to reflect partial payment.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_invoices",
+          "parameters": {
+            "status": "OVERDUE"
+          },
+          "notes": "Retrieve all overdue invoices"
+        },
+        {
+          "step": 2,
+          "tool": "get_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>"
+          },
+          "notes": "Get full details of the first overdue invoice"
+        },
+        {
+          "step": 3,
+          "tool": "create_payment",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "payment_date": "2025-05-05T10:00:00",
+            "amount": 5000.00,
+            "payment_method": "BANK_TRANSFER"
+          },
+          "notes": "Record a partial payment via bank transfer"
+        },
+        {
+          "step": 4,
+          "tool": "update_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "paid_amount": 5000.00,
+            "status": "PARTIALLY_PAID"
+          },
+          "notes": "Update invoice to reflect partial payment"
+        },
+        {
+          "step": 5,
+          "tool": "get_payments",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>"
+          },
+          "notes": "Confirm payment was recorded correctly"
+        }
+      ],
+      "expected_outcome": "A $5,000 partial payment is applied to an overdue invoice via bank transfer, and the invoice status is updated to PARTIALLY_PAID."
+    },
+    {
+      "id": 15,
+      "domain": "Finance",
+      "query": "Fully settle an unpaid invoice using a credit card payment and mark it as paid.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_invoices",
+          "parameters": {
+            "status": "UNPAID"
+          },
+          "notes": "Get all unpaid invoices"
+        },
+        {
+          "step": 2,
+          "tool": "get_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>"
+          },
+          "notes": "Retrieve details of the first unpaid invoice including TotalAmount"
+        },
+        {
+          "step": 3,
+          "tool": "create_payment",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "payment_date": "2025-05-05T14:30:00",
+            "amount": "<TotalAmount_from_step_2>",
+            "payment_method": "CREDIT_CARD"
+          },
+          "notes": "Record full payment via credit card"
+        },
+        {
+          "step": 4,
+          "tool": "update_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "paid_amount": "<TotalAmount_from_step_2>",
+            "status": "PAID"
+          },
+          "notes": "Mark the invoice as fully paid"
+        }
+      ],
+      "expected_outcome": "The selected unpaid invoice is fully settled via credit card and its status is updated to PAID."
+    },
+    {
+      "id": 16,
+      "domain": "Finance",
+      "query": "Review the current budget for the Engineering department and log an overspend as a department expense.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_budget",
+          "parameters": {
+            "department_id": 3,
+            "fiscal_year": 2025
+          },
+          "notes": "Retrieve the Engineering department budget for 2025"
+        },
+        {
+          "step": 2,
+          "tool": "get_department_expenses",
+          "parameters": {
+            "department_id": 3,
+            "date_from": "2025-01-01",
+            "date_to": "2025-05-31"
+          },
+          "notes": "Get all department expenses year-to-date"
+        },
+        {
+          "step": 3,
+          "tool": "create_department_expense",
+          "parameters": {
+            "department_id": 3,
+            "expense_date": "2025-05-31",
+            "amount": 12000.00,
+            "description": "Software licensing overspend Q1-Q2 2025"
+          },
+          "notes": "Log the identified overspend as a department expense"
+        },
+        {
+          "step": 4,
+          "tool": "update_budget",
+          "parameters": {
+            "budget_id": "<budget_id_from_step_1>",
+            "amount": "<adjusted_budget_amount>"
+          },
+          "notes": "Revise the budget amount to account for the overspend"
+        }
+      ],
+      "expected_outcome": "Engineering's YTD expenses are reviewed, a $12,000 overspend is logged as a department expense, and the budget record is updated accordingly."
+    },
+    {
+      "id": 17,
+      "domain": "Finance",
+      "query": "List all invoices due before end of month and escalate any still unpaid ones by logging an expense.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_invoices",
+          "parameters": {
+            "status": "UNPAID",
+            "due_before": "2025-05-31"
+          },
+          "notes": "Get all unpaid invoices due before end of May"
+        },
+        {
+          "step": 2,
+          "tool": "get_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>"
+          },
+          "notes": "Inspect first unpaid invoice"
+        },
+        {
+          "step": 3,
+          "tool": "create_expense",
+          "parameters": {
+            "expense_category": "Late Payment Penalty",
+            "amount": 250.00,
+            "expense_date": "2025-05-31",
+            "description": "Penalty for invoice overdue past due date"
+          },
+          "notes": "Log a late payment penalty expense"
+        },
+        {
+          "step": 4,
+          "tool": "update_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "status": "OVERDUE"
+          },
+          "notes": "Mark invoice as OVERDUE to reflect escalation"
+        }
+      ],
+      "expected_outcome": "Unpaid invoices due before May 31 are identified, late payment penalties are logged as expenses, and the invoices are marked OVERDUE."
+    },
+    {
+      "id": 18,
+      "domain": "Finance",
+      "query": "Reconcile all payments received this week and verify each associated invoice status.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_invoices",
+          "parameters": {
+            "status": "PARTIALLY_PAID"
+          },
+          "notes": "Get all partially paid invoices needing reconciliation"
+        },
+        {
+          "step": 2,
+          "tool": "get_payments",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>"
+          },
+          "notes": "Review all payments made against the first invoice"
+        },
+        {
+          "step": 3,
+          "tool": "get_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>"
+          },
+          "notes": "Check if total payments now match TotalAmount"
+        },
+        {
+          "step": 4,
+          "tool": "update_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>",
+            "status": "PAID"
+          },
+          "notes": "If fully paid, mark invoice as PAID (conditional on step 3)"
+        }
+      ],
+      "expected_outcome": "Partially paid invoices are reconciled against payment records and any fully settled ones are updated to PAID status."
+    },
+    {
+      "id": 19,
+      "domain": "Finance",
+      "query": "Create a miscellaneous office expense and add it to the department's budget tracking for the month.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_expense",
+          "parameters": {
+            "expense_category": "Office Supplies",
+            "amount": 430.00,
+            "expense_date": "2025-05-03",
+            "description": "Printer cartridges and stationery for May"
+          },
+          "notes": "Log the office supply expense"
+        },
+        {
+          "step": 2,
+          "tool": "create_department_expense",
+          "parameters": {
+            "department_id": 2,
+            "expense_date": "2025-05-03",
+            "amount": 430.00,
+            "description": "Office supply purchase logged to Finance dept"
+          },
+          "notes": "Track the expense at department level"
+        },
+        {
+          "step": 3,
+          "tool": "get_department_expenses",
+          "parameters": {
+            "department_id": 2,
+            "date_from": "2025-05-01",
+            "date_to": "2025-05-31"
+          },
+          "notes": "Retrieve all May expenses to confirm logging"
+        },
+        {
+          "step": 4,
+          "tool": "get_budget",
+          "parameters": {
+            "department_id": 2,
+            "fiscal_year": 2025
+          },
+          "notes": "Check remaining budget headroom after expense"
+        }
+      ],
+      "expected_outcome": "A $430 office supply expense is created and mapped to the Finance department, and the department's May expense list and budget are verified."
+    },
+    {
+      "id": 20,
+      "domain": "Finance",
+      "query": "Process a final PayPal payment to close out a partially paid invoice before it becomes overdue.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_invoices",
+          "parameters": {
+            "status": "PARTIALLY_PAID",
+            "due_before": "2025-05-15"
+          },
+          "notes": "Find partially paid invoices nearing their due date"
+        },
+        {
+          "step": 2,
+          "tool": "get_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_1[0]>"
+          },
+          "notes": "Get details to calculate remaining balance"
+        },
+        {
+          "step": 3,
+          "tool": "get_payments",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>"
+          },
+          "notes": "Sum existing payments to determine outstanding amount"
+        },
+        {
+          "step": 4,
+          "tool": "create_payment",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "payment_date": "2025-05-10T09:00:00",
+            "amount": "<remaining_balance>",
+            "payment_method": "PAYPAL"
+          },
+          "notes": "Record the final payment via PayPal"
+        },
+        {
+          "step": 5,
+          "tool": "update_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_from_step_2>",
+            "paid_amount": "<TotalAmount_from_step_2>",
+            "status": "PAID"
+          },
+          "notes": "Mark invoice as fully paid"
+        }
+      ],
+      "expected_outcome": "The remaining balance on a near-due partially paid invoice is settled via PayPal and the invoice is closed as PAID."
+    },
+    {
+      "id": 21,
+      "domain": "Sales",
+      "query": "Create a new customer, generate a sales order for them, and add line items for two products.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_customer",
+          "parameters": {
+            "customer_name": "Bright Horizons Ltd",
+            "email": "orders@brighthorizons.com",
+            "phone": "02012345678",
+            "address": "12 Commerce Road, London, UK"
+          },
+          "notes": "Create the new customer record"
+        },
+        {
+          "step": 2,
+          "tool": "create_sales_order",
+          "parameters": {
+            "customer_id": "<CustomerID_from_step_1>",
+            "order_date": "2025-05-05T10:00:00",
+            "total_amount": 4800.00,
+            "status": "PENDING"
+          },
+          "notes": "Create the initial sales order for the new customer"
+        },
+        {
+          "step": 3,
+          "tool": "create_sales_order_detail",
+          "parameters": {
+            "order_id": "<OrderID_from_step_2>",
+            "product_id": 7,
+            "quantity": 10,
+            "unit_price": 300.00,
+            "total": 3000.00
+          },
+          "notes": "Add first product line item"
+        },
+        {
+          "step": 4,
+          "tool": "create_sales_order_detail",
+          "parameters": {
+            "order_id": "<OrderID_from_step_2>",
+            "product_id": 12,
+            "quantity": 6,
+            "unit_price": 300.00,
+            "total": 1800.00
+          },
+          "notes": "Add second product line item"
+        },
+        {
+          "step": 5,
+          "tool": "update_sales_order",
+          "parameters": {
+            "order_id": "<OrderID_from_step_2>",
+            "status": "PROCESSING"
+          },
+          "notes": "Move order to PROCESSING once items are confirmed"
+        }
+      ],
+      "expected_outcome": "A new customer is registered, a sales order is created and detailed with two product line items, and the order is moved to PROCESSING status."
+    },
+    {
+      "id": 22,
+      "domain": "Sales",
+      "query": "Follow up on a qualified lead, convert it to a sales order, and track the order through to shipment.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_leads",
+          "parameters": {
+            "status": "QUALIFIED"
+          },
+          "notes": "Retrieve all qualified leads ready for conversion"
+        },
+        {
+          "step": 2,
+          "tool": "get_lead",
+          "parameters": {
+            "lead_id": "<LeadID_from_step_1[0]>"
+          },
+          "notes": "Get details of the first qualified lead including customer"
+        },
+        {
+          "step": 3,
+          "tool": "update_lead",
+          "parameters": {
+            "lead_id": "<LeadID_from_step_2>",
+            "status": "CONTACTED",
+            "notes": "Follow-up call made; customer confirmed interest. Converting to order."
+          },
+          "notes": "Update lead status before conversion"
+        },
+        {
+          "step": 4,
+          "tool": "create_sales_order",
+          "parameters": {
+            "customer_id": "<CustomerID_from_step_2>",
+            "order_date": "2025-05-05T11:00:00",
+            "total_amount": 9500.00,
+            "status": "PENDING"
+          },
+          "notes": "Create the sales order from the converted lead"
+        },
+        {
+          "step": 5,
+          "tool": "update_sales_order",
+          "parameters": {
+            "order_id": "<OrderID_from_step_4>",
+            "status": "SHIPPED"
+          },
+          "notes": "Mark order as shipped after processing"
+        }
+      ],
+      "expected_outcome": "A qualified lead is followed up, noted, and converted into a sales order that is subsequently shipped."
+    },
+    {
+      "id": 23,
+      "domain": "Sales",
+      "query": "Cancel an existing pending order for a customer who changed their mind and update the lead status accordingly.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_sales_orders",
+          "parameters": {
+            "status": "PENDING"
+          },
+          "notes": "Get all pending sales orders"
+        },
+        {
+          "step": 2,
+          "tool": "get_sales_order",
+          "parameters": {
+            "order_id": "<OrderID_from_step_1[0]>"
+          },
+          "notes": "Get details of the pending order including CustomerID"
+        },
+        {
+          "step": 3,
+          "tool": "update_sales_order",
+          "parameters": {
+            "order_id": "<OrderID_from_step_2>",
+            "status": "CANCELLED"
+          },
+          "notes": "Cancel the order"
+        },
+        {
+          "step": 4,
+          "tool": "list_leads",
+          "parameters": {
+            "customer_id": "<CustomerID_from_step_2>"
+          },
+          "notes": "Find leads associated with this customer"
+        },
+        {
+          "step": 5,
+          "tool": "update_lead",
+          "parameters": {
+            "lead_id": "<LeadID_from_step_4[0]>",
+            "status": "LOST",
+            "notes": "Customer cancelled their order. Lead marked as lost."
+          },
+          "notes": "Update lead status to LOST after cancellation"
+        }
+      ],
+      "expected_outcome": "A pending sales order is cancelled and the associated customer lead is marked as LOST with relevant notes."
+    },
+    {
+      "id": 24,
+      "domain": "Sales",
+      "query": "Register a new inbound lead from a trade show and create a follow-up sales order once they express buying intent.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_customer",
+          "parameters": {
+            "customer_name": "Zenith Retail Group",
+            "email": "procurement@zenithretail.com",
+            "phone": "07911223344",
+            "address": "88 Tradefair Avenue, Manchester, UK"
+          },
+          "notes": "Register the new customer from the trade show"
+        },
+        {
+          "step": 2,
+          "tool": "create_lead",
+          "parameters": {
+            "customer_id": "<CustomerID_from_step_1>",
+            "lead_source": "Trade Show",
+            "status": "NEW",
+            "notes": "Met at ExpoRetail 2025. Interested in bulk supply contracts."
+          },
+          "notes": "Create a new lead for the trade show contact"
+        },
+        {
+          "step": 3,
+          "tool": "update_lead",
+          "parameters": {
+            "lead_id": "<LeadID_from_step_2>",
+            "status": "QUALIFIED",
+            "notes": "Initial call confirmed strong buying intent for Q3 supply."
+          },
+          "notes": "Qualify the lead after a discovery call"
+        },
+        {
+          "step": 4,
+          "tool": "create_sales_order",
+          "parameters": {
+            "customer_id": "<CustomerID_from_step_1>",
+            "order_date": "2025-05-05T15:00:00",
+            "total_amount": 22000.00,
+            "status": "PENDING"
+          },
+          "notes": "Create initial sales order based on confirmed interest"
+        },
+        {
+          "step": 5,
+          "tool": "get_sales_order_details",
+          "parameters": {
+            "order_id": "<OrderID_from_step_4>"
+          },
+          "notes": "Verify the order is ready for adding line items"
+        }
+      ],
+      "expected_outcome": "A new trade show lead is registered, qualified, and converted into a pending sales order for a new customer."
+    },
+    {
+      "id": 25,
+      "domain": "Sales",
+      "query": "Update a customer's contact information and confirm their recent orders are still correctly associated.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_customer",
+          "parameters": {
+            "customer_id": 8
+          },
+          "notes": "Retrieve current customer details"
+        },
+        {
+          "step": 2,
+          "tool": "update_customer",
+          "parameters": {
+            "customer_id": 8,
+            "email": "newemail@customer8.com",
+            "phone": "08001234567"
+          },
+          "notes": "Update contact email and phone number"
+        },
+        {
+          "step": 3,
+          "tool": "list_sales_orders",
+          "parameters": {
+            "customer_id": 8
+          },
+          "notes": "Verify all orders still correctly linked to this customer"
+        },
+        {
+          "step": 4,
+          "tool": "get_sales_order",
+          "parameters": {
+            "order_id": "<OrderID_from_step_3[0]>"
+          },
+          "notes": "Spot-check details of the most recent order"
+        }
+      ],
+      "expected_outcome": "Customer 8's contact information is updated, and their existing sales orders are confirmed to remain correctly associated."
+    },
+    {
+      "id": 26,
+      "domain": "Sales",
+      "query": "Mark a shipped order as delivered and verify the invoice attached to the order is up to date.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_sales_orders",
+          "parameters": {
+            "status": "SHIPPED"
+          },
+          "notes": "Retrieve all shipped orders awaiting delivery confirmation"
+        },
+        {
+          "step": 2,
+          "tool": "update_sales_order",
+          "parameters": {
+            "order_id": "<OrderID_from_step_1[0]>",
+            "status": "DELIVERED"
+          },
+          "notes": "Mark the order as DELIVERED"
+        },
+        {
+          "step": 3,
+          "tool": "get_sales_order_details",
+          "parameters": {
+            "order_id": "<OrderID_from_step_1[0]>"
+          },
+          "notes": "Get line item details to cross-reference invoice"
+        },
+        {
+          "step": 4,
+          "tool": "list_invoices",
+          "parameters": {
+            "status": "UNPAID"
+          },
+          "notes": "Find the related invoice for the order (conditional: if unpaid, flag for follow-up)"
+        }
+      ],
+      "expected_outcome": "A shipped order is marked DELIVERED and the associated invoice is verified; unpaid invoices are flagged for collection."
+    },
+    {
+      "id": 27,
+      "domain": "Sales + Finance",
+      "query": "After a sales order is delivered, generate an invoice for the customer and record the first payment.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_sales_order",
+          "parameters": {
+            "order_id": 33
+          },
+          "notes": "Fetch the delivered sales order details"
+        },
+        {
+          "step": 2,
+          "tool": "get_sales_order_details",
+          "parameters": {
+            "order_id": 33
+          },
+          "notes": "Get line items to determine invoice total"
+        },
+        {
+          "step": 3,
+          "tool": "create_payment",
+          "parameters": {
+            "invoice_id": "<InvoiceID_linked_to_order_33>",
+            "payment_date": "2025-05-05T16:00:00",
+            "amount": 2500.00,
+            "payment_method": "BANK_TRANSFER"
+          },
+          "notes": "Record the customer's first payment against the invoice"
+        },
+        {
+          "step": 4,
+          "tool": "update_invoice",
+          "parameters": {
+            "invoice_id": "<InvoiceID_linked_to_order_33>",
+            "paid_amount": 2500.00,
+            "status": "PARTIALLY_PAID"
+          },
+          "notes": "Update invoice to reflect partial payment"
+        }
+      ],
+      "expected_outcome": "A partial payment is recorded against the invoice linked to a delivered sales order, and the invoice status is updated to PARTIALLY_PAID."
+    },
+    {
+      "id": 28,
+      "domain": "Procurement",
+      "query": "Create a purchase order for a supplier, add product details, and submit it for approval.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_supplier",
+          "parameters": {
+            "supplier_id": 4
+          },
+          "notes": "Retrieve supplier details before issuing a PO"
+        },
+        {
+          "step": 2,
+          "tool": "create_purchase_order",
+          "parameters": {
+            "supplier_id": 4,
+            "order_date": "2025-05-05T09:00:00",
+            "status": "DRAFT"
+          },
+          "notes": "Create a draft purchase order with the supplier"
+        },
+        {
+          "step": 3,
+          "tool": "create_purchase_order_detail",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>",
+            "product_id": 5,
+            "quantity": 200,
+            "unit_price": 45.00,
+            "total": 9000.00
+          },
+          "notes": "Add first product to the purchase order"
+        },
+        {
+          "step": 4,
+          "tool": "create_purchase_order_detail",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>",
+            "product_id": 8,
+            "quantity": 100,
+            "unit_price": 75.00,
+            "total": 7500.00
+          },
+          "notes": "Add second product to the purchase order"
+        },
+        {
+          "step": 5,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>",
+            "status": "SUBMITTED"
+          },
+          "notes": "Submit the PO for management approval"
+        }
+      ],
+      "expected_outcome": "A purchase order is created with two product lines and submitted to supplier 4 for approval."
+    },
+    {
+      "id": 29,
+      "domain": "Procurement",
+      "query": "Approve a submitted purchase order and mark it as received once goods arrive.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_purchase_orders",
+          "parameters": {
+            "status": "SUBMITTED"
+          },
+          "notes": "Retrieve all submitted purchase orders awaiting approval"
+        },
+        {
+          "step": 2,
+          "tool": "get_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>"
+          },
+          "notes": "Review purchase order details before approving"
+        },
+        {
+          "step": 3,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>",
+            "status": "APPROVED"
+          },
+          "notes": "Approve the purchase order"
+        },
+        {
+          "step": 4,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>",
+            "status": "RECEIVED"
+          },
+          "notes": "Mark the PO as received when goods arrive"
+        },
+        {
+          "step": 5,
+          "tool": "get_purchase_order_details",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>"
+          },
+          "notes": "Confirm all products in the PO are accounted for"
+        }
+      ],
+      "expected_outcome": "A submitted purchase order is approved and then marked as RECEIVED after goods arrive, with all line items confirmed."
+    },
+    {
+      "id": 30,
+      "domain": "Procurement + Inventory",
+      "query": "Receive a purchase order for raw materials and update inventory stock levels accordingly.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_purchase_orders",
+          "parameters": {
+            "status": "APPROVED"
+          },
+          "notes": "Get approved purchase orders ready to receive"
+        },
+        {
+          "step": 2,
+          "tool": "get_purchase_order_details",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>"
+          },
+          "notes": "Get line item details to know which products to update"
+        },
+        {
+          "step": 3,
+          "tool": "create_stock_movement",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2[0]>",
+            "quantity_change": "<Quantity_from_step_2[0]>",
+            "movement_type": "IN",
+            "movement_date": "2025-05-05T12:00:00"
+          },
+          "notes": "Record stock IN movement for the first received product"
+        },
+        {
+          "step": 4,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2[0]>",
+            "quantity": "<new_quantity>"
+          },
+          "notes": "Update product stock level to reflect the received goods"
+        },
+        {
+          "step": 5,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>",
+            "status": "RECEIVED"
+          },
+          "notes": "Mark the purchase order as received"
+        }
+      ],
+      "expected_outcome": "An approved PO is received, stock IN movements are logged, product quantities are updated, and the PO status is set to RECEIVED."
+    },
+    {
+      "id": 31,
+      "domain": "Procurement",
+      "query": "Cancel a draft purchase order that is no longer needed due to a change in supplier.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_purchase_orders",
+          "parameters": {
+            "status": "DRAFT"
+          },
+          "notes": "List all draft purchase orders"
+        },
+        {
+          "step": 2,
+          "tool": "get_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>"
+          },
+          "notes": "Inspect the draft PO details"
+        },
+        {
+          "step": 3,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2>",
+            "status": "CANCELLED"
+          },
+          "notes": "Cancel the draft PO"
+        },
+        {
+          "step": 4,
+          "tool": "list_suppliers",
+          "parameters": {}
+        },
+        {
+          "step": 5,
+          "tool": "create_purchase_order",
+          "parameters": {
+            "supplier_id": "<new_SupplierID_from_step_4>",
+            "order_date": "2025-05-05T14:00:00",
+            "status": "DRAFT"
+          },
+          "notes": "Create a replacement draft PO with the new supplier"
+        }
+      ],
+      "expected_outcome": "The old draft PO is cancelled and a new draft PO is created with an alternative supplier."
+    },
+    {
+      "id": 32,
+      "domain": "Procurement",
+      "query": "Review all purchase orders from a specific supplier and identify any still in draft status.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_supplier",
+          "parameters": {
+            "supplier_id": 7
+          },
+          "notes": "Retrieve the supplier details for context"
+        },
+        {
+          "step": 2,
+          "tool": "list_purchase_orders",
+          "parameters": {
+            "supplier_id": 7,
+            "status": "DRAFT"
+          },
+          "notes": "Get all draft POs for this supplier"
+        },
+        {
+          "step": 3,
+          "tool": "get_purchase_order_details",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2[0]>"
+          },
+          "notes": "Review line items of the first draft PO"
+        },
+        {
+          "step": 4,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2[0]>",
+            "status": "SUBMITTED"
+          },
+          "notes": "Submit the reviewed draft PO for approval"
+        }
+      ],
+      "expected_outcome": "All draft POs from supplier 7 are identified, reviewed, and the first one is submitted for approval."
+    },
+    {
+      "id": 33,
+      "domain": "Procurement",
+      "query": "Add additional line items to an existing approved purchase order before marking it as received.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_purchase_orders",
+          "parameters": {
+            "status": "APPROVED"
+          },
+          "notes": "Find approved purchase orders"
+        },
+        {
+          "step": 2,
+          "tool": "get_purchase_order_details",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>"
+          },
+          "notes": "Review existing line items on the approved PO"
+        },
+        {
+          "step": 3,
+          "tool": "create_purchase_order_detail",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>",
+            "product_id": 14,
+            "quantity": 50,
+            "unit_price": 120.00,
+            "total": 6000.00
+          },
+          "notes": "Add a new product line to the existing PO"
+        },
+        {
+          "step": 4,
+          "tool": "update_purchase_order",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_1[0]>",
+            "status": "RECEIVED"
+          },
+          "notes": "Mark the PO as received after adding all items"
+        }
+      ],
+      "expected_outcome": "An additional product line item is added to an approved PO, and the order is subsequently marked as RECEIVED."
+    },
+    {
+      "id": 34,
+      "domain": "Inventory",
+      "query": "Identify all products below a minimum stock threshold and create stock adjustment movements.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_products",
+          "parameters": {
+            "below_quantity": 20
+          },
+          "notes": "Find all products with quantity below 20 units"
+        },
+        {
+          "step": 2,
+          "tool": "get_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>"
+          },
+          "notes": "Get full details of the first low-stock product"
+        },
+        {
+          "step": 3,
+          "tool": "create_stock_movement",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2>",
+            "quantity_change": 50,
+            "movement_type": "ADJUSTMENT",
+            "movement_date": "2025-05-05T10:00:00"
+          },
+          "notes": "Create an upward stock adjustment for the low-stock product"
+        },
+        {
+          "step": 4,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2>",
+            "quantity": "<new_quantity_after_adjustment>"
+          },
+          "notes": "Update the product's quantity in the database"
+        },
+        {
+          "step": 5,
+          "tool": "get_stock_movements",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2>",
+            "movement_type": "ADJUSTMENT"
+          },
+          "notes": "Verify the adjustment was recorded"
+        }
+      ],
+      "expected_outcome": "Low-stock products are identified, stock adjustment movements are created, and product quantities are updated in the inventory."
+    },
+    {
+      "id": 35,
+      "domain": "Inventory",
+      "query": "Record outbound stock movements for a fulfilled sales order and update product quantities.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_sales_order_details",
+          "parameters": {
+            "order_id": 21
+          },
+          "notes": "Retrieve line items from the fulfilled sales order"
+        },
+        {
+          "step": 2,
+          "tool": "get_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>"
+          },
+          "notes": "Check current stock of the first product in the order"
+        },
+        {
+          "step": 3,
+          "tool": "create_stock_movement",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>",
+            "quantity_change": "<negative_Quantity_from_step_1[0]>",
+            "movement_type": "OUT",
+            "movement_date": "2025-05-05T13:00:00"
+          },
+          "notes": "Log outbound stock movement for the dispatched product"
+        },
+        {
+          "step": 4,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>",
+            "quantity": "<updated_quantity>"
+          },
+          "notes": "Deduct dispatched quantity from product stock"
+        },
+        {
+          "step": 5,
+          "tool": "get_stock_movements",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>",
+            "movement_type": "OUT"
+          },
+          "notes": "Confirm outbound movement is on record"
+        }
+      ],
+      "expected_outcome": "Outbound stock movements are logged for all products dispatched in sales order 21, and their inventory quantities are reduced accordingly."
+    },
+    {
+      "id": 36,
+      "domain": "Inventory",
+      "query": "Add a new product to an existing category and record the initial stock intake movement.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_product_categories",
+          "parameters": {}
+        },
+        {
+          "step": 2,
+          "tool": "get_product_category",
+          "parameters": {
+            "category_id": "<CategoryID_from_step_1[0]>"
+          },
+          "notes": "Confirm the target category exists"
+        },
+        {
+          "step": 3,
+          "tool": "list_suppliers",
+          "parameters": {}
+        },
+        {
+          "step": 4,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<new_product_id>",
+            "quantity": 0
+          },
+          "notes": "Initialize a product (assumes product was created externally with base fields)"
+        },
+        {
+          "step": 5,
+          "tool": "create_stock_movement",
+          "parameters": {
+            "product_id": "<new_product_id>",
+            "quantity_change": 150,
+            "movement_type": "IN",
+            "movement_date": "2025-05-05T08:00:00"
+          },
+          "notes": "Record initial stock intake for the new product"
+        },
+        {
+          "step": 6,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<new_product_id>",
+            "quantity": 150
+          },
+          "notes": "Set product quantity to reflect initial stock received"
+        }
+      ],
+      "expected_outcome": "A new product is confirmed under an existing category, an initial stock intake of 150 units is logged, and the product quantity is set accordingly."
+    },
+    {
+      "id": 37,
+      "domain": "Inventory",
+      "query": "Run a stock audit for a specific supplier's products and flag any with zero quantity.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_supplier",
+          "parameters": {
+            "supplier_id": 2
+          },
+          "notes": "Confirm supplier details"
+        },
+        {
+          "step": 2,
+          "tool": "list_products",
+          "parameters": {
+            "supplier_id": 2
+          },
+          "notes": "Get all products supplied by supplier 2"
+        },
+        {
+          "step": 3,
+          "tool": "get_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2[0]>"
+          },
+          "notes": "Inspect quantity of first product (conditional: if quantity=0, flag)"
+        },
+        {
+          "step": 4,
+          "tool": "create_stock_movement",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2[0]>",
+            "quantity_change": 0,
+            "movement_type": "ADJUSTMENT",
+            "movement_date": "2025-05-05T09:00:00"
+          },
+          "notes": "Log a zero-quantity adjustment to audit trail for flagged product"
+        },
+        {
+          "step": 5,
+          "tool": "get_stock_movements",
+          "parameters": {
+            "product_id": "<ProductID_from_step_2[0]>",
+            "date_from": "2025-05-01"
+          },
+          "notes": "Review recent movements for the audited product"
+        }
+      ],
+      "expected_outcome": "All products from supplier 2 are audited, zero-stock items are flagged via adjustment entries, and their movement history is reviewed."
+    },
+    {
+      "id": 38,
+      "domain": "Inventory",
+      "query": "Update the price of a product category's items after a supplier price increase.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_products",
+          "parameters": {
+            "category_id": 3
+          },
+          "notes": "Get all products in category 3 affected by price increase"
+        },
+        {
+          "step": 2,
+          "tool": "get_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>"
+          },
+          "notes": "Fetch current price of the first product"
+        },
+        {
+          "step": 3,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[0]>",
+            "price": "<new_price_after_increase>"
+          },
+          "notes": "Apply the new price to the first product"
+        },
+        {
+          "step": 4,
+          "tool": "update_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_1[1]>",
+            "price": "<new_price_after_increase>"
+          },
+          "notes": "Apply new price to the second product in the category"
+        },
+        {
+          "step": 5,
+          "tool": "list_products",
+          "parameters": {
+            "category_id": 3
+          },
+          "notes": "Confirm updated prices across all category 3 products"
+        }
+      ],
+      "expected_outcome": "Product prices across category 3 are updated to reflect a supplier price increase, and the changes are verified."
+    },
+    {
+      "id": 39,
+      "domain": "Inventory",
+      "query": "Track all inbound stock movements from the past week and reconcile with the purchase orders received.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_stock_movements",
+          "parameters": {
+            "movement_type": "IN",
+            "date_from": "2025-04-28"
+          },
+          "notes": "Get all inbound stock movements from the past week"
+        },
+        {
+          "step": 2,
+          "tool": "list_purchase_orders",
+          "parameters": {
+            "status": "RECEIVED"
+          },
+          "notes": "List all received purchase orders to cross-reference"
+        },
+        {
+          "step": 3,
+          "tool": "get_purchase_order_details",
+          "parameters": {
+            "purchase_order_id": "<PurchaseOrderID_from_step_2[0]>"
+          },
+          "notes": "Verify quantities in PO match inbound stock movements"
+        },
+        {
+          "step": 4,
+          "tool": "get_product",
+          "parameters": {
+            "product_id": "<ProductID_from_step_3[0]>"
+          },
+          "notes": "Confirm current stock level on the reconciled product"
+        }
+      ],
+      "expected_outcome": "Inbound stock movements for the past week are reconciled against received purchase orders, and product quantities are verified."
+    },
+    {
+      "id": 40,
+      "domain": "Support",
+      "query": "Open a support ticket for a customer reporting a billing issue and update it once the issue is under investigation.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_customer",
+          "parameters": {
+            "customer_id": 15
+          },
+          "notes": "Verify the customer exists before creating a ticket"
+        },
+        {
+          "step": 2,
+          "tool": "create_support_ticket",
+          "parameters": {
+            "customer_id": 15,
+            "issue_description": "Customer reports being double-charged on invoice #4421. Requesting immediate review and refund.",
+            "status": "OPEN"
+          },
+          "notes": "Open a new support ticket for the billing complaint"
+        },
+        {
+          "step": 3,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Update ticket to IN_PROGRESS once assigned for investigation"
+        },
+        {
+          "step": 4,
+          "tool": "get_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>"
+          },
+          "notes": "Confirm ticket is now in progress"
+        }
+      ],
+      "expected_outcome": "A billing complaint ticket is opened for customer 15, moved to IN_PROGRESS when a support agent begins investigation, and its status is confirmed."
+    },
+    {
+      "id": 41,
+      "domain": "Support",
+      "query": "Resolve all open support tickets for a specific customer after their issue has been addressed.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_support_tickets",
+          "parameters": {
+            "customer_id": 6,
+            "status": "OPEN"
+          },
+          "notes": "Get all open support tickets for the customer"
+        },
+        {
+          "step": 2,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_1[0]>",
+            "status": "RESOLVED"
+          },
+          "notes": "Mark the first ticket as resolved"
+        },
+        {
+          "step": 3,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_1[1]>",
+            "status": "RESOLVED"
+          },
+          "notes": "Mark the second ticket as resolved (if exists)"
+        },
+        {
+          "step": 4,
+          "tool": "list_support_tickets",
+          "parameters": {
+            "customer_id": 6,
+            "status": "RESOLVED"
+          },
+          "notes": "Confirm all tickets are now in resolved state"
+        },
+        {
+          "step": 5,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_1[0]>",
+            "status": "CLOSED"
+          },
+          "notes": "Close the resolved tickets after customer confirmation"
+        }
+      ],
+      "expected_outcome": "All open support tickets for customer 6 are marked RESOLVED and subsequently CLOSED after resolution is confirmed."
+    },
+    {
+      "id": 42,
+      "domain": "Support",
+      "query": "Escalate an in-progress support ticket by updating its description with new information from the customer.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_support_tickets",
+          "parameters": {
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Get all tickets currently under investigation"
+        },
+        {
+          "step": 2,
+          "tool": "get_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_1[0]>"
+          },
+          "notes": "Retrieve full details of the in-progress ticket"
+        },
+        {
+          "step": 3,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>",
+            "issue_description": "ESCALATED: Customer has escalated the issue. Product not delivered after 14 days. Requesting immediate dispatch or full refund. Original issue: delayed delivery."
+          },
+          "notes": "Update ticket with escalation details"
+        },
+        {
+          "step": 4,
+          "tool": "get_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>"
+          },
+          "notes": "Verify the description has been updated"
+        }
+      ],
+      "expected_outcome": "An in-progress support ticket is escalated with updated customer issue details and confirmed in the system."
+    },
+    {
+      "id": 43,
+      "domain": "Support",
+      "query": "Create a support ticket for a new customer complaint and immediately link the resolution after the issue is fixed.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_customer",
+          "parameters": {
+            "customer_id": 22
+          },
+          "notes": "Verify the customer before creating a ticket"
+        },
+        {
+          "step": 2,
+          "tool": "create_support_ticket",
+          "parameters": {
+            "customer_id": 22,
+            "issue_description": "Customer cannot access their online account. Password reset emails are not being received.",
+            "status": "OPEN"
+          },
+          "notes": "Open the new complaint ticket"
+        },
+        {
+          "step": 3,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>",
+            "status": "IN_PROGRESS"
+          },
+          "notes": "Assign the ticket to a support agent"
+        },
+        {
+          "step": 4,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>",
+            "status": "RESOLVED",
+            "issue_description": "RESOLVED: Reset email issue traced to spam filter. Customer notified and access restored."
+          },
+          "notes": "Resolve the ticket with a summary of the fix"
+        },
+        {
+          "step": 5,
+          "tool": "update_support_ticket",
+          "parameters": {
+            "ticket_id": "<TicketID_from_step_2>",
+            "status": "CLOSED"
+          },
+          "notes": "Close the ticket after resolution is confirmed"
+        }
+      ],
+      "expected_outcome": "A new support ticket is created, investigated, resolved with a fix summary, and fully closed in one end-to-end workflow."
+    },
+    {
+      "id": 44,
+      "domain": "Auth",
+      "query": "Create a new admin user, assign them a role, and grant them specific permissions.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_user",
+          "parameters": {
+            "username": "jsmith_admin",
+            "password_hash": "hashed_secure_password_001",
+            "email": "jsmith@company.com",
+            "role": "Admin"
+          },
+          "notes": "Create a new admin user account"
+        },
+        {
+          "step": 2,
+          "tool": "create_user_role",
+          "parameters": {
+            "role_name": "FinanceAdmin"
+          },
+          "notes": "Create a FinanceAdmin role if it does not yet exist"
+        },
+        {
+          "step": 3,
+          "tool": "assign_permission",
+          "parameters": {
+            "role_id": "<RoleID_from_step_2>",
+            "permission_name": "VIEW_INVOICES"
+          },
+          "notes": "Grant the role invoice viewing permission"
+        },
+        {
+          "step": 4,
+          "tool": "assign_permission",
+          "parameters": {
+            "role_id": "<RoleID_from_step_2>",
+            "permission_name": "APPROVE_PAYMENTS"
+          },
+          "notes": "Grant the role payment approval permission"
+        },
+        {
+          "step": 5,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": "<UserID_from_step_1>",
+            "action": "Admin user created and FinanceAdmin role assigned with VIEW_INVOICES and APPROVE_PAYMENTS permissions"
+          },
+          "notes": "Log the user creation and role assignment action"
+        }
+      ],
+      "expected_outcome": "A new admin user is created, a FinanceAdmin role with invoice and payment permissions is set up, and the action is recorded in the audit log."
+    },
+    {
+      "id": 45,
+      "domain": "Auth",
+      "query": "Revoke a specific permission from a user role after an access policy change.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_user_roles",
+          "parameters": {}
+        },
+        {
+          "step": 2,
+          "tool": "list_permissions",
+          "parameters": {
+            "role_id": "<RoleID_from_step_1[0]>"
+          },
+          "notes": "List all permissions for the first role"
+        },
+        {
+          "step": 3,
+          "tool": "revoke_permission",
+          "parameters": {
+            "permission_id": "<PermissionID_from_step_2[0]>"
+          },
+          "notes": "Revoke the identified permission"
+        },
+        {
+          "step": 4,
+          "tool": "list_permissions",
+          "parameters": {
+            "role_id": "<RoleID_from_step_1[0]>"
+          },
+          "notes": "Confirm permission is no longer listed"
+        },
+        {
+          "step": 5,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": 1,
+            "action": "Permission revoked from role after policy update"
+          },
+          "notes": "Log the access policy change"
+        }
+      ],
+      "expected_outcome": "A specific permission is revoked from a user role following a policy change, and the revocation is logged in the audit trail."
+    },
+    {
+      "id": 46,
+      "domain": "Auth",
+      "query": "Audit all actions performed by a specific user over the past week and generate a system report.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_user",
+          "parameters": {
+            "user_id": 9
+          },
+          "notes": "Fetch the user details to confirm identity"
+        },
+        {
+          "step": 2,
+          "tool": "get_audit_logs",
+          "parameters": {
+            "user_id": 9
+          },
+          "notes": "Retrieve all audit log entries for user 9"
+        },
+        {
+          "step": 3,
+          "tool": "create_system_report",
+          "parameters": {
+            "report_name": "User 9 Activity Audit — May 2025"
+          },
+          "notes": "Generate a named system report based on audit findings"
+        },
+        {
+          "step": 4,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": 1,
+            "action": "Admin reviewed activity log for user 9 and generated audit report"
+          },
+          "notes": "Log the admin's audit review action"
+        }
+      ],
+      "expected_outcome": "User 9's audit logs are reviewed, a named system report is generated, and the admin's review action is itself logged."
+    },
+    {
+      "id": 47,
+      "domain": "Auth",
+      "query": "Change a user's role from Viewer to Manager and update their permissions accordingly.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_users",
+          "parameters": {
+            "role": "Viewer"
+          },
+          "notes": "Get all users currently assigned the Viewer role"
+        },
+        {
+          "step": 2,
+          "tool": "get_user",
+          "parameters": {
+            "user_id": "<UserID_from_step_1[0]>"
+          },
+          "notes": "Fetch full details of the first Viewer user"
+        },
+        {
+          "step": 3,
+          "tool": "update_user",
+          "parameters": {
+            "user_id": "<UserID_from_step_2>",
+            "role": "Manager"
+          },
+          "notes": "Promote user from Viewer to Manager"
+        },
+        {
+          "step": 4,
+          "tool": "list_user_roles",
+          "parameters": {}
+        },
+        {
+          "step": 5,
+          "tool": "assign_permission",
+          "parameters": {
+            "role_id": "<Manager_RoleID_from_step_4>",
+            "permission_name": "EDIT_REPORTS"
+          },
+          "notes": "Grant the Manager role edit report permissions"
+        },
+        {
+          "step": 6,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": "<UserID_from_step_2>",
+            "action": "User role upgraded from Viewer to Manager with EDIT_REPORTS permission granted"
+          },
+          "notes": "Log the role upgrade action"
+        }
+      ],
+      "expected_outcome": "A Viewer user is promoted to Manager, the Manager role is granted EDIT_REPORTS permission, and the change is logged in the audit trail."
+    },
+    {
+      "id": 48,
+      "domain": "Auth",
+      "query": "Set up a new role with multiple permissions for a newly created department.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "create_user_role",
+          "parameters": {
+            "role_name": "SupplyChainManager"
+          },
+          "notes": "Create a new role for the supply chain department"
+        },
+        {
+          "step": 2,
+          "tool": "assign_permission",
+          "parameters": {
+            "role_id": "<RoleID_from_step_1>",
+            "permission_name": "VIEW_PURCHASE_ORDERS"
+          },
+          "notes": "Grant PO view access"
+        },
+        {
+          "step": 3,
+          "tool": "assign_permission",
+          "parameters": {
+            "role_id": "<RoleID_from_step_1>",
+            "permission_name": "EDIT_INVENTORY"
+          },
+          "notes": "Grant inventory editing access"
+        },
+        {
+          "step": 4,
+          "tool": "assign_permission",
+          "parameters": {
+            "role_id": "<RoleID_from_step_1>",
+            "permission_name": "APPROVE_SUPPLIER_ORDERS"
+          },
+          "notes": "Grant supplier order approval access"
+        },
+        {
+          "step": 5,
+          "tool": "list_permissions",
+          "parameters": {
+            "role_id": "<RoleID_from_step_1>"
+          },
+          "notes": "Confirm all three permissions are attached to the new role"
+        },
+        {
+          "step": 6,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": 1,
+            "action": "SupplyChainManager role created with VIEW_PURCHASE_ORDERS, EDIT_INVENTORY, APPROVE_SUPPLIER_ORDERS permissions"
+          },
+          "notes": "Log the role creation and permission assignments"
+        }
+      ],
+      "expected_outcome": "A new SupplyChainManager role is created with three specific permissions and the setup is fully logged in the audit system."
+    },
+    {
+      "id": 49,
+      "domain": "Auth",
+      "query": "Decommission a user account by removing their permissions and logging the action.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "get_user",
+          "parameters": {
+            "user_id": 14
+          },
+          "notes": "Fetch the user to confirm they exist"
+        },
+        {
+          "step": 2,
+          "tool": "get_user_role",
+          "parameters": {
+            "role_id": "<RoleID_associated_with_user_14>"
+          },
+          "notes": "Fetch the role assigned to this user"
+        },
+        {
+          "step": 3,
+          "tool": "list_permissions",
+          "parameters": {
+            "role_id": "<RoleID_from_step_2>"
+          },
+          "notes": "List all permissions under this role"
+        },
+        {
+          "step": 4,
+          "tool": "revoke_permission",
+          "parameters": {
+            "permission_id": "<PermissionID_from_step_3[0]>"
+          },
+          "notes": "Revoke first permission"
+        },
+        {
+          "step": 5,
+          "tool": "revoke_permission",
+          "parameters": {
+            "permission_id": "<PermissionID_from_step_3[1]>"
+          },
+          "notes": "Revoke second permission (if exists)"
+        },
+        {
+          "step": 6,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": 1,
+            "action": "User 14 decommissioned: all role permissions revoked prior to account deletion"
+          },
+          "notes": "Log the decommissioning action for compliance"
+        }
+      ],
+      "expected_outcome": "User 14's role permissions are all revoked in preparation for account decommissioning, and the action is recorded in the audit log."
+    },
+    {
+      "id": 50,
+      "domain": "Auth",
+      "query": "Generate a monthly system activity report covering all users and their recent actions.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "list_users",
+          "parameters": {}
+        },
+        {
+          "step": 2,
+          "tool": "get_audit_logs",
+          "parameters": {
+            "user_id": "<UserID_from_step_1[0]>"
+          },
+          "notes": "Retrieve audit logs for the first user"
+        },
+        {
+          "step": 3,
+          "tool": "get_audit_logs",
+          "parameters": {
+            "user_id": "<UserID_from_step_1[1]>"
+          },
+          "notes": "Retrieve audit logs for the second user"
+        },
+        {
+          "step": 4,
+          "tool": "create_system_report",
+          "parameters": {
+            "report_name": "Monthly System Activity Report — May 2025"
+          },
+          "notes": "Create a named monthly report after reviewing all logs"
+        },
+        {
+          "step": 5,
+          "tool": "create_audit_log",
+          "parameters": {
+            "user_id": 1,
+            "action": "Monthly system activity report generated for May 2025 covering all users"
+          },
+          "notes": "Log the report generation itself"
+        }
+      ],
+      "expected_outcome": "Audit logs across all users are reviewed and a named monthly system activity report is generated and itself logged for traceability."
+    }
+  ]
+}

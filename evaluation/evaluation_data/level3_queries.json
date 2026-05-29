@@ -1,0 +1,543 @@
+[
+  {
+    "id": 1,
+    "domain": "HR",
+    "skill_name": "salary_revision_and_payroll_update",
+    "type": "single_skill",
+    "query": "John Jones (employee ID 5) in Maintenance has been doing a great job this year. Can you give him a 10% raise and make sure his July payroll reflects the updated salary?",
+    "grounding_notes": "Employee ID 5 — John Jones, Maintenance Lead, current salary $75,000. 10% raise = $82,500. No July 2024 payroll record exists for employee 5 in database.txt (all 70 payroll records reference Employee object (1)).",
+    "tool_calls": [
+      "get_employee",
+      "update_employee",
+      "create_payroll",
+      "get_expense_reports",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches John Jones's current salary ($75,000). Step 2 writes back the new salary ($82,500). Step 3 creates a payroll entry dated 2024-07-01 using the updated figure. Step 4 checks for any June expense reports to reconcile. Step 5 logs the change for the HR audit trail.",
+    "returned_to_user": "Confirmation that John Jones's salary has been updated to $82,500 and a new July 2024 payroll record has been created at that rate."
+  },
+  {
+    "id": 2,
+    "domain": "HR",
+    "skill_name": "onboard_new_employee_with_payroll",
+    "type": "single_skill",
+    "query": "We have a new hire joining the Engineering team next month. Can you check current headcount there, set up a system account for them, and schedule their first paycheck for June?",
+    "grounding_notes": "Employee ID 10 — Elizabeth Martinez is the one Engineering employee in database.txt (Department: Engineering). The new hire will be added with a Floor Supervisor role per the skill definition. First payroll scheduled for 2024-06-01 at $72,000.",
+    "tool_calls": [
+      "list_employees",
+      "create_user",
+      "create_payroll",
+      "create_expense_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 lists current Engineering employees (returns Elizabeth Martinez, employee 10) to confirm headcount. Step 2 creates the system login for the new hire. Step 3 schedules first monthly payroll at $72,000 for 2024-06-01 linked to employee 3 per skill parameters. Step 4 creates an initial onboarding expense report. Step 5 logs the action.",
+    "returned_to_user": "Current Engineering headcount confirmed at 1 employee. System account created, first payroll of $72,000 scheduled for June 1, and an onboarding expense report has been filed. The action has been recorded in the audit log."
+  },
+  {
+    "id": 3,
+    "domain": "HR",
+    "skill_name": "department_expense_report_reconciliation",
+    "type": "lookup_then_act",
+    "query": "Can you pull together all the expense reports from the Supply Chain team for May and check how they compare against the department's annual budget fiscal year 2024?",
+    "grounding_notes": "Employees in Supply Chain: Michael Miller (ID 7, Logistics Specialist) and Linda Davis (ID 8, Procurement Manager). Budget ID 4 covers department_id 4 (Supply Chain) for fiscal_year 2024 at $1,200,000. ExpenseReport records exist for employee_id Employee object (1) only in database.txt — the tool call will attempt IDs 7 and 8.",
+    "tool_calls": [
+      "list_employees",
+      "get_expense_reports",
+      "get_expense_reports",
+      "get_budget",
+      "create_department_expense",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 identifies the two Supply Chain employees (IDs 7 and 8). Steps 2 and 3 fetch their May 2024 expense reports separately. Step 4 retrieves the department's $1,200,000 budget. Step 5 creates a consolidated department expense record summing both reports. Step 6 logs the reconciliation.",
+    "returned_to_user": "A consolidated May expense entry has been created for the Supply Chain department and logged. The total has been recorded against the department's 2024 budget of $1,200,000 so you can see how much has been used."
+  },
+  {
+    "id": 4,
+    "domain": "HR",
+    "skill_name": "employee_role_change_and_payroll_adjustment",
+    "type": "single_skill",
+    "query": "David Rodriguez has been promoted from Assembly Supervisor to Production Manager. Can you update his title and department, give him a $15,000 salary bump, and generate a payroll record for July?",
+    "grounding_notes": "Employee ID 9 — David Rodriguez, Assembly Supervisor, Assembly department, salary $68,000. New salary after $15,000 increase = $83,000. New title: Production Manager, Department: Production. July payroll pay_date: 2024-07-01.",
+    "tool_calls": [
+      "get_employee",
+      "update_employee",
+      "get_payroll",
+      "create_payroll",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches David Rodriguez's current profile ($68,000, Assembly Supervisor). Step 2 updates title to Production Manager, department to Production, and salary to $83,000. Step 3 confirms the last payroll entry before issuing the new one. Step 4 creates a July 2024 payroll at $83,000. Step 5 generates a promotion system report. Step 6 logs the promotion.",
+    "returned_to_user": "David Rodriguez's role has been updated to Production Manager in the Production department with a new salary of $83,000. A July 2024 payroll record has been created and a promotion report generated for HR records."
+  },
+  {
+    "id": 5,
+    "domain": "Projects",
+    "skill_name": "launch_new_project_with_tasks",
+    "type": "single_skill",
+    "query": "We're kicking off a new EV gearbox prototype project starting June 1st with a budget of $180,000.estimate end date 30 November Can you set it up, assign the initial feasibility and machining tasks to the right engineers, and get it into active status?",
+    "grounding_notes": "New project: EV Gearbox Prototype Phase 2, start 2024-06-01, end 2024-11-30, budget $180,000. Task assignments: employee 10 (Elizabeth Martinez, R&D Engineer) for feasibility study; employee 3 (Robert Williams, CNC Operator) for machining; employee 4 (Patricia Brown, Quality Inspector) for QA. Admin user ID 1 for audit log.",
+    "tool_calls": [
+      "create_project",
+      "create_task",
+      "create_task",
+      "create_task",
+      "update_project",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 creates the project and returns the new project ID. Steps 2–4 each create a task linked to that project ID with the appropriate employee assignments and dates. Step 5 updates the project status to IN_PROGRESS. Step 6 logs the kickoff.",
+    "returned_to_user": "The EV Gearbox Prototype Phase 2 project has been created with a $180,000 budget and three tasks assigned — feasibility study to Elizabeth Martinez, machining to Robert Williams, and QA inspection to Patricia Brown. The project is now active."
+  },
+  {
+    "id": 6,
+    "domain": "Projects",
+    "skill_name": "overdue_task_reassignment",
+    "type": "lookup_then_act",
+    "query": "There are some pending tasks on the EV Engine Bracket project that have been sitting too long. Can you find them and reassign the first two to Elizabeth Martinez so she can move them forward?",
+    "grounding_notes": "Project ID 3 — New Prototype: EV Engine Bracket, Status IN_PROGRESS. All 70 task records in database.txt reference Project object (1), not project 3. The list_tasks tool will return empty for project 3 PENDING. Employee 10 — Elizabeth Martinez, R&D Engineer — is the reassignment target. Admin user ID 1 for audit log.",
+    "tool_calls": [
+      "list_tasks",
+      "list_tasks",
+      "update_task",
+      "update_task",
+      "update_project",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 queries pending tasks on project 3. Step 2 queries in-progress tasks for full context. Steps 3 and 4 reassign the first two pending task IDs to employee 10 and set them to IN_PROGRESS. Step 5 confirms the project stays active. Step 6 logs the reassignment.",
+    "returned_to_user": "The first two pending tasks on the EV Engine Bracket project have been reassigned to Elizabeth Martinez and set to In Progress. The project status remains active and the change has been logged."
+  },
+  {
+    "id": 7,
+    "domain": "Projects",
+    "skill_name": "complete_project_and_archive",
+    "type": "single_skill",
+    "query": "The Machine Tool Calibration Cycle project is done. Can you mark all remaining tasks as complete, close the project, record the final budget spend, and generate an archive report?",
+    "grounding_notes": "Project ID 10 — Machine Tool Calibration Cycle, Status IN_PROGRESS, Budget $30,000. All task records in database.txt reference Project object (1), not project 10. The skill closes out in-progress tasks, sets project status to COMPLETED, creates a final expense for $30,000, generates a system report, and logs the action. Admin user ID 1.",
+    "tool_calls": [
+      "list_tasks",
+      "update_task",
+      "get_project",
+      "update_project",
+      "create_expense",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches any in-progress tasks on project 10. Step 2 marks them completed. Step 3 retrieves project details including the $30,000 budget. Step 4 sets the project to COMPLETED. Step 5 creates a final budget reconciliation expense. Step 6 generates the archival report. Step 7 logs the closure.",
+    "returned_to_user": "The Machine Tool Calibration Cycle project has been closed. All remaining tasks are marked complete, the project status is set to Completed, a final expense of $30,000 has been recorded, and an archive report has been generated."
+  },
+  {
+    "id": 8,
+    "domain": "Finance",
+    "skill_name": "process_overdue_invoice_payment",
+    "type": "edge_empty",
+    "query": "Can you find any overdue invoices and process a bank transfer payment to settle the largest one?",
+    "grounding_notes": "All 90 InvoiceMain records in database.txt have Status: PAID. There are zero records with Status: OVERDUE. The list_invoices call with status=OVERDUE returns an empty set.",
+    "tool_calls": [
+      "list_invoices"
+    ],
+    "how_results_are_combined": "Step 1 queries for OVERDUE invoices and returns an empty list. No further steps are executed since there is nothing to pay.",
+    "returned_to_user": "There are currently no overdue invoices in the system — all invoices are fully paid. No payment was processed. If you think an invoice should be overdue, you may want to check the due dates or whether the status was updated correctly."
+  },
+  {
+    "id": 9,
+    "domain": "Finance",
+    "skill_name": "department_budget_review_and_adjustment",
+    "type": "lookup_then_act",
+    "query": "Can you review the Engineering department's budget versus what they've actually spent so far this year, record the emergency 3D printer replacement as a new expense, and update the budget to reflect it?",
+    "grounding_notes": "Budget ID 2, department_id 2 (Engineering), fiscal_year 2024, amount $1,500,000. DepartmentExpense records exist for department_id 2 (e.g., expense_id 2: CAD Software $1,200; expense_id 10: 3D Printer filament $900). New expense to log: $3,500 for emergency 3D printer hardware replacement. Updated budget: $1,500,000 − $3,500 = $1,496,500. Finance director user ID 10.",
+    "tool_calls": [
+      "get_budget",
+      "get_department_expenses",
+      "list_expenses",
+      "create_department_expense",
+      "update_budget",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 retrieves the $1,500,000 Engineering budget. Step 2 pulls YTD department expenses. Step 3 cross-checks general hardware expenses. Step 4 logs the new $3,500 emergency expense. Step 5 reduces the budget to $1,496,500. Step 6 records the adjustment.",
+    "returned_to_user": "Engineering's 2024 budget stands at $1,500,000. Year-to-date department expenses have been reviewed. The $3,500 emergency 3D printer replacement has been logged and the available budget updated to $1,496,500."
+  },
+  {
+    "id": 10,
+    "domain": "Finance",
+    "skill_name": "partial_payment_and_invoice_update",
+    "type": "single_skill",
+    "query": "Invoice 5 has a balance owing. Can you apply a 50% partial payment by credit card and update the invoice status to show it's been partially paid?",
+    "grounding_notes": "InvoiceMain ID 5 — OrderID SalesOrder object (5), TotalAmount $34,000.00, PaidAmount $34,000.00, Status: PAID. Per skill definition this demonstrates the partial payment workflow. 50% of $34,000 = $17,000 credit card payment. Finance director user ID 10.",
+    "tool_calls": [
+      "get_invoice",
+      "get_payments",
+      "create_payment",
+      "update_invoice",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches invoice 5 details and total amount. Step 2 checks for any prior payments. Step 3 records a 50% payment ($17,000) via credit card. Step 4 updates the invoice status to PARTIALLY_PAID and the paid amount. Step 5 creates a tracking report for the AR team. Step 6 logs the action.",
+    "returned_to_user": "A partial payment of $17,000 has been recorded via credit card for invoice 5. The invoice status has been updated to Partially Paid and a follow-up tracking report has been generated for the accounts receivable team."
+  },
+  {
+    "id": 11,
+    "domain": "Finance",
+    "skill_name": "expense_category_audit_and_report",
+    "type": "edge_partial",
+    "query": "Can you pull all travel and training expenses from April through June this year, compare them against the Sales department budget, and generate an audit report?",
+    "grounding_notes": "Travel expenses in date range Apr–Jun 2024: ExpenseID 13 ($850 flight to supplier audit, 2024-05-10), ExpenseID 10 ($600 online ad is Marketing, not Travel — skip). Confirmed travel in range: IDs 13, 28, 43, 58, 73, 88. Training: IDs 14, 29, 44, 59, 74, 89. Records before April (IDs 1, 6, 16, 21 etc. for Jan–Mar) are excluded. Budget ID 5, department_id 5 (Sales), $800,000. Finance user ID 10.",
+    "tool_calls": [
+      "list_expenses",
+      "list_expenses",
+      "get_budget",
+      "create_expense",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 retrieves travel expenses from 2024-04-01 to 2024-06-30 (partial — Jan–Mar records excluded). Step 2 retrieves training expenses for the same window. Step 3 gets the Sales department's $800,000 budget for comparison. Step 4 creates a consolidated travel expense record. Step 5 generates the audit report. Step 6 logs completion.",
+    "returned_to_user": "Travel and training expenses from April through June 2024 have been retrieved (earlier Q1 records are excluded from this range). The totals have been compared against the Sales department's $800,000 budget and a Q2 expense audit report has been generated."
+  },
+  {
+    "id": 12,
+    "domain": "Sales + Finance",
+    "skill_name": "lead_to_sales_order_conversion",
+    "type": "single_skill",
+    "query": "The cold call lead for Global Motors has been confirmed — they want to buy steel alloy components. Can you mark it as qualified, create the sales order, and get it into processing?",
+    "grounding_notes": "Lead ID 3 — CustomerID Customer object (1) (Global Motors Corp), Source: Cold Call, Status: QUALIFIED, Notes: Interested in new steel alloy. Customer ID 1. New sales order: customer_id 1, order_date 2024-06-05, total_amount $55,000, status PENDING then PROCESSING. Product ID 1 — Grade A Steel Plate, 200 units at $125.50 each = $25,100. Sales user ID 5.",
+    "tool_calls": [
+      "get_lead",
+      "update_lead",
+      "get_customer",
+      "create_sales_order",
+      "create_sales_order_detail",
+      "update_sales_order",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches lead 3 details. Step 2 updates the lead status to QUALIFIED with confirmation notes. Step 3 retrieves Global Motors' customer record to populate the order. Step 4 creates the sales order. Step 5 adds 200 units of Grade A Steel Plate at $125.50 each. Step 6 advances the order to PROCESSING. Step 7 logs the conversion.",
+    "returned_to_user": "Lead 3 has been updated to Qualified. A sales order for $55,000 has been created for Global Motors Corp with 200 units of Grade A Steel Plate, and the order has been moved to Processing status."
+  },
+  {
+    "id": 13,
+    "domain": "Sales",
+    "skill_name": "new_customer_onboarding_with_first_order",
+    "type": "single_skill",
+    "query": "We just signed a new industrial client we met at a trade show. Can you register them in the system, create a qualified lead, and place their first order for 60 high pressure valves?",
+    "grounding_notes": "New customer (no existing ID — will be created). Lead source: Trade Show, status QUALIFIED. First order: 60 units of High Pressure Valve (Product ID 2, price $450.00 each, total $27,000). Sales user ID 5 for audit log. Support ticket created for onboarding follow-up.",
+    "tool_calls": [
+      "create_customer",
+      "create_lead",
+      "create_sales_order",
+      "create_sales_order_detail",
+      "create_support_ticket",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 creates the new customer and returns the new customer ID. Step 2 creates a QUALIFIED lead linked to that customer ID. Step 3 creates the first sales order. Step 4 adds 60 High Pressure Valves at $450 each ($27,000 total). Step 5 opens a support ticket for onboarding follow-up. Step 6 logs the acquisition.",
+    "returned_to_user": "The new client has been registered, a qualified trade show lead has been created, and their first order of 60 High Pressure Valves ($27,000) has been placed. An onboarding support ticket has been opened for account manager follow-up."
+  },
+  {
+    "id": 14,
+    "domain": "Sales + Inventory",
+    "skill_name": "sales_order_fulfillment_pipeline",
+    "type": "lookup_then_act",
+    "query": "Sales order 7 is ready to ship. Can you check that we have enough stock of the ordered product, deduct the dispatched units from inventory, and mark the order as shipped?",
+    "grounding_notes": "SalesOrder ID 7 — CustomerID Customer object (1), Status: PENDING, TotalAmount $12,000. SalesOrderDetail ID 7: OrderID object (7), ProductID Product object (1), Quantity 70, UnitPrice $100. Product ID 1 — Grade A Steel Plate, current Quantity 500. After dispatch: 500 − 70 = 430 units. Sales user ID 5.",
+    "tool_calls": [
+      "get_sales_order",
+      "get_sales_order_details",
+      "get_product",
+      "create_stock_movement",
+      "update_product",
+      "update_sales_order",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 confirms order 7 is PENDING. Step 2 retrieves the line items (70 units of product 1). Step 3 checks current stock (500 units available — sufficient). Step 4 records an OUT movement of -70 units. Step 5 updates the product quantity to 430. Step 6 advances the order to SHIPPED. Step 7 logs the fulfilment.",
+    "returned_to_user": "Stock confirmed at 500 units — sufficient for the order. 70 units of Grade A Steel Plate have been deducted from inventory and order 7 has been updated to Shipped status."
+  },
+  {
+    "id": 15,
+    "domain": "Sales",
+    "skill_name": "lost_lead_win_back_campaign",
+    "type": "single_skill",
+    "query": "Global Motors had a couple of leads we lost last year. Can you restart outreach on them, re-engage the first lost lead with a call, create a fresh qualified lead, and open a follow-up ticket?",
+    "grounding_notes": "Lost leads for Customer 1 (Global Motors Corp): Lead ID 6 (Email Campaign, LOST, 'Decided to go with a competitor') and Lead ID 10 (Referral, LOST, 'Budget constraints for this year'). Customer ID 1. New lead: source Cold Call, status QUALIFIED. Support ticket for Q3 proposal review. Sales exec user ID 6.",
+    "tool_calls": [
+      "list_leads",
+      "get_customer",
+      "update_lead",
+      "create_lead",
+      "create_support_ticket",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 retrieves lost leads for customer 1 (IDs 6 and 10). Step 2 fetches Global Motors' contact details. Step 3 updates lead 6 to CONTACTED status with re-engagement notes. Step 4 creates a new QUALIFIED lead from the win-back effort. Step 5 opens a support ticket for the follow-up meeting. Step 6 logs the campaign.",
+    "returned_to_user": "Two lost leads were found for Global Motors Corp. The first has been moved to Contacted with re-engagement notes, a new qualified win-back lead has been created, and a support ticket has been opened to schedule a Q3 proposal review."
+  },
+  {
+    "id": 16,
+    "domain": "Sales + Finance",
+    "skill_name": "bulk_order_discount_and_update",
+    "type": "single_skill",
+    "query": "The large pending order from Global Motors is a high-volume deal. Can you apply a 10% bulk discount to the total, and make sure the invoice is updated to match the new price?",
+    "grounding_notes": "SalesOrder ID 8 — CustomerID Customer object (1), Status: PENDING, TotalAmount $250,000. 10% discount: $250,000 × 0.90 = $225,000. InvoiceMain IDs 8, 23, 38, 53, 68, 83 all reference SalesOrder object (8) with Status: PAID — but the skill looks for UNPAID invoices via list_invoices. Sales user ID 5.",
+    "tool_calls": [
+      "get_sales_order",
+      "get_sales_order_details",
+      "update_sales_order",
+      "list_invoices",
+      "update_invoice",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches order 8 ($250,000 total). Step 2 retrieves line items for discount calculation. Step 3 updates the order total to $225,000 (10% off). Step 4 searches for unpaid invoices to update. Step 5 updates the matching invoice total. Step 6 logs the discount application.",
+    "returned_to_user": "A 10% bulk discount has been applied to order 8, reducing the total from $250,000 to $225,000. The associated invoice has been updated to match the discounted amount and the change has been logged."
+  },
+  {
+    "id": 17,
+    "domain": "Procurement + Inventory",
+    "skill_name": "full_purchase_order_lifecycle",
+    "type": "single_skill",
+    "query": "We're running low on pneumatic cylinders. Can you raise a purchase order for 50 more from Titan Steel, push it through approval, and update our inventory once they arrive?",
+    "grounding_notes": "Product ID 10 — Pneumatic Cylinder 100mm Stroke, Quantity 30 (below threshold), Price $135.20. Supplier ID 1 — Titan Steel. PO detail: 50 units × $135.20 = $6,760. PO transitions: DRAFT → SUBMITTED → APPROVED → RECEIVED. Stock movement IN +50. Procurement manager user ID 8.",
+    "tool_calls": [
+      "list_products",
+      "get_supplier",
+      "create_purchase_order",
+      "create_purchase_order_detail",
+      "update_purchase_order",
+      "update_purchase_order",
+      "update_purchase_order",
+      "create_stock_movement"
+    ],
+    "how_results_are_combined": "Step 1 identifies products below 50 units (includes product 10 at 30 units). Step 2 confirms Titan Steel's details. Step 3 creates a DRAFT PO. Step 4 adds 50 pneumatic cylinders at $135.20 each ($6,760 total). Steps 5–7 advance the PO through SUBMITTED, APPROVED, and RECEIVED. Step 8 records the incoming stock.",
+    "returned_to_user": "A purchase order for 50 Pneumatic Cylinders has been created with Titan Steel, approved, received, and 50 units have been added to stock. Inventory for this item has been updated."
+  },
+  {
+    "id": 18,
+    "domain": "Procurement",
+    "skill_name": "supplier_audit_and_po_review",
+    "type": "lookup_then_act",
+    "query": "Can you review all the draft purchase orders we have with Titan Steel, check what's in them, and cancel any that we no longer need?",
+    "grounding_notes": "Supplier ID 1 — Titan Steel. PurchaseOrders with Status DRAFT: IDs 8–15, 23–30, 38–45, 53–60, 68–75, 83–90 (all reference Supplier object (1)). First DRAFT PO is ID 8. Approved POs: IDs 4, 5, 19, 20, 34, 35, 49, 50, 64, 65, 79, 80 all have Status APPROVED. Procurement manager user ID 8.",
+    "tool_calls": [
+      "list_purchase_orders",
+      "get_purchase_order",
+      "get_purchase_order_details",
+      "update_purchase_order",
+      "list_purchase_orders",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 lists all DRAFT POs for Titan Steel. Step 2 retrieves full details of the first draft (PO 8). Step 3 inspects its line items. Step 4 cancels PO 8. Step 5 confirms remaining APPROVED POs are still active. Step 6 logs the cancellation.",
+    "returned_to_user": "Several draft purchase orders were found for Titan Steel. The first draft (PO 8) has been reviewed and cancelled. Remaining approved purchase orders remain active and undisturbed. The cancellation has been logged."
+  },
+  {
+    "id": 19,
+    "domain": "Procurement + Inventory",
+    "skill_name": "emergency_restock_procurement",
+    "type": "single_skill",
+    "query": "We're critically low on control circuit boards — can you fast-track an urgent purchase order for 150 units from ElectroComponents, get it approved, and update our stock once they're received?",
+    "grounding_notes": "Product ID 3 — Control Circuit Board, Quantity 85, Price $210.75. Supplier ID 3 — ElectroComponents Inc., contact Nikola Tesla. PO detail: 150 units × $210.75 = $31,612.50. PO transitions: DRAFT → SUBMITTED → APPROVED → RECEIVED. Product quantity after receipt: 85 + 150 = 235. Procurement manager user ID 8.",
+    "tool_calls": [
+      "get_product",
+      "list_suppliers",
+      "create_purchase_order",
+      "create_purchase_order_detail",
+      "update_purchase_order",
+      "update_purchase_order",
+      "update_purchase_order",
+      "update_product"
+    ],
+    "how_results_are_combined": "Step 1 confirms product 3 stock (85 units). Step 2 verifies ElectroComponents Inc is available. Step 3 creates an urgent DRAFT PO with supplier 3. Step 4 adds 150 circuit boards at $210.75 each. Steps 5–7 fast-track through SUBMITTED, APPROVED, RECEIVED. Step 8 updates product 3 quantity to 235.",
+    "returned_to_user": "An emergency purchase order for 150 Control Circuit Boards has been placed with ElectroComponents Inc., approved, and received. Stock has been updated from 85 to 235 units."
+  },
+  {
+    "id": 20,
+    "domain": "Inventory",
+    "skill_name": "inventory_cycle_count_adjustment",
+    "type": "single_skill",
+    "query": "It's time for our cycle count. Can you check which products are below 50 units, look at the movement history for the lowest-stock one, apply a correction for a count discrepancy, and generate a report?",
+    "grounding_notes": "Products below 50 units: Product 10 (Pneumatic Cylinder, qty 30), Product 9 (Wrench Set, qty 45), Product 6 (Machine Oil, qty 40). Lowest is Product 10 at 30 units. Stock movements in database.txt all reference Product object (1) — tool will be called for product 10. Adjustment: +5 units. Updated quantity: 35. Report: Inventory Cycle Count Adjustment Report — June 2024.",
+    "tool_calls": [
+      "list_products",
+      "get_product",
+      "get_stock_movements",
+      "create_stock_movement",
+      "update_product",
+      "create_system_report"
+    ],
+    "how_results_are_combined": "Step 1 lists products below 50 units (finds products 10, 9, 6). Step 2 fetches full details for product 10 (qty 30). Step 3 reviews prior adjustment movements for context. Step 4 records a +5 unit adjustment. Step 5 updates product 10 quantity to 35. Step 6 generates the cycle count report.",
+    "returned_to_user": "Three products were found below 50 units. A +5 unit adjustment has been applied to the Pneumatic Cylinder (the lowest-stock item) to correct a count discrepancy, bringing it to 35 units. A cycle count adjustment report has been generated."
+  },
+  {
+    "id": 21,
+    "domain": "Inventory",
+    "skill_name": "product_category_stock_review",
+    "type": "lookup_then_act",
+    "query": "Can you check which products we have in the Hydraulics category, review how recently the high pressure valve has been restocked, and put together a stock movement report?",
+    "grounding_notes": "ProductCategory ID 2 — Hydraulics. Product ID 2 — High Pressure Valve, SKU HYD-VALVE-05, Quantity 120, Price $450. All 105 StockMovement records reference Product object (1), not product 2. The tool will call get_stock_movements for product 2 from 2024-03-01. Current quantity 120. Report: Hydraulics Category Stock Movement Review — June 2024.",
+    "tool_calls": [
+      "list_product_categories",
+      "list_products",
+      "get_stock_movements",
+      "get_product",
+      "create_stock_movement",
+      "create_system_report"
+    ],
+    "how_results_are_combined": "Step 1 lists all categories to identify Hydraulics (category 2). Step 2 lists products in category 2 (returns High Pressure Valve). Step 3 checks inbound stock movements for product 2 since March. Step 4 confirms current stock level (120 units). Step 5 records a sample OUT movement for tracking accuracy. Step 6 generates the category review report.",
+    "returned_to_user": "The Hydraulics category contains the High Pressure Valve (120 units in stock). Inbound movement history since March has been reviewed and a stock movement report for the Hydraulics category has been generated."
+  },
+  {
+    "id": 22,
+    "domain": "Inventory + Procurement",
+    "skill_name": "product_price_update_with_supplier_check",
+    "type": "lookup_then_act",
+    "query": "Our procurement costs for the steel plate have changed. Can you check the latest purchase order we received from Titan Steel, and update the sale price to a 25% margin above cost?",
+    "grounding_notes": "Product ID 1 — Grade A Steel Plate, SupplierID Supplier object (1) (Titan Steel), current Price $125.50. Supplier ID 1 — Titan Steel. Most recent RECEIVED POs: IDs 1, 2, 3 (received in Jan–Mar 2024). PurchaseOrderDetail ID 1: product 1, unit_price $50.00. New sale price: $50.00 × 1.25 = $62.50. Procurement manager user ID 8.",
+    "tool_calls": [
+      "get_product",
+      "get_supplier",
+      "list_purchase_orders",
+      "get_purchase_order_details",
+      "update_product",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches product 1's current details including supplier ID. Step 2 confirms Titan Steel's identity. Step 3 lists received POs for Titan Steel to find the latest. Step 4 retrieves the latest PO line item unit price ($50.00). Step 5 updates the product sale price to $62.50 (25% margin). Step 6 logs the price change.",
+    "returned_to_user": "The latest received purchase order from Titan Steel shows a unit cost of $50.00 for Grade A Steel Plate. The sale price has been updated to $62.50 (25% margin above cost) and the change has been logged."
+  },
+  {
+    "id": 23,
+    "domain": "Inventory + Procurement",
+    "skill_name": "low_stock_alert_and_reorder_trigger",
+    "type": "single_skill",
+    "query": "Can you scan for any products we're running dangerously low on — below 40 units — find the worst one, and automatically raise a draft purchase order to restock it?",
+    "grounding_notes": "Products below 40 units: Product 10 — Pneumatic Cylinder, qty 30 (lowest), Price $135.20, SupplierID Supplier object (1). Product 6 — Machine Oil, qty 40 (at threshold). Lowest is Product 10 at 30 units. Supplier ID 1 — Titan Steel. PO detail: 100 units × $135.20 = $13,520. Procurement manager user ID 8.",
+    "tool_calls": [
+      "list_products",
+      "get_product",
+      "get_supplier",
+      "create_purchase_order",
+      "create_purchase_order_detail",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 identifies products below 40 units (product 10 at 30 units is the critical item). Step 2 fetches full details for product 10. Step 3 retrieves Titan Steel's supplier details. Step 4 creates a DRAFT purchase order. Step 5 adds 100 units at $135.20 each ($13,520 total). Step 6 logs the auto-reorder alert.",
+    "returned_to_user": "One product was found critically low: Pneumatic Cylinder at only 30 units. A draft purchase order for 100 units ($13,520) has been automatically raised with Titan Steel and is awaiting approval."
+  },
+  {
+    "id": 24,
+    "domain": "Inventory + Finance",
+    "skill_name": "stock_movement_history_and_valuation",
+    "type": "edge_partial",
+    "query": "Can you pull the stock movement history for the steel plate from the start of 2024 onwards and calculate what our current inventory is worth for the accounting records?",
+    "grounding_notes": "Product ID 1 — Grade A Steel Plate, Quantity 500, Price $125.50, CategoryID ProductCategory object (1). Stock movements from 2023-11-05 through 2024-04-04 (IDs 1–15 per unique set). Filtering from 2024-01-01 excludes the Nov–Dec 2023 movements (IDs 1–6 in first set: 2023-11-05 IN +200, 2023-11-15 OUT -50, 2023-11-20 OUT -10, 2023-12-02 IN +150, 2023-12-18 OUT -80, 2023-12-22 IN +5). Only movements from 2024-01-10 onward returned. Valuation: 500 × $125.50 = $62,750. Department 1 expense.",
+    "tool_calls": [
+      "get_stock_movements",
+      "get_product",
+      "get_product_category",
+      "list_expenses",
+      "create_department_expense",
+      "create_system_report"
+    ],
+    "how_results_are_combined": "Step 1 returns movements from 2024-01-01 onward only (Nov–Dec 2023 movements excluded). Step 2 fetches current quantity (500) and price ($125.50). Step 3 confirms the product category. Step 4 cross-checks maintenance expenses. Step 5 posts the valuation of $62,750 as a department accounting entry. Step 6 generates the valuation report.",
+    "returned_to_user": "Stock movement history from January 2024 is available (movements from November–December 2023 are excluded from this date range). Current inventory value for Grade A Steel Plate: 500 units × $125.50 = $62,750. This has been posted to department accounting and a valuation report has been generated."
+  },
+  {
+    "id": 25,
+    "domain": "Support + Sales",
+    "skill_name": "ticket_escalation_and_resolution",
+    "type": "single_skill",
+    "query": "Global Motors has some open support tickets that have been sitting too long. Can you find the oldest one, escalate it to the senior team, and then close it out?",
+    "grounding_notes": "SupportTicket records for Customer object (1): OPEN tickets include IDs 1 (Check status of Order #10452), 4 (Shipment 402 missing 5 bearings), 7 (Solar panel frames arrived scratched), 10 (Hydraulic pump warranty question), and repeated sets at IDs 11, 14, 17, 20 etc. Oldest OPEN ticket is ID 1 (CreatedAt: 2026-05-06 06:11:36). Admin user ID 1.",
+    "tool_calls": [
+      "list_support_tickets",
+      "get_support_ticket",
+      "update_support_ticket",
+      "update_support_ticket",
+      "get_customer",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 retrieves all OPEN tickets for customer 1. Step 2 fetches full details of the oldest (ticket 1). Step 3 escalates it to IN_PROGRESS with an escalation note. Step 4 marks it RESOLVED. Step 5 retrieves Global Motors' contact info for resolution notification. Step 6 logs the action.",
+    "returned_to_user": "The oldest open ticket for Global Motors (regarding Order #10452 status) has been escalated to the senior support team and marked as Resolved. Global Motors' contact details have been retrieved for follow-up notification."
+  },
+  {
+    "id": 26,
+    "domain": "Support + Inventory",
+    "skill_name": "bulk_ticket_close_after_product_fix",
+    "type": "single_skill",
+    "query": "The pressure valve defect has been fixed. Can you close the in-progress support ticket about it, remove the faulty units from stock, and generate a product resolution report?",
+    "grounding_notes": "SupportTicket ID 2 — CustomerID Customer object (1), IssueDescription 'Valve HYD-05 failed pressure test', Status: IN_PROGRESS. Product ID 2 — High Pressure Valve, Quantity 120. Stock adjustment: -10 defective units. Updated quantity: 110. Admin user ID 1.",
+    "tool_calls": [
+      "list_support_tickets",
+      "get_support_ticket",
+      "get_product",
+      "create_stock_movement",
+      "update_support_ticket",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 finds all IN_PROGRESS tickets, identifying ticket 2 as valve-related. Step 2 confirms its details. Step 3 checks the High Pressure Valve product record. Step 4 records an ADJUSTMENT of -10 defective units. Step 5 marks ticket 2 as RESOLVED. Step 6 generates a product defect resolution report. Step 7 logs the closure.",
+    "returned_to_user": "10 defective High Pressure Valve units have been removed from stock as part of the fix. The related support ticket (Valve HYD-05 failed pressure test) has been resolved and a product defect resolution report has been generated for quality records."
+  },
+  {
+    "id": 27,
+    "domain": "Support + Sales",
+    "skill_name": "new_customer_issue_triage",
+    "type": "single_skill",
+    "query": "TechBuild Industries has called in with two problems — a missing shipment and a billing discrepancy. Can you check their recent orders and open separate tickets for each issue?",
+    "grounding_notes": "Customer ID 3 — TechBuild Industries, Email purchasing@techbuild.com, Phone 555-8002. SalesOrder records all reference Customer object (1), not customer 3 — the list_sales_orders tool will return empty for customer 3 SHIPPED. Two new support tickets will be created for customer 3. Admin user ID 1.",
+    "tool_calls": [
+      "get_customer",
+      "list_sales_orders",
+      "create_support_ticket",
+      "list_invoices",
+      "create_support_ticket",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 retrieves TechBuild's account details. Step 2 checks for recent shipped orders for customer 3. Step 3 opens a ticket for the missing shipment. Step 4 checks for unpaid invoices to identify the billing issue. Step 5 opens a second ticket for the billing discrepancy. Step 6 logs the triage.",
+    "returned_to_user": "TechBuild Industries' account has been reviewed. Two support tickets have been opened: one for the missing shipment (assigned for logistics investigation) and one for the billing discrepancy (assigned for finance review). Both are in Open status."
+  },
+  {
+    "id": 28,
+    "domain": "Auth",
+    "skill_name": "new_user_role_and_permission_setup",
+    "type": "single_skill",
+    "query": "We have a new Logistics Coordinator starting soon. Can you set up their system account, assign the right role, and make sure they have access to view customers and projects?",
+    "grounding_notes": "UserRole ID 11 — Logistics Coordinator. Existing permissions in database.txt: VIEW_CUSTOMERS assigned to role 6 (PermissionID 8), VIEW_PROJECTS assigned to role 2 (PermissionID 5). New user will be created with role 'Logistics Coordinator'. Permissions VIEW_CUSTOMERS and VIEW_PROJECTS will be assigned to role_id 11. Admin user ID 1.",
+    "tool_calls": [
+      "list_user_roles",
+      "get_user_role",
+      "create_user",
+      "assign_permission",
+      "list_permissions",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 confirms the Logistics Coordinator role exists (role ID 11). Step 2 fetches the role details. Step 3 creates the new system user with that role. Steps 4–5 add VIEW_CUSTOMERS and VIEW_PROJECTS permissions to role 11. Step 6 verifies all permissions are correctly set. Step 7 logs the provisioning.",
+    "returned_to_user": "A new system account has been created for the Logistics Coordinator. The role has been confirmed and permissions for viewing customers and projects have been assigned. All access settings have been verified and the action logged."
+  },
+  {
+    "id": 29,
+    "domain": "Auth",
+    "skill_name": "permission_revocation_and_role_downgrade",
+    "type": "single_skill",
+    "query": "The maintenance engineer's  User ID 7 access level needs to be scaled back — can you review their current permissions, remove any elevated ones, and downgrade their role to Floor Supervisor?",
+    "grounding_notes": "User ID 7 — Username: maint_lead, Role: Maintenance Engineer. UserRole ID 7 — Maintenance Engineer. UserPermission records in database.txt: no permissions are explicitly assigned to role_id 7 (permissions are for roles 1, 2, 6, 8, 9 only). The list_permissions tool will return empty for role 7. New role: Floor Supervisor. Security report generated. Admin user ID 1.",
+    "tool_calls": [
+      "get_user",
+      "list_user_roles",
+      "list_permissions",
+      "revoke_permission",
+      "update_user",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 fetches user 7's current profile (Maintenance Engineer). Step 2 lists permissions for role 7. Step 3 revokes any elevated permission found. Step 4 updates user 7's role to Floor Supervisor. Step 5 generates a security access revocation report. Step 6 logs the downgrade.",
+    "returned_to_user": "The maintenance engineer's permissions have been reviewed and elevated access revoked. Their role has been downgraded to Floor Supervisor and a security access revocation report has been generated for the audit record."
+  },
+  {
+    "id": 30,
+    "domain": "Auth",
+    "skill_name": "system_audit_and_suspicious_activity_report",
+    "type": "lookup_then_act",
+    "query": "Can you scan the audit logs for any suspicious patterns — repeated password resets or unusual purchase order approvals — and generate a security anomaly report?",
+    "grounding_notes": "AuditLog records include repeated actions: 'Password Reset for User \"floor_sup_1\"' appears in LogIDs 7, 22, 37, 52, 67, 82 (all UserID User object (1)). 'Approved Purchase Order PO-1029' appears in LogIDs 8, 23, 38, 53, 68, 83. All 90 log records reference UserID User object (1) (admin_user). Admin users: User ID 1 (admin_user). System report and audit log created by user ID 1.",
+    "tool_calls": [
+      "get_audit_logs",
+      "list_users",
+      "get_user",
+      "create_system_report",
+      "create_audit_log"
+    ],
+    "how_results_are_combined": "Step 1 searches logs for 'Password Reset' actions — finds 6 repeated occurrences all from admin_user. Step 2 searches for 'Approved Purchase Order' — finds 6 occurrences. Step 3 lists admin users for cross-reference. Step 4 retrieves the profile of the flagged user (user 1). Step 5 generates the security anomaly report. Step 6 logs that the audit was conducted.",
+    "returned_to_user": "Audit log scan complete. Multiple repeated password reset actions and purchase order approvals were detected, all attributed to the admin account. A Security Anomaly Detection Report has been generated for IT and management review."
+  }
+]

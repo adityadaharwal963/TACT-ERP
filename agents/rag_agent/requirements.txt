@@ -1,0 +1,8 @@
+uvicorn
+httpx
+fastapi
+pydantic
+fastmcp
+sentence_transformers
+numpy
+faiss-cpu

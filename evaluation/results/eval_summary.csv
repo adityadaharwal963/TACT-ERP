@@ -1,0 +1,55 @@
+agent,model_s,level,avg,n
+base,Gemma 4 e4b,1,9.407,59
+base,Gemma 4 e4b,2,6.475,40
+base,Gemma 4 e4b,3,4.333,27
+base,Granite 4.1 8b,1,9.659,41
+base,Granite 4.1 8b,2,7.184,38
+base,Granite 4.1 8b,3,4.636,22
+base,LLaMA 3.1 8b,1,9.695,59
+base,LLaMA 3.1 8b,2,7.0,38
+base,LLaMA 3.1 8b,3,4.957,23
+base,Mistral 7b,1,9.833,48
+base,Mistral 7b,2,7.231,39
+base,Mistral 7b,3,4.591,22
+base,Mistral Nemo 12b,1,9.797,59
+base,Mistral Nemo 12b,2,6.722,36
+base,Mistral Nemo 12b,3,3.947,19
+base,Qwen 3.5 9b,1,9.789,57
+base,Qwen 3.5 9b,2,8.385,39
+base,Qwen 3.5 9b,3,6.179,28
+rag,Gemma 4 e4b,1,9.729,59
+rag,Gemma 4 e4b,2,8.447,38
+rag,Gemma 4 e4b,3,1.7,30
+rag,Granite 4.1 8b,1,6.828,58
+rag,Granite 4.1 8b,2,2.175,40
+rag,Granite 4.1 8b,3,1.6,30
+rag,LLaMA 3.1 8b,1,6.793,58
+rag,LLaMA 3.1 8b,2,2.026,39
+rag,LLaMA 3.1 8b,3,1.9,30
+rag,Mistral 7b,1,7.059,51
+rag,Mistral 7b,2,3.217,23
+rag,Mistral 7b,3,2.069,29
+rag,Mistral Nemo 12b,1,7.32,50
+rag,Mistral Nemo 12b,2,2.783,23
+rag,Mistral Nemo 12b,3,2.192,26
+rag,Qwen 3.5 9b,1,6.904,52
+rag,Qwen 3.5 9b,2,2.913,23
+rag,Qwen 3.5 9b,3,2.346,26
+route,Gemma 4 e4b,1,9.133,60
+route,Gemma 4 e4b,2,6.525,40
+route,Gemma 4 e4b,3,3.767,30
+route,Granite 4.1 8b,1,5.55,60
+route,Granite 4.1 8b,2,3.25,36
+route,Granite 4.1 8b,3,1.72,25
+route,LLaMA 3.1 8b,1,5.475,59
+route,LLaMA 3.1 8b,2,1.229,35
+route,LLaMA 3.1 8b,3,1.0,25
+route,Mistral 7b,1,5.6,60
+route,Mistral 7b,2,1.0,39
+route,Mistral 7b,3,1.0,24
+route,Mistral Nemo 12b,1,5.317,60
+route,Mistral Nemo 12b,2,2.4,35
+route,Mistral Nemo 12b,3,1.214,28
+route,Qwen 3.5 9b,1,5.373,59
+route,Qwen 3.5 9b,2,7.923,39
+route,Qwen 3.5 9b,3,5.167,24

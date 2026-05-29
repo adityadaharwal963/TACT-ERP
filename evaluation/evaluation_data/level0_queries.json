@@ -1,0 +1,310 @@
+[
+    {
+        "id": "L1-0001",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "Are you online?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Yes, I am available"
+            }
+        ]
+    },
+    {
+        "id": "L1-0002",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is Agile Methodology in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Think of it as building a Lego set one small section at a time and checking if it looks right, instead of trying to build the whole castle in the dark."
+            }
+        ]
+    },
+    {
+        "id": "L1-0003",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is a KPI (Key Performance Indicator) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Basically, the scoreboard for your job that tells the boss if you're winning or losing."
+            }
+        ]
+    },
+    {
+        "id": "L1-0004",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is Change Management in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "The art of convincing everyone to use a new software without causing a total office meltdown."
+            }
+        ]
+    },
+    {
+        "id": "L1-0005",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "Hey there",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Hi, how can I help?"
+            }
+        ]
+    },
+    {
+        "id": "L1-0006",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is SLA (Service Level Agreement) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "A pinky-promise in writing that says exactly how fast a team will fix your problems"
+            }
+        ]
+    },
+    {
+        "id": "L1-0007",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "Good morning",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Good morning"
+            }
+        ]
+    },
+    {
+        "id": "L1-0008",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is Digital Transformation in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Moving from \"we have a room full of paper files\" to \"everything is on the internet.\""
+            }
+        ]
+    },
+    {
+        "id": "L1-0009",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "Hi",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Hello"
+            }
+        ]
+    },
+    {
+        "id": "L1-0010",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "Hey there",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Hi, how can I help?"
+            }
+        ]
+    },
+    {
+        "id": "L1-0011",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is ERP (Enterprise Resource Planning) in brief?",
+        "expected_tools": [],
+        "expected_output":[
+            {"response": "One giant brain-software that connects the warehouse, the accountants, and the sales team so they don't have to call each other every five minutes."}]
+    },
+    {
+        "id": "L1-0012",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is CapEx (Capital Expenditure) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Capital Expenditure (CapEx) represents funds a company uses to acquire, upgrade, or maintain physical assets like property, buildings, technology, or equipment to enhance operational capacity or gain long-term benefits. "
+            }
+        ]
+    },
+    {
+        "id": "L1-0013",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is B2B (Business-to-Business) in brief?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Companies selling stuff to other companies, rather than selling to regular people at a store."
+            }
+        ]
+    },
+    {
+        "id": "L1-0014",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is Corporate Governance in simple terms?",
+        "expected_tools": [],
+        "expected_output": [{"response": "The set of rules and \"referees\" that make sure the company stays honest and doesn't break the law."}]
+    },
+    {
+        "id": "L1-0015",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is \"QA\" (Quality Assurance) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "The \"Professional Critics.\" Their entire job is to try and break the software or find mistakes in a product before a customer does."
+            }
+        ]
+    },
+    {
+        "id": "L1-0016",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is a \"CRM\" (Customer Relationship Management) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [{"response": "A giant digital brain that remembers every conversation, email, and purchase a customer has ever made so that the company doesn't have to ask \"Who are you again?\" every time they call.?"}]
+    },
+    {
+        "id": "L1-0017",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is \"ROI\" (Return on Investment) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Return on Investment (ROI) is a fundamental financial metric used to evaluate the efficiency, profitability, or gain of an investment relative to its cost."
+            }
+        ]
+    },
+    {
+        "id": "L1-0018",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is \"SaaS\" (Software as a Service)",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Renting software instead of buying it. Instead of owning a CD-ROM, you pay a monthly fee to use it over the internet (like Netflix, but for spreadsheets)."
+            }
+        ]
+    },
+    {
+        "id": "L1-0019",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "Why is manufacturing considered the \"backbone of economic development\"?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "It helps modernize agriculture, reduces poverty/unemployment, reduces dependence on agricultural income, and brings in foreign exchange through exports."
+            }
+        ]
+    },
+    {
+        "id": "L1-0020",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is 'Bottleneck' in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "The slowest part of the process that determines the speed of everything else\u2014like a literal narrow neck on a bottle."
+            }
+        ]
+    },
+    {
+        "id": "L1-0021",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is 'WIP' (Work in Progress) in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {"response": "Stuff that's half-baked. It's the pile of parts sitting between stations that aren't quite raw materials and aren't quite finished products yet."}]
+    },
+    {
+        "id": "L1-0022",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is 'Scrap' in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Scrap refers to discarded material\u2014typically metal, paper, or fabric\u2014no longer useful for its original purpose but often recyclable. It commonly means small leftovers or fragments. "
+            }
+        ]
+    },
+    {
+        "id": "L1-0023",
+        "level": 1,
+        "agents_required": [
+            "general_agent"
+        ],
+        "query": "What is 'Production line' in simple terms?",
+        "expected_tools": [],
+        "expected_output": [
+            {
+                "response": "Instead of one person trying to build an entire product from start to finish, the work is broken down into small, simple steps. The product moves along a path (often a conveyor belt), and at each \"station,\" a person or a machine adds one specific piece or performs one specific task."
+            }
+        ]
+    }
+ ]

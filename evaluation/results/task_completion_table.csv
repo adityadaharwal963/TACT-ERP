@@ -1,0 +1,55 @@
+Level,Agent,Model,Valid,Failed_tool,Malformed,Expected,Valid_pct
+1,RAG,LLaMA 3.1 8b,N/A,N/A,N/A,60,N/A
+1,RAG,Qwen 3.5 9b,N/A,N/A,N/A,60,N/A
+1,RAG,Mistral 7b,N/A,N/A,N/A,60,N/A
+1,RAG,Mistral Nemo 12b,N/A,N/A,N/A,60,N/A
+1,RAG,Granite 4.1 8b,N/A,N/A,N/A,60,N/A
+1,RAG,Gemma 4 e4b,N/A,N/A,N/A,60,N/A
+1,BASE,LLaMA 3.1 8b,N/A,N/A,N/A,60,N/A
+1,BASE,Qwen 3.5 9b,N/A,N/A,N/A,60,N/A
+1,BASE,Mistral 7b,N/A,N/A,N/A,60,N/A
+1,BASE,Mistral Nemo 12b,N/A,N/A,N/A,60,N/A
+1,BASE,Granite 4.1 8b,N/A,N/A,N/A,60,N/A
+1,BASE,Gemma 4 e4b,N/A,N/A,N/A,60,N/A
+1,ROUTE,LLaMA 3.1 8b,N/A,N/A,N/A,60,N/A
+1,ROUTE,Qwen 3.5 9b,N/A,N/A,N/A,60,N/A
+1,ROUTE,Mistral 7b,N/A,N/A,N/A,60,N/A
+1,ROUTE,Mistral Nemo 12b,N/A,N/A,N/A,60,N/A
+1,ROUTE,Granite 4.1 8b,N/A,N/A,N/A,60,N/A
+1,ROUTE,Gemma 4 e4b,N/A,N/A,N/A,60,N/A
+2,RAG,LLaMA 3.1 8b,N/A,N/A,N/A,40,N/A
+2,RAG,Qwen 3.5 9b,N/A,N/A,N/A,40,N/A
+2,RAG,Mistral 7b,N/A,N/A,N/A,40,N/A
+2,RAG,Mistral Nemo 12b,N/A,N/A,N/A,40,N/A
+2,RAG,Granite 4.1 8b,N/A,N/A,N/A,40,N/A
+2,RAG,Gemma 4 e4b,N/A,N/A,N/A,40,N/A
+2,BASE,LLaMA 3.1 8b,N/A,N/A,N/A,40,N/A
+2,BASE,Qwen 3.5 9b,N/A,N/A,N/A,40,N/A
+2,BASE,Mistral 7b,N/A,N/A,N/A,40,N/A
+2,BASE,Mistral Nemo 12b,N/A,N/A,N/A,40,N/A
+2,BASE,Granite 4.1 8b,N/A,N/A,N/A,40,N/A
+2,BASE,Gemma 4 e4b,N/A,N/A,N/A,40,N/A
+2,ROUTE,LLaMA 3.1 8b,N/A,N/A,N/A,40,N/A
+2,ROUTE,Qwen 3.5 9b,N/A,N/A,N/A,40,N/A
+2,ROUTE,Mistral 7b,N/A,N/A,N/A,40,N/A
+2,ROUTE,Mistral Nemo 12b,N/A,N/A,N/A,40,N/A
+2,ROUTE,Granite 4.1 8b,N/A,N/A,N/A,40,N/A
+2,ROUTE,Gemma 4 e4b,N/A,N/A,N/A,40,N/A
+3,RAG,LLaMA 3.1 8b,N/A,N/A,N/A,30,N/A
+3,RAG,Qwen 3.5 9b,N/A,N/A,N/A,30,N/A
+3,RAG,Mistral 7b,N/A,N/A,N/A,30,N/A
+3,RAG,Mistral Nemo 12b,N/A,N/A,N/A,30,N/A
+3,RAG,Granite 4.1 8b,N/A,N/A,N/A,30,N/A
+3,RAG,Gemma 4 e4b,N/A,N/A,N/A,30,N/A
+3,BASE,LLaMA 3.1 8b,N/A,N/A,N/A,30,N/A
+3,BASE,Qwen 3.5 9b,N/A,N/A,N/A,30,N/A
+3,BASE,Mistral 7b,N/A,N/A,N/A,30,N/A
+3,BASE,Mistral Nemo 12b,N/A,N/A,N/A,30,N/A
+3,BASE,Granite 4.1 8b,N/A,N/A,N/A,30,N/A
+3,BASE,Gemma 4 e4b,N/A,N/A,N/A,30,N/A
+3,ROUTE,LLaMA 3.1 8b,N/A,N/A,N/A,30,N/A
+3,ROUTE,Qwen 3.5 9b,N/A,N/A,N/A,30,N/A
+3,ROUTE,Mistral 7b,N/A,N/A,N/A,30,N/A
+3,ROUTE,Mistral Nemo 12b,N/A,N/A,N/A,30,N/A
+3,ROUTE,Granite 4.1 8b,N/A,N/A,N/A,30,N/A
+3,ROUTE,Gemma 4 e4b,N/A,N/A,N/A,30,N/A
